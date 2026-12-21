@@ -71,7 +71,16 @@ func _look(e: Dictionary, n: Node3D) -> void:
 				m.ball(n, 0.35, Vector3.ZERO, Color("2a1a1e"))
 			m.ball(n, 0.11, Vector3(0, 0.42, 0), Color("ff8a4a"), true)
 		"aim":
-			var l = m.box(n, Vector3(0.12, 0.12, 120), Vector3(0, 0, -60), Color(1, 0.35, 0.3, 0.6), true)
+			var l := MeshInstance3D.new()        # le rayon de visée du carreau, qui se resserre
+			var q := QuadMesh.new()
+			q.size = Vector2(0.5, 120.0)
+			l.mesh = q
+			l.material_override = Rendu.matter("trait", {"tint": Color(1.0, 0.35, 0.25, 0.8), "ragged": 0.25, "gain": 1.8})
+			l.position = Vector3(0, 0, -60)
+			l.rotation.x = PI / 2
+			l.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			n.add_child(l)
+			Eclats.halo(n, Color(1.0, 0.45, 0.3), 0.9)
 			n.look_at(e.pos + e.dir)
 			l.name = "l"
 		"drill":

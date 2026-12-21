@@ -10,7 +10,7 @@ const ACTIONS := {
 	"scores": ["Scores (maintenir)", KEY_TAB],
 }
 const DEFAULTS := {"ecran": "droite", "plein_ecran": false, "vsync": true, "fps_max": 0, "echelle": 1.0, "ombres": 2, "lissage": 1, "ssao": true, "herbe": true,
-	"fov": 72.0, "souris": 1.0, "inverser": false, "voir_fps": false, "volume": 0.7, "musique": 0.6, "sons": 1.0, "menus": "enluminure", "interface": "combinee", "viseur": "cercle", "viseur_couleur": "blanc", "viseur_taille": 1.0,
+	"fov": 72.0, "souris": 1.0, "inverser": false, "voir_fps": false, "intro_vue": false, "volume": 0.7, "musique": 0.6, "sons": 1.0, "menus": "enluminure", "interface": "combinee", "viseur": "cercle", "viseur_couleur": "blanc", "viseur_taille": 1.0,
 	"pseudo": "Joueur", "ip": "127.0.0.1", "carte": "base", "heros": "rugmar"}
 const PRESETS := {
 	"Léger": {"echelle": 0.7, "ombres": 0, "lissage": 0, "ssao": false, "herbe": false},

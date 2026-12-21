@@ -234,6 +234,80 @@ static func slash(m: Node, p: Vector3, yaw: float, r: float, c: Color, tilt := 0
 	tw.tween_callback(i.queue_free)
 
 
+## Feu qui brûle sans fin : flammes, braises et un peu de fumée, avec une lumière qui vacille.
+static func fire(parent: Node3D, p: Vector3, size: float) -> void:
+	var n := CPUParticles3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2.ONE * 0.55 * size
+	q.material = _skin()
+	n.mesh = q
+	n.amount = int(26 * size)
+	n.lifetime = 0.75
+	n.direction = Vector3.UP
+	n.spread = 12.0
+	n.initial_velocity_min = 0.8 * size
+	n.initial_velocity_max = 1.7 * size
+	n.gravity = Vector3(0, 1.2, 0)
+	n.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	n.emission_sphere_radius = 0.3 * size
+	n.angle_max = 360.0
+	var g := Gradient.new()
+	g.set_color(0, Color(1.0, 0.85, 0.45, 0.9))
+	g.set_color(1, Color(0.75, 0.12, 0.02, 0.0))
+	g.add_point(0.35, Color(1.0, 0.5, 0.12, 0.85))
+	n.color_ramp = g
+	var c := Curve.new()
+	c.add_point(Vector2(0, 0.6))
+	c.add_point(Vector2(0.3, 1.0))
+	c.add_point(Vector2(1, 0.15))
+	n.scale_amount_curve = c
+	n.position = p
+	parent.add_child(n)
+	embers(parent, p + Vector3.UP * 0.4 * size, Color("ffb050"), size)
+	var l := OmniLight3D.new()
+	l.light_color = Color("ff9a50")
+	l.omni_range = 6.0 * size
+	l.position = p + Vector3.UP * 0.8 * size
+	parent.add_child(l)
+	var tw := l.create_tween().set_loops()
+	for k in 6:
+		tw.tween_property(l, "light_energy", randf_range(1.8, 3.2) * size, randf_range(0.07, 0.16))
+	var t := Timer.new()
+	t.wait_time = 0.35
+	t.autostart = true
+	t.timeout.connect(func():
+		if parent.is_inside_tree() and parent.get_viewport().get_camera_3d() and parent.get_viewport().get_camera_3d().global_position.distance_to(p) < 60.0:
+			puff(parent, p + Vector3.UP * 1.3 * size, 0.5 * size, 2.2, 0.0, Color("6a625e"), 2.5))
+	parent.add_child(t)
+
+
+## Braises qui montent en dansant.
+static func embers(parent: Node3D, p: Vector3, c: Color, size := 1.0) -> void:
+	var n := CPUParticles3D.new()
+	var q := QuadMesh.new()
+	q.size = Vector2.ONE * 0.07
+	q.material = _skin()
+	n.mesh = q
+	n.amount = int(14 * size)
+	n.lifetime = 2.4
+	n.direction = Vector3.UP
+	n.spread = 30.0
+	n.initial_velocity_min = 0.6
+	n.initial_velocity_max = 1.6
+	n.gravity = Vector3(0, 0.25, 0)
+	n.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	n.emission_sphere_radius = 0.5 * size
+	n.tangential_accel_min = -1.0
+	n.tangential_accel_max = 1.0
+	n.color = c
+	var g := Gradient.new()
+	g.set_color(0, Color(1, 1, 1, 1))
+	g.set_color(1, Color(1, 1, 1, 0))
+	n.color_ramp = g
+	n.position = p
+	parent.add_child(n)
+
+
 ## Explosion : éclair, onde, boules de feu, débris, braises, anneau de poussière, colonne de fumée et trace au sol.
 static func blast(m: Node, p: Vector3, size: float) -> void:
 	flash(m, p + Vector3.UP, Color("ffb060"), 12.0, size * 6.0, 0.35)

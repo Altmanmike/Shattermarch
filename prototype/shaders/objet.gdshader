@@ -40,7 +40,7 @@ void fragment() {
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.5);
 	float crack = ice * smoothstep(0.04, 0.0, abs(n - 0.5));
 	ALBEDO = mix(c, vec3(0.93, 0.98, 1.0), max(crack * 0.6, ice * rim * 0.7));
-	EMISSION = (plain > 0.5 ? vec3(0.0) : COLOR.rgb * UV.y * 2.6) + ice * (vec3(0.25, 0.55, 0.85) * (0.12 + rim * 0.55));
+	EMISSION = (plain > 0.5 ? vec3(0.0) : c * UV.y * 2.6) + ice * (vec3(0.25, 0.55, 0.85) * (0.12 + rim * 0.55));
 	ROUGHNESS = mix(0.82, 0.16, ice);
 	SPECULAR = mix(0.3, 0.6, ice);
 }

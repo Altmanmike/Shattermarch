@@ -64,7 +64,19 @@ func _unhandled_input(e: InputEvent) -> void:
 					m.send("cast", str(i))
 
 
-func _process(_d: float) -> void:
+## Secousse de la caméra : explosions et coups au sol tout proches. Elle retombe vite.
+static var jolt := 0.0
+static func shake(m: Node, p: Vector3, power: float) -> void:
+	if m.player == null or m.headless:
+		return
+	jolt = minf(1.0, jolt + power * clampf(1.0 - m.player.global_position.distance_to(p) / 22.0, 0.0, 1.0))
+
+
+func _process(d: float) -> void:
+	jolt = move_toward(jolt, 0.0, d * 2.6)
+	var t := Time.get_ticks_msec() / 1000.0
+	cam.h_offset = (sin(t * 47.0) + sin(t * 31.0) * 0.6) * jolt * jolt * 0.16
+	cam.v_offset = (sin(t * 53.0 + 1.0) + sin(t * 23.0) * 0.5) * jolt * jolt * 0.16
 	var side := Vector3.RIGHT.rotated(Vector3.UP, yaw) * 0.9
 	arm.global_position = f.global_position + Vector3.UP * high + side
 	arm.global_rotation = Vector3(pitch, yaw, 0)

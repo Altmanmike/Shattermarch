@@ -55,3 +55,7 @@ Photos : `godot --fixed-fps 30 --path . res://tests/gestes.tscn -- dossier rugma
 ## Objets modelés ici
 `../modeles/objets.py [nom…]` (Blender) fabrique `models/obj_*.glb` : mortier, foreuse, bourse, collet, tunnel, racines, glace, mur, tirs, étendards, lanternes, puits… Posés par `thing` dans `rendu.gd`, shader `objet`. `ways_dress` habille les chemins ; les fanions prennent la couleur du point le plus proche. `vitesse.gd` mesure la vitesse des personnages, quelle que soit la cadence de l'écran.
 Photos : `godot --path . res://tests/objets.tscn -- --carte=chateau --dossier=shots/objets` (`--chemins` : seulement les chemins).
+
+## Introduction
+`scripts/intro.gd` : l'histoire en dix tableaux (bouton « L'histoire » à l'accueil, jouée seule au premier lancement ; `intro_vue` dans les réglages). Images : `images/intro/intro_<nom>.jpg`, posées par `../images_source/intro.py` ; prompts dans `../concept/prompt-gemini-intro-2026.md`. Photos : `godot --path . res://tests/intro.tscn -- dossier`.
+Décors des points modelés : phare, clocher, obélisque, tentes, feu, cristal, colonnes (`../modeles/objets.py`) ; `tests/points.tscn -- --carte=port` les photographie.

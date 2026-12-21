@@ -317,7 +317,88 @@ def socle(o):
         a = k * math.tau / 8; o.pave((.035, .3, .02), (.72 * math.cos(a), .72 * math.sin(a), .305), OR, (0, 0, a + P / 2), bord=0, feu=.1)
         o.boule(.05, (1.42 * math.cos(a + .13), 1.42 * math.sin(a + .13), .1), FEUILLE, (1.4, .9, .4), 1, (0, 0, a))
     o.tube(.5, .5, .02, (0, 0, .3), SOMBRE2, n=40, bord=0)
-TOUS = [mortier, foreuse, meche, bourse, collet, trou, racine, glace, mur, carreau, graine, lame, ecu, etendard, fanion, lanterne, bordure, tonneaux, puits, maison, maison2, grue, socle]
+def phare(o):
+    """Phare : rayon 2,1 à la base, 9 m de corps, lanterne au sommet. Bandes rouges : UV.x = .5 (couleur des toits)."""
+    for k in range(8):
+        r0 = 2.15 - .2 * k / 2; r1 = 2.15 - .2 * (k + 1) / 2; o.tube(r0, r1, 1.12, (0, 0, .56 + k * 1.12), (.95, .92, .86) if k // 2 % 2 == 0 else (.7, .22, .18), n=28, bord=.02, varie=.04)
+        for a in range(0, 28, 1):
+            if k % 2 == 1: pass
+    for z in (2.24, 4.48, 6.72): o.tube(2.0 - z * .09 + .04, 2.0 - z * .09 + .04, .1, (0, 0, z), PIERRE2, n=28, bord=.02)
+    o.tube(2.45, 2.45, .5, (0, 0, .25), PIERRE2, n=28, bord=.05); o.pave((1.1, .2, 2.1), (0, -2.12, 1.05), BOIS2, (.1, 0, 0)); o.pave((1.25, .22, .18), (0, -2.16, 2.15), PIERRE2)
+    for z in (3.5, 6.0): fenetre(o, 0, -1.92 + z * .09 - .1, z, -1, .45, .7)
+    o.tube(1.95, 1.95, .25, (0, 0, 9.08), PIERRE2, n=28, bord=.04)
+    for k in range(20): a = k * math.tau / 20; o.pave((.06, .06, .7), (1.85 * math.cos(a), 1.85 * math.sin(a), 9.55), FER2, bord=0)
+    o.anneau(1.85, .04, (0, 0, 9.9), FER2, n=28, m=5)
+    o.tube(.85, .85, 1.25, (0, 0, 9.83), (1, .9, .6), n=8, bord=0, feu=1)
+    for k in range(8): a = (k + .5) * math.tau / 8; o.pave((.08, .08, 1.3), (.88 * math.cos(a), .88 * math.sin(a), 9.83), FER2, bord=0)
+    o.tube(1.3, .06, 1.15, (0, 0, 11.05), (.7, .22, .18), n=8, bord=.03); o.boule(.14, (0, 0, 11.7), OR, n=1)
+def clocher(o):
+    """Clocher de chapelle : 2,6 x 2,6, 8 m, flèche de 3,4 m (UV.x = .5 : couleur des toits)."""
+    o.pave((3.0, 3.0, .6), (0, 0, .3), PIERRE2, bord=.06)
+    for r in range(13):
+        z = .6 + r * .58; s = 2.62 - r * .012
+        for f in range(4):
+            x = -s / 2 - .05 * (r % 2)
+            while x < s / 2 - .05:
+                l = min(A(.55, .95), s / 2 - x); m = pos((0, 0, z + .29), (0, 0, f * P / 2)); o.pave((l - .03, .16, .55), tuple(m @ V((x + l / 2, -s / 2 + .06, 0))), PIERRE if random.random() < .6 else PIERRE2, (0, 0, f * P / 2), bord=.04, varie=.14); x += l
+    for f in range(4):
+        m = pos((0, 0, 0), (0, 0, f * P / 2)); o.pave((1.05, .3, 2.3), tuple(m @ V((0, -1.3, 5.9))), NOIR, (0, 0, f * P / 2), bord=0)
+        for k in range(4): o.pave((1.0, .14, .08), tuple(m @ V((0, -1.38, 5.1 + k * .5))), BOIS2, (.5, 0, f * P / 2))
+        o.pave((1.4, .4, .3), tuple(m @ V((0, -1.36, 7.2))), PIERRE2, (0, 0, f * P / 2)); o.pave((.9, .28, .14), tuple(m @ V((0, -1.4, 4.7))), PIERRE2, (0, 0, f * P / 2))
+    o.boule(.42, (0, 0, 6.2), BRONZE, (1, 1, 1.15), 2); o.tube(.5, .36, .45, (0, 0, 5.85), BRONZE, n=16)
+    o.pave((3.05, 3.05, .35), (0, 0, 8.0), PIERRE2, bord=.05)
+    o.tube(2.1, .05, 3.6, (0, 0, 9.95), TOIT, (0, 0, P / 4), 4, .04, camp=.5)
+    for k in range(4): a = k * P / 2; o.tube(.22, .02, .9, (1.35 * math.cos(a), 1.35 * math.sin(a), 8.6), PIERRE, n=4, bord=.02)
+    o.tube(.04, .04, 1.0, (0, 0, 12.1), FER2, n=6); o.pave((.5, .05, .05), (0, 0, 12.3), FER2); o.boule(.08, (0, 0, 12.62), OR, n=1)
+    fenetre(o, 0, -1.32, 2.6, -1, .5, 1.1)
+def obelisque(o):
+    """Socle 2,6 x 1, aiguille de 1,5 x 8, pointe d'or de 1,4."""
+    o.pave((2.9, 2.9, .45), (0, 0, .22), PIERRE2, bord=.07); o.pave((2.4, 2.4, .55), (0, 0, .72), PIERRE, bord=.06)
+    o.pave((1.55, 1.55, 8.0), (0, 0, 4.9), (.86, .7, .52), serre=.72, bord=.05)
+    for z, w in ((2.6, 1.42), (4.4, 1.27), (6.2, 1.13)): o.pave((w + .08, w + .08, .2), (0, 0, z), (.6, .36, .22), bord=.03, camp=.5)
+    for f in range(4):
+        m = pos((0, 0, 0), (0, 0, f * P / 2))
+        for k in range(6):
+            z = 1.3 + k * 1.15; w = 1.52 - (z - .9) * .053; g = random.choice(((.18, .3, .06), (.3, .12, .06), (.12, .28, .06), (.22, .22, .06)))
+            o.pave(g, tuple(m @ V((A(-.25, .25) * w, -w / 2, z))), (.6, .45, .3), (0, 0, f * P / 2), bord=.01)
+    o.tube(1.05 * .7, .02, 1.4, (0, 0, 9.6), OR, (0, 0, P / 4), 4, .03, feu=.25)
+def tente(o):
+    """Tente rayée de bivouac : 5,2 x 3, 2,3 de murs, toit en pente. Bandes : UV.x = 1 (couleur du camp) ou .5."""
+    for k in range(9):
+        x = -2.6 + (k + .5) * 5.2 / 9; c = (.93, .88, .76) if k % 2 else (1, 1, 1)
+        o.pave((5.2 / 9 + .01, 3.0, 2.2), (x, 0, 1.1), c, bord=.01, camp=0 if k % 2 else .5, varie=.03)
+    for s in (-1, 1):
+        for k in range(9):
+            x = -2.6 + (k + .5) * 5.2 / 9; c = (.93, .88, .76) if k % 2 else (1, 1, 1)
+            o.pave((5.2 / 9 + .01, math.hypot(1.7, 1.3) + .2, .06), (x, s * .82, 2.85), c, (s * -math.atan2(1.3, 1.7), 0, 0), bord=0, camp=0 if k % 2 else .5, varie=.03)
+    for x in (-2.65, 2.65): pignon(o, x, 3.2, 2.2, 1.35)
+    for x in (-2.75, 0, 2.75): o.tube(.06, .06, 3.9, (x, 0, 1.95), BOIS2, n=6)
+    for x in (-2.9, 2.9):
+        for s in (-1, 1): o.liane([(x * .95, s * 1.55, 2.15), (x * 1.1, s * 2.1, .02)], .015, .015, TOILE, 4); o.pave((.06, .06, .3), (x * 1.1, s * 2.1, .1), BOIS2)
+    o.pave((1.2, .06, 1.8), (0, -1.53, .9), NOIR, bord=0); o.pave((.7, .08, 1.9), (-.55, -1.58, .95), (.9, .84, .7), (0, 0, .35), bord=0)
+    for k in range(3): o.pave((A(.4, .6), A(.4, .6), A(.35, .5)), (2.0 + A(-.3, .3), -2.0 + k * .4, .2), BOIS, (0, 0, A(-.3, .3)), bord=.03)
+def feu(o):
+    """Feu de camp : un cercle de pierres et des bûches. Les flammes sont un effet du jeu."""
+    for k in range(9): a = k * math.tau / 9; o.boule(A(.2, .28), (.95 * math.cos(a), .95 * math.sin(a), .1), PIERRE2, (1.2, 1, .75), 1, (0, 0, a), varie=.15)
+    for k in range(5): a = k * math.tau / 5; o.tube(.09, .07, 1.3, (.25 * math.cos(a), .25 * math.sin(a), .32), BOIS2, (.85 * math.cos(a + P / 2) * 0 + .9, 0, a + P / 2), 7)
+    o.boule(.5, (0, 0, .02), (.35, .12, .04), (1, 1, .2), 2, feu=.8)
+    for k in range(4): a = k * P / 2 + .4; o.tube(.13, .13, .6, (1.5 * math.cos(a), 1.5 * math.sin(a), .3), BOIS, n=9)
+def cristal(o):
+    """Grand cristal de feu en losange (couleur : UV.x = 1, lumière propre)."""
+    bm = bmesh.new(); n = 6; v = [bm.verts.new((.75 * math.cos(i * math.tau / n), .75 * math.sin(i * math.tau / n), 1.3)) for i in range(n)]; h = bm.verts.new((0, 0, 3.9)); b = bm.verts.new((0, 0, .15))
+    for i in range(n): j = (i + 1) % n; bm.faces.new((v[i], v[j], h)); bm.faces.new((v[j], v[i], b))
+    o.ajoute(bm, Matrix(), (1, 1, 1), .03, camp=1, feu=.75, arete=1.6)
+    for k in range(5): a = k * math.tau / 5 + .3; o.cristal(A(.12, .2), A(.5, 1.0), (.95 * math.cos(a), .95 * math.sin(a), .5), (1, 1, 1), (-.55 * math.sin(a), .55 * math.cos(a), 0), camp=1, feu=.6)
+    o.pave((2.1, 2.1, .9), (0, 0, .45), NOIR, (0, 0, P / 4), bord=.08); o.pave((2.4, 2.4, .2), (0, 0, .1), (.2, .17, .2), (0, 0, P / 4), bord=.05)
+def colonne(o):
+    """Colonne cannelée brisée de 1,3 x 4,5 (le jeu l'écrase à la bonne hauteur)."""
+    o.pave((1.45, 1.45, .35), (0, 0, .17), PIERRE2, bord=.06); o.tube(.62, .66, .22, (0, 0, .45), PIERRE, n=20, bord=.04)
+    for k in range(4):
+        z = .56 + k * .95; o.tube(.52, .52, .93, (0, 0, z + .47), PIERRE, n=20, bord=.02, varie=.06)
+        for f in range(10): a = f * math.tau / 10; o.pave((.07, .05, .8), (.52 * math.cos(a), .52 * math.sin(a), z + .47), PIERRE2, (0, 0, a + P / 2), bord=0)
+    for k in range(7): a = A(0, math.tau); o.cristal(.25, A(.2, .45), (.25 * math.cos(a), .25 * math.sin(a), 4.35), PIERRE, (A(-.3, .3), A(-.3, .3), 0))
+    for k in range(4): o.boule(.12, (A(-.6, .6), A(-.6, .6), 4.4), FEUILLE, (1.3, 1.3, .4), 1)
+TOUS = [mortier, foreuse, meche, bourse, collet, trou, racine, glace, mur, carreau, graine, lame, ecu, etendard, fanion, lanterne, bordure, tonneaux, puits, maison, maison2, grue, socle, phare, clocher, obelisque, tente, feu, cristal, colonne]
 veut = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 for f in TOUS:
     if not veut or f.__name__ in veut: o = Objet(); f(o); o.fini(f.__name__)

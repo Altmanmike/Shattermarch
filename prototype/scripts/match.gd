@@ -14,7 +14,6 @@ const War := preload("res://scripts/war.gd")
 
 static var back := {}         # entre deux batailles : de quoi revenir sur le même serveur
 const Sfx := preload("res://scripts/sfx.gd")
-const Eclats := preload("res://scripts/eclats.gd")
 const Model := preload("res://scripts/model.gd")
 const BLAST := Color("ff9a5a")
 
@@ -825,6 +824,8 @@ func _paint() -> void:
 		if l.node.visible and absf((pb - pa).normalized().y) < 0.99:
 			l.node.look_at_from_position((pa + pb) / 2.0, pb)
 			l.node.scale = Vector3(1, 1, pa.distance_to(pb))
+			for q in l.node.get_children():
+				q.material_override.set_shader_parameter("long", pa.distance_to(pb))
 
 
 # ============================== événements partagés ===========================
@@ -927,6 +928,7 @@ func burst(p: Vector3, c: Color, size: float) -> void:
 		Eclats.flash(self, p, c, 1.6 * size, 2.5 + size * 2.0, 0.16)
 	if size > 1.8 and c == BLAST:
 		Sfx.at(self, "explosion", p, 2.0, 1.0, 120.0)
+		preload("res://scripts/player.gd").shake(self, p, size / 3.2)
 		if player and player.global_position.distance_to(p) < 25.0:
 			Sfx.excite(0.12)
 		Eclats.blast(self, p, size)
@@ -1025,6 +1027,7 @@ func slam(p: Vector3, r: float) -> void:
 	if headless:
 		return
 	Sfx.at(self, "coup_sol", p, 1.0)
+	preload("res://scripts/player.gd").shake(self, p, 0.5)
 	sparks(p + Vector3.UP * 0.2, Color("a3846a"), 0.9)
 	Eclats.debris(self, p + Vector3.UP * 0.2, 1.2, Color("6b5747"))
 	for i in 8:                   # la poussière part en couronne
@@ -1212,7 +1215,20 @@ func fx_gone(kind: String, p: Vector3) -> void:
 func linked(a: int, b: int, life: float) -> void:
 	if headless:
 		return
-	links.append({"a": a, "b": b, "t": life, "node": box(self, Vector3(0.09, 0.09, 1.0), Vector3.ZERO, Color("a8e07a"), true)})
+	var n := Node3D.new()           # une liane de lumière verte, deux brins qui se tordent l'un autour de l'autre
+	add_child(n)
+	for k in 2:
+		var q := MeshInstance3D.new()
+		var mesh := QuadMesh.new()
+		mesh.size = Vector2(0.22, 1.0)
+		mesh.subdivide_depth = 24
+		q.mesh = mesh
+		q.material_override = Rendu.matter("lien", {"twist": float(k)})
+		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		q.extra_cull_margin = 4.0
+		q.rotation.x = -PI / 2
+		n.add_child(q)
+	links.append({"a": a, "b": b, "t": life, "node": n})
 
 
 func tell_team(t: int, txt: String) -> void:

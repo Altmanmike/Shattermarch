@@ -4,6 +4,7 @@ extends Node3D
 const D := preload("res://scripts/data.gd")
 const Kit := preload("res://scripts/kit.gd")
 const Rendu := preload("res://scripts/rendu.gd")
+const Eclats := preload("res://scripts/eclats.gd")
 
 ## Couleurs d'une carte, choisies par « ambiance » dans son fichier.
 const TONES := {
@@ -827,6 +828,7 @@ func _bastion(b: Dictionary) -> void:
 				fire.omni_range = 13.0
 				fire.position = o + Vector3(0, 3.6, 0)
 				ground.add_child(fire)
+				Eclats.fire(ground, o + Vector3(0, 1.0, -0.2), 0.8)
 		"chapelle":
 			# nef ouverte : deux rangées de piliers et un clocher au centre
 			for x in [-8, -3, 3, 8]:
@@ -834,10 +836,10 @@ func _bastion(b: Dictionary) -> void:
 					kit._pillar(ground, o + Vector3(x, 0, 10.2 * z), 1.2, 6.0, Color("8d97aa"))
 			for z in [-1, 1]:
 				box(ground, Vector3(18, 0.8, 1.4), o + Vector3(0, 6.3, 10.2 * z), Color("5f6880"))
-			solid(Vector3(2.6, 8, 2.6), o + Vector3.UP * 4, Color("7d8698"))
-			cone(ground, 0.05, 2.4, 3.4, o + Vector3.UP * 9.6, tone("roof"))
-			for z in [-1, 1]:
-				box(ground, Vector3(1.0, 2.2, 0.1), o + Vector3(0, 4.6, 1.33 * z), Color("ffd58a"), true)
+			var tower := solid(Vector3(2.6, 8, 2.6), o + Vector3.UP * 4, Color("7d8698"))
+			if not headless:
+				tower.get_child(1).free()
+				Rendu.thing(ground, "clocher", o, Vector3.ONE, PI / 2, Color.WHITE, {"roof": tone("roof"), "snow": looks.snow()})
 		"cratere":
 			# cercle d'aiguilles d'obsidienne penchées vers un cristal ; ouvert dans l'axe de la voie
 			for i in 8:
@@ -847,19 +849,27 @@ func _bastion(b: Dictionary) -> void:
 				kit.brick_body(ground, Vector3(1.6, tall, 1.6), q + Vector3.UP * tall / 2)
 				if not headless:
 					looks.piece(ground, "aiguille", q, Vector3(2.9, tall + 1.8, 2.9), a * 2.3)
-			solid(Vector3(2.0, 1.0, 2.0), o + Vector3.UP * 0.5, Color("2b2530"), PI / 4)
-			cone(ground, 0.05, 0.75, 2.6, o + Vector3.UP * 3.6, Color("ff9a50")).material_override = mat(Color("ff9a50"), true)
-			cone(ground, 0.75, 0.05, 1.3, o + Vector3.UP * 1.65, Color("ff9a50")).material_override = mat(Color("ff9a50"), true)
+			var heart := solid(Vector3(2.0, 1.0, 2.0), o + Vector3.UP * 0.5, Color("2b2530"), PI / 4)
+			if not headless:
+				heart.get_child(1).free()
+				var gem := Rendu.thing(ground, "cristal", o, Vector3.ONE, 0.0, Color("ff8a3c"))
+				gem.create_tween().set_loops().tween_property(gem, "rotation:y", TAU, 14.0).as_relative()
+				var glow := OmniLight3D.new()
+				glow.light_color = Color("ff8a40")
+				glow.light_energy = 4.0
+				glow.omni_range = 12.0
+				glow.position = o + Vector3.UP * 2.6
+				ground.add_child(glow)
+				Eclats.embers(ground, o + Vector3.UP * 1.5, Color("ffa050"))
 		"quai":
 			# débarcadère : plancher, marchandises et une grue, côté mer ; la voie passe de l'autre côté (z négatif)
 			for k in 7:
 				box(ground, Vector3(17.0 - absf(k - 3) * 1.2, 0.05, 1.15), o + Vector3(0, 0.07, (k - 3) * 1.25), Color("8c6a48") if k % 2 == 0 else Color("9c7853"))
 			solid(Vector3(1.5, 1.2, 1.5), o + Vector3.UP * 0.6, Color("7a5636"))
-			solid(Vector3(1.4, 8, 1.4), o + Vector3(-6, 4, 8.5), Color("6a4a38"))
-			var arm := box(ground, Vector3(0.45, 0.45, 9), o + Vector3(-3.4, 8.0, 5.9), Color("7a5636"))
-			arm.rotation.y = -PI / 4
-			box(ground, Vector3(0.08, 3.2, 0.08), o + Vector3(-0.5, 6.4, 3.0), Color("3a2226"))
-			_crate(ground, o + Vector3(-0.5, 4.2, 3.0), 1.3, 0.4)
+			var crane := solid(Vector3(1.4, 8, 1.4), o + Vector3(-6, 4, 8.5), Color("6a4a38"))
+			if not headless:
+				crane.get_child(1).free()
+				Rendu.thing(ground, "grue", o + Vector3(-6, 0, 8.5), Vector3.ONE * 0.89, atan2(5.5, -5.5))
 			for x in [0.5, 5.5]:
 				solid(Vector3(3.4, 1.7, 2.0), o + Vector3(x, 0.85, 10.2), Color("a37a4c"))
 				_crate(ground, o + Vector3(x - 0.5, 2.3, 10.2), 1.2, 0.3)
@@ -871,31 +881,30 @@ func _bastion(b: Dictionary) -> void:
 			sh.radius = 2.1
 			sh.height = 9.0
 			_body(sh, o + Vector3.UP * 4.5)
-			for k in 4:
-				cone(ground, 2.1 - 0.2 * (k + 1), 2.1 - 0.2 * k, 2.0, o + Vector3.UP * (1.0 + 2.0 * k), Color("f2ebdf") if k % 2 == 0 else Color("b4483a"))
-			cone(ground, 1.8, 1.5, 0.35, o + Vector3.UP * 8.1, Color("5c4034"))
-			cone(ground, 0.75, 0.75, 1.3, o + Vector3.UP * 8.9, Color("ffe6a0")).material_override = mat(Color("ffe6a0"), true)
-			cone(ground, 0.1, 1.3, 1.0, o + Vector3.UP * 10.0, Color("b4483a"))
+			if not headless:
+				Rendu.thing(ground, "phare", o, Vector3.ONE * 0.98, randf() * TAU)
+				var beam := OmniLight3D.new()
+				beam.light_color = Color("ffd98a")
+				beam.light_energy = 3.0
+				beam.omni_range = 14.0
+				beam.position = o + Vector3.UP * 9.8
+				ground.add_child(beam)
 			for i in 5:
 				var a := PI + PI * (i + 0.5) / 5.0
 				solid(Vector3(4.6, 1.5, 0.9), o + Vector3(cos(a), 0, sin(a)) * 10.4 + Vector3.UP * 0.75, tone("wall"), -a + PI / 2)
 		"bivouac":
 			# grand feu entre quatre tentes de toile rayée ; ouvert dans les quatre axes
-			for k in 7:
-				var a := TAU * k / 7.0
-				ball(ground, 0.34, o + Vector3(cos(a), 0.1, sin(a)) * 1.3, tone("rock0"))
-			for k in 3:
-				cone(ground, 0.16, 0.2, 2.2, o + Vector3.UP * 0.35, Color("5c3a30")).rotation = Vector3(PI / 2 - 0.25, k * PI / 3, 0)
-			solid(Vector3(1.3, 0.9, 1.3), o + Vector3.UP * 0.45, Color("7a4a35"))
-			cone(ground, 0.05, 0.6, 1.7, o + Vector3.UP * 1.3, Color("ff9a3c")).material_override = mat(Color("ff9a3c"), true)
+			var pit := solid(Vector3(1.3, 0.9, 1.3), o + Vector3.UP * 0.45, Color("7a4a35"))
+			if not headless:
+				pit.get_child(1).free()
+				Rendu.thing(ground, "feu", o, Vector3.ONE * 1.1)
+				Eclats.fire(ground, o + Vector3.UP * 0.2, 1.3)
 			for i in 4:
 				var a := PI / 4 + i * PI / 2
 				var w := solid(Vector3(5.2, 2.3, 3.0), o + Vector3(cos(a), 0, sin(a)) * 11.2 + Vector3.UP * 1.15, [Color("b4483a"), Color("2f7f88")][i % 2], -a + PI / 2)
-				for x in 3:
-					box(w, Vector3(0.7, 2.34, 3.04), Vector3((x - 1) * 1.9, 0, 0), Color("f0e2c4"))
-				var top := PrismMesh.new()
-				top.size = Vector3(4.2, 1.5, 6.0)
-				_mesh(w, top, Vector3(0, 1.85, 0), Color("e8c98a"), false).rotation.y = PI / 2
+				if not headless:
+					w.get_child(1).free()
+					Rendu.thing(w, "tente", Vector3(0, -1.15, 0), Vector3.ONE, PI if i % 2 else 0.0, [Color("b4483a"), Color("2f7f88")][i % 2], {"roof": Color("e8c98a")})
 			if not headless:
 				var fire := OmniLight3D.new()
 				fire.light_color = Color("ff9a50")
@@ -905,14 +914,12 @@ func _bastion(b: Dictionary) -> void:
 				ground.add_child(fire)
 		"obelisque":
 			# aiguille de grès à pointe d'or, quatre chapiteaux tombés
-			solid(Vector3(2.6, 1.0, 2.6), o + Vector3.UP * 0.5, tone("cap"))
-			solid(Vector3(1.5, 8.0, 1.5), o + Vector3.UP * 4.9, tone("wall"))
-			for y in [2.6, 4.4, 6.2]:
-				box(ground, Vector3(1.56, 0.2, 1.56), o + Vector3.UP * y, tone("roof"))
-			var tip := cone(ground, 0.02, 1.05, 1.4, o + Vector3.UP * 9.6, Color("f0b83c"))
-			(tip.mesh as CylinderMesh).radial_segments = 4
-			tip.rotation.y = PI / 4
-			tip.material_override = mat(Color("f0b83c"), true)
+			var foot := solid(Vector3(2.6, 1.0, 2.6), o + Vector3.UP * 0.5, tone("cap"))
+			var spire := solid(Vector3(1.5, 8.0, 1.5), o + Vector3.UP * 4.9, tone("wall"))
+			if not headless:
+				foot.get_child(1).free()
+				spire.get_child(1).free()
+				Rendu.thing(ground, "obelisque", o, Vector3.ONE, 0.0, Color.WHITE, {"roof": tone("roof")})
 			for i in 4:
 				var a := PI / 4 + i * PI / 2
 				var q := o + Vector3(cos(a), 0, sin(a)) * 10.6
@@ -923,7 +930,10 @@ func _bastion(b: Dictionary) -> void:
 			for i in 8:
 				var a := PI / 8 + i * PI / 4
 				var tall: float = [4.5, 1.6, 3.2, 5.0][i % 4]
-				solid(Vector3(1.3, tall, 1.3), o + Vector3(cos(a), 0, sin(a)) * 10.2 + Vector3.UP * tall / 2, Color("7d8698"), a)
+				var col := solid(Vector3(1.3, tall, 1.3), o + Vector3(cos(a), 0, sin(a)) * 10.2 + Vector3.UP * tall / 2, Color("7d8698"), a)
+				if not headless:
+					col.get_child(1).free()
+					Rendu.thing(col, "colonne", Vector3(0, -tall / 2, 0), Vector3(0.9, tall / 4.6, 0.9), randf() * TAU, Color.WHITE, {"snow": looks.snow()})
 			kit.brick_body(ground, Vector3(2.2, 4.0, 2.2), o + Vector3.UP * 2.0)
 			if not headless:
 				looks.piece(ground, "statue", o, Vector3(2.5, 6.0, 2.5), 0.0, tone("wall").lightened(0.1))

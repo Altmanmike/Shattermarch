@@ -175,8 +175,8 @@ func _home() -> void:
 	if m.Hud.notice != "":
 		UI.para(v, m.Hud.notice, 20, Color("ff9a86"), 520)
 	v.add_child(_gap(6))
-	for b in [["Jouer", "jouer"], ["Héros et compétences", "heros"], ["Réglages", "reglages"], ["Comment jouer", "aide"]]:
-		var k := UI.button(v, b[0], open.bind(b[1]), 28, Vector2(430, 62))
+	for b in [["Jouer", "jouer"], ["Héros et compétences", "heros"], ["L'histoire", "histoire"], ["Réglages", "reglages"], ["Comment jouer", "aide"]]:
+		var k := UI.button(v, b[0], open.bind(b[1]) if b[1] != "histoire" else _story, 28, Vector2(430, 62))
 		k.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		k.size_flags_horizontal = SIZE_SHRINK_BEGIN
 		if b[1] == "jouer":
@@ -188,6 +188,18 @@ func _home() -> void:
 	q.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	q.size_flags_horizontal = SIZE_SHRINK_BEGIN
 	_name_plate()
+	_first_time.call_deferred()
+
+
+## L'introduction, en plein écran ; on revient à l'accueil ensuite. Jouée d'elle-même au tout premier lancement.
+func _story() -> void:
+	preload("res://scripts/intro.gd").play(self, func(): open("accueil"))
+
+
+func _first_time() -> void:
+	var a: Dictionary = m.args if m and m.get("args") is Dictionary else {}
+	if not S.opt.get("intro_vue", true) and not in_game and not (a.has("drone") or a.has("shots") or a.has("server")) and DisplayServer.get_name() != "headless":
+		_story()
 
 
 ## Nom du héros choisi, en bas à droite.
