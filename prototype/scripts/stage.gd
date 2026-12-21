@@ -40,11 +40,7 @@ func setup(match_node) -> void:
 	fill.rotation_degrees = Vector3(-28, -125, 0)
 	fill.visible = false
 	add_child(fill)
-	m.cone(self, 1.15, 1.3, 0.22, Vector3(0, 0.11, 0), Color("4a3338"))
-	m.cone(self, 1.18, 1.18, 0.03, Vector3(0, 0.225, 0), Color("f6b73c")).material_override = m.mat(Color("f6b73c"), true)
-	m.cone(self, 1.06, 1.06, 0.03, Vector3(0, 0.232, 0), Color("5c4047"))
-	for n in find_children("*", "MeshInstance3D", false, false):
-		n.mesh.radial_segments = 56
+	preload("res://scripts/rendu.gd").thing(self, "socle", Vector3(0, -0.07, 0), Vector3(0.93, 1.0, 0.93))
 	place()
 
 

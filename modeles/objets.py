@@ -21,6 +21,7 @@ class Objet:
             try: g = s.bm.faces.new([n[v] for v in f.verts])
             except ValueError: continue
             q = k * (arete if f in clair else 1)
+            if camp == .5: q *= .9 + .1 * random.random()
             for l, o in zip(g.loops, f.loops):
                 h = (o.vert.co.z - bas) / (haut - bas + 1e-6); t = q * (.78 + .22 * h); l[s.c] = (*[min(1, x * t) for x in lin(c)], 1); l[s.u].uv = (camp, 1 - feu)
         bm.free()
@@ -203,7 +204,120 @@ def tonneaux(o):
     o.pave((.62, .62, .56), (.2, -.72, .28), BOIS, (0, 0, .3), bord=.03)
     for z in (.05, .51): o.pave((.68, .68, .08), (.2, -.72, z), BOIS2, (0, 0, .3))
     o.boule(.26, (.86, -.6, .2), TOILE, (1, 1, .85), 2)
-TOUS = [mortier, foreuse, meche, bourse, collet, trou, racine, glace, mur, carreau, graine, lame, ecu, etendard, fanion, lanterne, bordure, tonneaux, puits]
+CREPI = (1, 1, 1); TOIT = (.92, .92, .92)
+def toit(o, L, D, h0, h, deb=.45, k=1.0):
+    """Toit à deux pans le long de X, en rangées de tuiles (UV.x = .5 : couleur des toits de la carte)."""
+    pente = math.atan2(h, D / 2 + deb); long = math.hypot(D / 2 + deb, h); n = int(long / .32) + 1
+    for s in (-1, 1):
+        for i in range(n):
+            u = (i + .5) / n; y = s * (D / 2 + deb) * (1 - u); z = h0 - deb * math.tan(pente) + (h + deb * math.tan(pente)) * u
+            x = -L / 2 - .3
+            while x < L / 2 + .29:
+                l = min(A(.5, .8), L / 2 + .3 - x); o.pave((l - .02, long / n + .06, .07), (x + l / 2, y, z + .03), TOIT, (-s * pente + A(-.03, .03), 0, 0), bord=.02, camp=.5, varie=.13); x += l
+    o.pave((L + .75, .22, .18), (0, 0, h0 + h + .07), TOIT, bord=.04, camp=.5)
+    for x in (-1, 1):
+        for s in (-1, 1): o.pave((.06, long + .1, .2), (x * (L / 2 + .33), s * (D / 2 + deb) / 2, h0 + h / 2 - .05), BOIS2, (-s * pente, 0, 0))
+def pignon(o, x, D, h0, h):
+    bm = bmesh.new(); q = ((0, -D / 2, 0), (0, D / 2, 0), (0, 0, h)); bm.faces.new([bm.verts.new(p) for p in q]); bm.faces.new([bm.verts.new((p[0] + .001, p[1], p[2])) for p in q][::-1]); o.ajoute(bm, pos((x, 0, h0), (0, 0, 0)), CREPI, 0, camp=1)
+    for s in (-1, 1): o.pave((.12, math.hypot(D / 2, h) - .1, .14), (x + .03 * (1 if x > 0 else -1), s * D / 4, h0 + h / 2), BOIS2, (-s * math.atan2(h, D / 2), 0, 0))
+    o.pave((.12, .12, h - .1), (x + .03 * (1 if x > 0 else -1), 0, h0 + h / 2), BOIS2)
+def fenetre(o, x, y, z, face, w=.8, h=1.0):
+    """Fenêtre sur la façade dont la normale est (0, face) : vitre éclairée, croisillon, volets, appui."""
+    r = (0, 0, 0) if face else (0, 0, P / 2); f = face or 1
+    def at(dx, dy, dz): return (x + dx, y + dy * f, z + dz) if face else (x + dy * f, y + dx, z + dz)
+    o.pave((w + .2, .12, h + .2), at(0, .02, 0), BOIS2, r); o.pave((w, .06, h), at(0, .07, 0), (1, .76, .42), r, bord=0, feu=.6)
+    o.pave((.06, .1, h), at(0, .1, 0), BOIS2, r); o.pave((w, .1, .06), at(0, .1, .1), BOIS2, r); o.pave((w + .35, .26, .09), at(0, .12, -h / 2 - .08), BOIS2, r)
+    for s in (-1, 1):
+        o.pave((w / 2, .06, h + .04), at(s * (w * .75 + .06), .1, 0), (.25, .42, .38), r, bord=.015, varie=.12)
+        for k in range(3): o.pave((w / 2 - .06, .03, .04), at(s * (w * .75 + .06), .14, -h / 2 + .2 + k * .3), BOIS2, r, bord=0)
+    o.pave((w + .2, .24, .2), at(0, .2, -h / 2 - .22), BOIS, r)
+    for k in range(5): o.boule(.08, at(-w / 2 + .1 + k * (w - .2) / 4, .22, -h / 2 - .08), random.choice(((.85, .25, .3), (.95, .8, .3), (.9, .45, .6), FEUILLE)), n=1)
+def maison(o, etage=False):
+    """Maison de village : 6 x 5, murs de 3,2. Façade (porte) vers -Y. Crépi : UV.x = 1, couleur des maisons de la carte."""
+    L, D, H = 6.0, 5.0, 3.2
+    o.pave((L + .3, D + .3, .55), (0, 0, .27), PIERRE2, bord=.06)
+    for x in (-1, 1):
+        for y in (-1, 1): o.pave((.6, .6, .6), (x * (L / 2 - .15), y * (D / 2 - .15), .3), PIERRE, bord=.06)
+    if etage:
+        o.pave((L, D, 1.6), (0, 0, 1.3), PIERRE, bord=.05)
+        x = -L / 2
+        for r in range(3):
+            x = -L / 2 - .1 * (r % 2)
+            while x < L / 2: l = min(A(.6, 1.1), L / 2 - x); o.pave((l - .03, D + .06, .5), (x + l / 2, 0, .75 + r * .5), PIERRE if random.random() < .6 else PIERRE2, bord=.05, varie=.14); x += l
+        o.pave((L + .5, D + .5, .25), (0, 0, 2.2), BOIS2); z0, Lh, Dh = 2.3, L + .4, D + .4
+        o.pave((Lh, Dh, 1.7), (0, 0, z0 + .85), CREPI, bord=.02, camp=1)
+    else:
+        o.pave((L, D, H - .55), (0, 0, .55 + (H - .55) / 2), CREPI, bord=.02, camp=1); z0, Lh, Dh = .55, L, D
+    top = z0 + (1.7 if etage else H - .55)
+    for x in (-Lh / 2, Lh / 2):
+        for y in (-Dh / 2, Dh / 2): o.pave((.24, .24, top - z0), (x, y, (z0 + top) / 2), BOIS2, bord=.03)
+    for y in (-Dh / 2, Dh / 2):
+        o.pave((Lh + .1, .2, .2), (0, y, top - .05), BOIS2); o.pave((Lh + .1, .2, .18), (0, y, z0 + .09), BOIS2)
+        for x in (-Lh / 4, Lh / 4): o.pave((.18, .16, top - z0), (x, y, (z0 + top) / 2), BOIS2)
+        for x in (-Lh * 3 / 8, Lh * 3 / 8): o.pave((.14, .14, math.hypot(Lh / 4, top - z0) - .1), (x, y, (z0 + top) / 2), BOIS2, (0, (1 if x > 0 else -1) * math.atan2(Lh / 4, top - z0), 0))
+    for x in (-Lh / 2, Lh / 2):
+        o.pave((.2, Dh + .1, .2), (x, 0, top - .05), BOIS2)
+        o.pave((.14, .14, math.hypot(Dh / 2, top - z0) - .1), (x, -Dh / 4, (z0 + top) / 2), BOIS2, (math.atan2(Dh / 2, top - z0), 0, 0))
+        pignon(o, x, Dh, top, 2.3)
+    toit(o, Lh, Dh, top, 2.3)
+    o.pave((.75, .75, 1.6), (Lh / 4, Dh / 4, top + 1.7), PIERRE, bord=.06); o.pave((.9, .9, .18), (Lh / 4, Dh / 4, top + 2.55), PIERRE2); o.pave((.5, .5, .06), (Lh / 4, Dh / 4, top + 2.65), NOIR, bord=0)
+    y = -Dh / 2 - .02
+    o.pave((1.35, .2, 2.25), (-.2, y, z0 + 1.1 - (.0 if not etage else 1.75) + (1.75 if etage else 0) - (z0 - .55) * 0), BOIS2) if False else None
+    zp = .55; o.pave((1.3, .2, 2.15), (-.3, -D / 2 - .03, zp + 1.07), BOIS2); o.pave((1.05, .12, 1.95), (-.3, -D / 2 - .07, zp + .98), BOIS, bord=.02)
+    for k in range(4): o.pave((.02, .14, 1.9), (-.3 - .39 + k * .26, -D / 2 - .1, zp + .98), BOIS2, bord=0)
+    o.boule(.05, (.05, -D / 2 - .16, zp + 1.0), OR, n=1); o.pave((1.6, .55, .18), (-.3, -D / 2 - .3, .1), PIERRE, bord=.05)
+    o.pave((1.7, .5, .1), (-.3, -D / 2 - .25, zp + 2.35), BOIS2, (-.35, 0, 0))
+    o.tube(.11, .14, .3, (-1.2, -D / 2 - .3, .15), BOIS, n=9); o.boule(.17, (-1.2, -D / 2 - .3, .38), FEUILLE, (1, 1, .6), 1)
+    if etage:
+        for x in (-1.9, 0, 1.9): fenetre(o, x, -Dh / 2 - .02, z0 + .95, -1)
+        fenetre(o, 1.6, -D / 2 - .02, 1.45, -1, .6, .7)
+        for y in (-1, 1): fenetre(o, Lh / 2 + .02, y * 1.1, z0 + .95, 0); fenetre(o, -Lh / 2 - .02, y * 1.1, z0 + .95, 0)
+        for x in (-1.5, 1.5): fenetre(o, x, Dh / 2 + .02, z0 + .95, 1)
+        fenetre(o, -1.6, D / 2 + .02, 1.45, 1, .6, .7)
+    else:
+        for x in (1.6,): fenetre(o, x, -D / 2 - .02, 1.75, -1)
+        fenetre(o, -1.4, D / 2 + .02, 1.75, 1); fenetre(o, 1.4, D / 2 + .02, 1.75, 1); fenetre(o, L / 2 + .02, 0, 1.75, 0)
+    for k in range(3): o.pave((A(.4, .7), A(.4, .6), A(.3, .5)), (L / 2 + .6 + A(0, .3), -D / 2 + .5 + k * .7, .2), BOIS, (0, 0, A(-.3, .3)), bord=.03)
+def maison2(o): maison(o, True)
+def grue(o):
+    """Grue de chantier en bois : mât à quatre pieds (emprise 1,2), flèche vers -Y, treuil à manivelle, bloc pendu à 5,6 m du mât."""
+    for x in (-1, 1):
+        for y in (-1, 1): o.pave((.26, .26, 6.9), (x * .36, y * .36, 3.45), BOIS, (y * .035, -x * .035, 0), bord=.03)
+    for z in (.4, 2.3, 4.2, 6.1):
+        for r in (0, P / 2): o.pave((1.05, .16, .16), (0, 0, z), BOIS2, (0, 0, r)) if False else None
+        for x in (-1, 1): o.pave((.12, .95 - z * .02, .14), (x * (.36 - z * .012), 0, z), BOIS2); o.pave((.95 - z * .02, .12, .14), (0, x * (.36 - z * .012), z), BOIS2)
+    for z in (1.35, 3.25, 5.15):
+        for s in (-1, 1): o.pave((.09, 1.25, .1), (s * .34, 0, z), BOIS2, (s * .95, 0, 0)); o.pave((1.25, .09, .1), (0, s * .34, z), BOIS2, (0, s * .95, 0))
+    for x in (-1, 1):
+        for y in (-1, 1): o.pave((.5, .5, .25), (x * .42, y * .42, .12), PIERRE2, bord=.05)
+    o.pave((.5, 10.0, .45), (0, -3.6, 6.85), BOIS, bord=.05); o.pave((.56, .56, .6), (0, 1.3, 6.85), PIERRE, bord=.06)
+    for y in (-.6, -2.8, -5.0): o.anneau(.27, .04, (0, y, 6.85), FER, (P / 2, 0, 0), 10, 5)
+    o.pave((.18, .18, 3.2), (0, 0, 8.3), BOIS2); o.pave((.1, .1, 6.6), (0, -2.9, 8.4), FER2, (math.atan2(5.6, 2.7) + .03, 0, 0)); o.pave((.1, .1, 2.3), (0, .7, 8.4), FER2, (-math.atan2(1.4, 1.8), 0, 0))
+    o.tube(.35, .35, .2, (0, -8.4, 6.75), BOIS2, (0, P / 2, 0), 14); o.tube(.1, .1, .3, (0, -8.4, 6.75), FER, (0, P / 2, 0), 8)
+    for x in (-.4, .4): o.pave((.1, .7, .9), (x, -8.4, 6.75), BOIS, bord=.02)
+    o.tube(.02, .02, 2.55, (0, -8.73, 5.3), TOILE, n=5, bord=0); o.anneau(.11, .03, (0, -8.73, 3.98), FER, (P / 2, 0, 0), 10, 5); o.liane([(0, -8.73, 3.9), (.12, -8.73, 3.7), (0, -8.73, 3.55)], .035, .035, FER)
+    for s in (-1, 1): o.liane([(0, -8.73, 3.72), (s * .55, -8.73, 3.05)], .02, .02, TOILE, 5)
+    o.pave((1.25, 1.25, .95), (0, -8.73, 2.55), PIERRE, (0, 0, .3), bord=.07)
+    o.tube(.42, .42, 1.1, (0, .9, 1.2), BOIS2, (0, P / 2, 0), 14); o.tube(.46, .46, .08, (.55, .9, 1.2), BOIS, (0, P / 2, 0), 14); o.tube(.46, .46, .08, (-.55, .9, 1.2), BOIS, (0, P / 2, 0), 14)
+    for k in range(5): o.anneau(.43, .03, (-.4 + k * .2, .9, 1.2), TOILE, (0, P / 2, 0), 14, 4)
+    for x in (-.7, .7): o.pave((.14, .9, 1.4), (x, .9, .7), BOIS); o.pave((.06, .06, .45), (x * 1.08, .9, 1.42), FER)
+    o.pave((.06, .06, .5), (x * 1.08, 1.1, 1.62), FER, (.9, 0, 0)) if False else None
+    o.liane([(0, .9, 1.62), (0, .3, 4.0), (0, .05, 7.3)], .025, .025, TOILE, 5); o.liane([(0, .05, 7.3), (0, -4.0, 7.15), (0, -8.4, 7.05)], .02, .02, TOILE, 5)
+    for k in range(5): o.pave((A(.6, 1.0), A(.6, 1.0), A(.4, .7)), (A(-1.4, 1.6) + (2 if k % 2 else -2), A(-1, 1.5), .25), PIERRE, (0, 0, A(0, 3)), bord=.06, varie=.14)
+    o.pave((.9, .3, .15), (1.4, .8, .05), BOIS2, (0, 0, .4)); o.tube(.05, .05, 1.0, (1.5, -.6, .5), BOIS, (0, 0, 0), 6); o.pave((.36, .1, .24), (1.5, -.6, 1.0), FER, (0, 0, .3))
+def socle(o):
+    """Socle des héros dans les menus : rayon 1,3, haut de 0,26 ; runes lumineuses tout autour."""
+    SOMBRE, SOMBRE2 = (.36, .3, .33), (.25, .2, .23)
+    o.tube(1.46, 1.5, .1, (0, 0, .05), SOMBRE2, n=64, bord=.03); o.tube(1.32, 1.4, .14, (0, 0, .17), SOMBRE, n=64, bord=.04); o.tube(1.24, 1.26, .06, (0, 0, .27), SOMBRE2, n=64, bord=.02)
+    for k in range(24):
+        a = k * math.tau / 24; o.pave((.2, .05, .06), (1.375 * math.cos(a), 1.375 * math.sin(a), .17), OR, (0, 0, a + P / 2), bord=0, feu=.45 if k % 2 else .2)
+    for k in range(12): a = k * math.tau / 12 + .13; o.pave((.36, .4, .03), (1.06 * math.cos(a), 1.06 * math.sin(a), .29), SOMBRE, (0, 0, a), bord=.02, varie=.15)
+    o.anneau(.9, .022, (0, 0, .3), OR, n=48, m=5, feu=.1); o.anneau(.55, .016, (0, 0, .3), OR, n=40, m=5, feu=.1)
+    for k in range(8):
+        a = k * math.tau / 8; o.pave((.035, .3, .02), (.72 * math.cos(a), .72 * math.sin(a), .305), OR, (0, 0, a + P / 2), bord=0, feu=.1)
+        o.boule(.05, (1.42 * math.cos(a + .13), 1.42 * math.sin(a + .13), .1), FEUILLE, (1.4, .9, .4), 1, (0, 0, a))
+    o.tube(.5, .5, .02, (0, 0, .3), SOMBRE2, n=40, bord=0)
+TOUS = [mortier, foreuse, meche, bourse, collet, trou, racine, glace, mur, carreau, graine, lame, ecu, etendard, fanion, lanterne, bordure, tonneaux, puits, maison, maison2, grue, socle]
 veut = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 for f in TOUS:
     if not veut or f.__name__ in veut: o = Objet(); f(o); o.fini(f.__name__)

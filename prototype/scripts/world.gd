@@ -512,6 +512,10 @@ func _thing(o: Dictionary, rng: RandomNumberGenerator) -> void:
 			box(w, Vector3(s.x + 0.3, 0.22, s.z + 0.3), Vector3(0, s.y / 2, 0), tone("wall").lightened(0.2))
 		"maison":
 			var w := solid(s, p + Vector3.UP * s.y / 2, Color(TONES[map.tone].get("house", "c9b08e")), rot)
+			if not headless:              # la maison modelée ; la boîte ne sert plus qu'à arrêter les gens
+				w.get_child(1).free()
+				Rendu.thing(w, "maison2" if s.y > 4.0 or int(absf(p.x * 7.0 + p.z * 3.0)) % 3 == 0 else "maison", Vector3(0, -s.y / 2, 0), Vector3(s.x / 6.0, s.y / 3.2, s.z / 5.0), PI, Color(TONES[map.tone].get("house", "c9b08e")), {"roof": tone("roof"), "snow": looks.snow()})
+				return
 			var roof := PrismMesh.new()
 			roof.size = Vector3(s.z + 1.2, s.y * 0.8, s.x + 1.0)
 			_mesh(w, roof, Vector3(0, s.y * 0.9, 0), tone("roof"), false).rotation.y = PI / 2
@@ -929,10 +933,10 @@ func _bastion(b: Dictionary) -> void:
 				var a := i * TAU / 6
 				var tall := 2.4 if i % 2 == 0 else 4.2
 				solid(Vector3(3.4, tall, 2.4), o + Vector3(cos(a), 0, sin(a)) * 11.0 + Vector3.UP * tall / 2, Color("b7a692"), -a + PI / 2 + 0.2)
-			solid(Vector3(1.2, 7, 1.2), o + Vector3.UP * 3.5, Color("5c3a30"))
-			box(ground, Vector3(0.5, 0.5, 8), o + Vector3(0, 6.6, 2), Color("7a4a35"))
-			box(ground, Vector3(0.08, 2.6, 0.08), o + Vector3(0, 5.2, 5.6), Color("3a2226"))
-			box(ground, Vector3(1.4, 1.1, 1.4), o + Vector3(0, 3.5, 5.6), Color("b7a692"))
+			var mast := solid(Vector3(1.2, 7, 1.2), o + Vector3.UP * 3.5, Color("5c3a30"))
+			if not headless:
+				mast.get_child(1).free()
+				Rendu.thing(ground, "grue", o, Vector3.ONE * 0.92, PI, Color.WHITE, {"snow": looks.snow()})
 	if b.style == "nu" and not map.things.any(func(t): return t.type in ["pyramide", "galion", "caravanserail"] and at(t.pos).distance_to(Vector3(o.x, 0, o.z)) < 3.0):
 		_totem(o)
 	if not headless:

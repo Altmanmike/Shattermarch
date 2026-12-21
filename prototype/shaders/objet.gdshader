@@ -2,6 +2,7 @@ shader_type spatial;
 // Objets modelés par modeles/objets.py : couleurs sur les sommets. UV.x : couleur du camp, UV.y : lumière propre. Transparence .5 : tissu.
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap;
 uniform vec3 team : source_color = vec3(1.0);
+uniform vec3 roof : source_color = vec3(1.0);   // UV.x = .5 : couleur des toits
 uniform float ice = 0.0;                   // 1 : glace, translucide sur les bords
 uniform float hang = 0.0;                  // bannière qui pend : hauteur de son attache
 uniform float fly = 0.0;                   // 1 : fanion tenu par son mât
@@ -29,7 +30,9 @@ void vertex() {
 	wn = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
 void fragment() {
-	vec3 c = plain > 0.5 ? team : COLOR.rgb * mix(vec3(1.0), team, UV.x);
+	float own = step(0.75, UV.x);
+	float tile = step(0.25, UV.x) * (1.0 - own);
+	vec3 c = plain > 0.5 ? team : COLOR.rgb * mix(vec3(1.0), team, own) * mix(vec3(1.0), roof, tile);
 	float n = texture(grain, op.xy * 0.45 + op.z * 0.31).r;
 	float f = texture(grain, op.zy * 1.6 + op.x * 0.9).r;
 	c *= 0.74 + 0.36 * n + 0.2 * f;                       // coups de pinceau
