@@ -1,0 +1,83 @@
+{
+  "nom": "Le Temple Englouti",
+  "resume": "Trois points sur une île, entre deux rivières. Sans les ponts, on patauge et on arrive lentement.",
+  "ambiance": "jungle",
+  "demi_taille": [86, 56],
+  "graine": 229,
+  "defenseur": 1,
+  "capture": 170,
+  "tours_base": false,
+  "bases": [[-74, 0], [74, 0]],
+  "taniere": {"pos": [10, 16], "angle": 200},
+  "points": [
+    {"nom": "Le Temple", "pos": [0, 0], "style": "cour"},
+    {"nom": "La Dent de Jade", "pos": [-10, -35], "style": "ruine"},
+    {"nom": "Les Lianes", "pos": [10, 35], "style": "ruine"}
+  ],
+  "brume": [
+    {"centre": [-56, 36], "taille": [26, 18]},
+    {"centre": [56, -36], "taille": [26, 18]}
+  ],
+  "chemins": [
+    [[-62, 0], [-34, 0], [-12, 0], [0, -3.8], [12, 0], [34, 0], [62, 0]],
+    [[-62, 0], [-50, -27], [-34, -30], [-10, -35]],
+    [[-62, 0], [-48, 27], [-34, 30], [10, 35]],
+    [[62, 0], [50, 27], [34, 30], [10, 35]],
+    [[62, 0], [48, -27], [34, -30], [-10, -35]]
+  ],
+  "voies": [
+    {"points": [[-62, 0], [-34, 0], [-12, 0], [0, -3.8], [12, 0], [34, 0], [62, 0]], "soldats": 3, "mages": 2, "lourds": 1, "lourd_toutes_les": 3},
+    {"points": [[-62, 0], [-34, 0], [-12, 0], [0, 3.8], [12, 0], [34, 0], [62, 0]], "soldats": 3, "mages": 2, "lourds": 1, "lourd_toutes_les": 3}
+  ],
+  "patrouilles": [
+    {"trajet": [[-64, 34], [-48, 34], [-48, 42], [-64, 42]], "nombre": 1},
+    {"trajet": [[64, -34], [48, -34], [48, -42], [64, -42]], "nombre": 1}
+  ],
+  "obstacles": [
+    {"type": "eau", "pos": [-34, 15.25], "taille": [9, 0, 21.5], "miroir": true},
+    {"type": "eau", "pos": [-34, -15.25], "taille": [9, 0, 21.5], "miroir": true},
+    {"type": "eau", "pos": [-34, 45], "taille": [9, 0, 22], "miroir": true},
+    {"type": "eau", "pos": [-34, -45], "taille": [9, 0, 22], "miroir": true},
+    {"type": "pont", "pos": [-34, 0], "taille": [10.5, 0, 8], "miroir": true},
+    {"type": "pont", "pos": [-34, 30], "taille": [10.5, 0, 7], "miroir": true},
+    {"type": "pont", "pos": [-34, -30], "taille": [10.5, 0, 7], "miroir": true},
+    {"type": "tete", "pos": [0, -16], "angle": 0, "miroir": true},
+    {"type": "tete", "pos": [-24, -44], "angle": 40, "miroir": true},
+    {"type": "tete", "pos": [-48, -12], "angle": 60, "miroir": true},
+    {"type": "fromager", "pos": [-19, 14], "miroir": true},
+    {"type": "fromager", "pos": [-58, -26], "miroir": true},
+    {"type": "fromager", "pos": [22, -18], "miroir": true},
+    {"type": "fromager", "pos": [-52, 14], "miroir": true},
+    {"type": "arche", "pos": [-24, -8], "angle": 90, "miroir": true},
+    {"type": "statue", "pos": [-22, 30], "angle": 120, "miroir": true},
+    {"type": "menhir", "pos": [-12, 22], "angle": 20, "haut": 4.5, "miroir": true},
+    {"type": "menhir", "pos": [12, -22], "angle": 70, "haut": 4.5, "miroir": true},
+    {"type": "muret", "pos": [-20, -18], "angle": 60, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-26, 10], "angle": 20, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [4, -24], "angle": 10, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-46, -34], "angle": 50, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-28, 40], "angle": 80, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-42, -8], "angle": 90, "taille": [5, 1.5, 0.9], "miroir": true},
+    {"type": "tente", "pos": [-80, -14], "angle": 60, "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [-80, 14], "angle": 120, "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [-70, -18], "angle": 20, "camp": 0, "miroir": true},
+    {"type": "palissade", "pos": [-62, -12], "angle": 70, "taille": [9, 2.6, 0.6], "miroir": true},
+    {"type": "palissade", "pos": [-62, 12], "angle": -70, "taille": [9, 2.6, 0.6], "miroir": true},
+    {"type": "rocher", "pos": [-72, -44], "rayon": 6, "haut": 9, "miroir": true},
+    {"type": "rocher", "pos": [-78, 30], "rayon": 5, "haut": 8, "miroir": true},
+    {"type": "rocher", "pos": [-44, -50], "rayon": 4, "haut": 6, "miroir": true},
+    {"type": "rocher", "pos": [28, -50], "rayon": 5, "haut": 7, "miroir": true},
+    {"type": "rocher", "pos": [-72, 52], "rayon": 4, "haut": 6, "miroir": true},
+    {"type": "bosquet", "pos": [-70, -30], "rayon": 7, "nombre": 9, "miroir": true},
+    {"type": "bosquet", "pos": [-46, 46], "rayon": 6, "nombre": 8, "miroir": true},
+    {"type": "bosquet", "pos": [-22, 46], "rayon": 6, "nombre": 7, "miroir": true},
+    {"type": "bosquet", "pos": [-60, -46], "rayon": 8, "nombre": 10, "miroir": true},
+    {"type": "bosquet", "pos": [-24, -24], "rayon": 4, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-14, 48], "rayon": 5, "nombre": 6, "miroir": true},
+    {"type": "bosquet", "pos": [24, -32], "rayon": 4, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [12, -46], "rayon": 6, "nombre": 7, "miroir": true},
+    {"type": "bosquet", "pos": [-76, 44], "rayon": 6, "nombre": 6, "miroir": true},
+    {"type": "bosquet", "pos": [-48, -20], "rayon": 4, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [18, -8], "rayon": 2, "nombre": 2, "miroir": true}
+  ]
+}

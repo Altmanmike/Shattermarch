@@ -1,0 +1,72 @@
+{
+  "nom": "La Pyramide du Soleil",
+  "resume": "Un seul point, tout en haut. Quatre escaliers, des gradins, et une galerie qui traverse la pyramide.",
+  "ambiance": "couchant",
+  "demi_taille": [74, 70],
+  "graine": 223,
+  "defenseur": 1,
+  "capture": 130,
+  "tours_base": false,
+  "bases": [[-61, 0], [61, 0]],
+  "taniere": {"pos": [-3, -40], "angle": 0},
+  "points": [
+    {"nom": "Le Sommet", "pos": [0, 0], "style": "nu", "etage": 6, "rayon": 8, "acces": [[[22, 0], [7.5, 0]], [[-22, 0], [-7.5, 0]], [[5.6, 22], [5.6, 7.5]], [[-5.6, -22], [-5.6, -7.5]]]}
+  ],
+  "brume": [
+    {"centre": [-42, 44], "taille": [36, 20]},
+    {"centre": [42, -44], "taille": [36, 20]}
+  ],
+  "chemins": [
+    [[-48, 0], [-30, -27], [0, -30], [30, -27], [48, 0]],
+    [[-48, 0], [-30, 27], [0, 30], [30, 27], [48, 0]],
+    [[-48, 0], [-22, 0]],
+    [[48, 0], [22, 0]],
+    [[0, -30], [0, -18]],
+    [[0, 30], [0, 18]]
+  ],
+  "voies": [
+    {"points": [[-48, 0], [-30, -27], [0, -30], [30, -27], [48, 0]], "soldats": 4, "mages": 1, "lourds": 1, "lourd_toutes_les": 2},
+    {"points": [[-48, 0], [-30, 27], [0, 30], [30, 27], [48, 0]], "soldats": 4, "mages": 1, "lourds": 1, "lourd_toutes_les": 2}
+  ],
+  "patrouilles": [
+    {"trajet": [[-55, 40], [-41, 40], [-41, 50], [-55, 50]], "nombre": 1},
+    {"trajet": [[55, -40], [41, -40], [41, -50], [55, -50]], "nombre": 1}
+  ],
+  "obstacles": [
+    {"type": "pyramide", "pos": [0, 0]},
+    {"type": "colosse", "pos": [-34, -12], "angle": 90, "miroir": true},
+    {"type": "colosse", "pos": [-34, 12], "angle": 90, "miroir": true},
+    {"type": "squelette", "pos": [20, -50], "angle": 15, "miroir": true},
+    {"type": "dune", "pos": [-20, -48], "angle": 15, "taille": [26, 2.8, 14], "miroir": true},
+    {"type": "dune", "pos": [-56, -40], "angle": -30, "taille": [24, 2.6, 14], "miroir": true},
+    {"type": "dune", "pos": [-14, 44], "angle": 0, "taille": [22, 2.2, 12], "miroir": true},
+    {"type": "dune", "pos": [60, -22], "angle": 80, "taille": [18, 2.0, 11], "miroir": true},
+    {"type": "dune", "pos": [-62, 26], "angle": 75, "taille": [18, 2.2, 11], "miroir": true},
+    {"type": "muret", "pos": [-25, -9], "angle": 90, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-25, 9], "angle": 90, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-12, -23], "angle": 0, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [12, -23], "angle": 0, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-38, -24], "angle": 40, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-40, 24], "angle": -40, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "arche", "pos": [-46, -14], "angle": 70, "miroir": true},
+    {"type": "statue", "pos": [-14, -36], "angle": 0, "miroir": true},
+    {"type": "statue", "pos": [14, -36], "angle": 0, "miroir": true},
+    {"type": "etal", "pos": [-52, 16], "angle": 30, "miroir": true},
+    {"type": "chariot", "pos": [-52, -17], "angle": 70, "miroir": true},
+    {"type": "caisses", "pos": [-28, 20], "angle": 45, "miroir": true},
+    {"type": "tente", "pos": [-68, -12], "angle": 70, "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [-68, 12], "angle": 110, "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [-58, -16], "angle": 40, "camp": 0, "miroir": true},
+    {"type": "rocher", "pos": [-66, -58], "rayon": 6, "haut": 10, "miroir": true},
+    {"type": "rocher", "pos": [0, -60], "rayon": 5, "haut": 8, "miroir": true},
+    {"type": "rocher", "pos": [-40, -60], "rayon": 5, "haut": 7, "miroir": true},
+    {"type": "rocher", "pos": [44, -58], "rayon": 6, "haut": 9, "miroir": true},
+    {"type": "rocher", "pos": [-68, 44], "rayon": 5, "haut": 8, "miroir": true},
+    {"type": "bosquet", "pos": [-48, -28], "rayon": 4, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-30, -40], "rayon": 4, "nombre": 3, "miroir": true},
+    {"type": "bosquet", "pos": [36, -38], "rayon": 4, "nombre": 3, "miroir": true},
+    {"type": "bosquet", "pos": [-64, -28], "rayon": 4, "nombre": 3, "miroir": true},
+    {"type": "bosquet", "pos": [8, -50], "rayon": 4, "nombre": 3, "miroir": true},
+    {"type": "bosquet", "pos": [-24, 32], "rayon": 3, "nombre": 3, "miroir": true}
+  ]
+}

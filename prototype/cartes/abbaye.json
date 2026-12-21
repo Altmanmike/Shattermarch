@@ -1,0 +1,67 @@
+{
+  "nom": "L'Abbaye des Marais",
+  "resume": "Trois points dans la brume. On attaque du nord au sud, par le cloître.",
+  "ambiance": "marais",
+  "demi_taille": [60, 80],
+  "graine": 71,
+  "defenseur": 1,
+  "capture": 160,
+  "tours_base": false,
+  "bases": [[0, -66], [0, 66]],
+  "taniere": {"pos": [18, -6], "angle": -90},
+  "points": [
+    {"nom": "Le Cloître", "pos": [0, 0], "style": "nu"},
+    {"nom": "La Chapelle", "pos": [-34, 16], "style": "chapelle"},
+    {"nom": "L'Ossuaire", "pos": [34, -16], "style": "nu"}
+  ],
+  "brume": [
+    {"centre": [-34, -26], "taille": [32, 22]},
+    {"centre": [34, 26], "taille": [32, 22]},
+    {"centre": [42, 12], "taille": [20, 16]},
+    {"centre": [-42, -12], "taille": [20, 16]}
+  ],
+  "chemins": [
+    [[0, -53], [-10, -36], [0, -13], [0, 13], [10, 36], [0, 53]],
+    [[0, -53], [20, -30], [34, -16], [20, 0], [13, 0]],
+    [[0, 53], [-20, 30], [-34, 16], [-20, 0], [-13, 0]]
+  ],
+  "voies": [
+    {"points": [[0, -53], [-10, -36], [0, -13], [0, 13], [10, 36], [0, 53]], "soldats": 4, "mages": 2, "lourds": 1, "lourd_toutes_les": 2}
+  ],
+  "patrouilles": [
+    {"trajet": [[-18, -40], [-48, -40], [-48, -14], [-18, -14]], "nombre": 1},
+    {"trajet": [[18, 40], [48, 40], [48, 14], [18, 14]], "nombre": 1}
+  ],
+  "obstacles": [
+    {"type": "cloitre", "pos": [0, 0]},
+    {"type": "manoir", "pos": [22, -40], "interieur": "bibliotheque", "angle": 30, "miroir": true},
+    {"type": "arche", "pos": [0, -32], "miroir": true},
+    {"type": "manoir", "pos": [-48, -56], "interieur": "maison", "angle": 70, "miroir": true},
+    {"type": "tombes", "pos": [34, -27], "nombre": 6, "miroir": true},
+    {"type": "tombes", "pos": [45, -16], "angle": 90, "nombre": 6, "miroir": true},
+    {"type": "tombes", "pos": [34, -5], "angle": 180, "nombre": 6, "miroir": true},
+    {"type": "statue", "pos": [18, -18], "angle": 45, "miroir": true},
+    {"type": "arche", "pos": [20, 4], "angle": 90, "miroir": true},
+    {"type": "menhir", "pos": [-20, -24], "angle": 20, "haut": 4, "miroir": true},
+    {"type": "menhir", "pos": [-27, -5], "angle": 50, "haut": 3.4, "miroir": true},
+    {"type": "menhir", "pos": [48, -34], "angle": 80, "haut": 4.6, "miroir": true},
+    {"type": "etang", "pos": [-34, -44], "miroir": true, "rayon": 7},
+    {"type": "etang", "pos": [14, -24], "miroir": true, "rayon": 4},
+    {"type": "etang", "pos": [52, 22], "miroir": true, "rayon": 6},
+    {"type": "tente", "pos": [-13, -70], "angle": 20, "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [13, -70], "angle": -20, "camp": 0, "miroir": true},
+    {"type": "arche", "pos": [-20, -66], "angle": 60, "miroir": true},
+    {"type": "menhir", "pos": [22, -64], "angle": 30, "haut": 5, "miroir": true},
+    {"type": "muret", "pos": [-12, -22], "angle": 30, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [12, -50], "angle": 20, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "rocher", "pos": [-55, -70], "rayon": 6, "haut": 8, "miroir": true},
+    {"type": "rocher", "pos": [54, -60], "rayon": 6, "haut": 9, "miroir": true},
+    {"type": "rocher", "pos": [56, -2], "rayon": 5, "haut": 7, "miroir": true},
+    {"type": "bosquet", "pos": [-54, -30], "rayon": 6, "nombre": 6, "miroir": true},
+    {"type": "bosquet", "pos": [40, -60], "rayon": 7, "nombre": 7, "miroir": true},
+    {"type": "bosquet", "pos": [-30, -72], "rayon": 6, "nombre": 5, "miroir": true},
+    {"type": "bosquet", "pos": [54, -46], "rayon": 5, "nombre": 5, "miroir": true},
+    {"type": "bosquet", "pos": [-16, 30], "rayon": 4, "nombre": 3, "miroir": true},
+    {"type": "bosquet", "pos": [-54, 0], "rayon": 5, "nombre": 4, "miroir": true}
+  ]
+}

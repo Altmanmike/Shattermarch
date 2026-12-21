@@ -1,0 +1,75 @@
+{
+  "nom": "Le Cimetière des Épaves",
+  "resume": "Un galion échoué au milieu de la plage. On monte sur son pont, ou on traverse sa coque.",
+  "ambiance": "recif",
+  "demi_taille": [84, 60],
+  "graine": 239,
+  "defenseur": 1,
+  "capture": 150,
+  "tours_base": false,
+  "bases": [[-70, -32], [70, 32]],
+  "taniere": {"pos": [-14, 18], "angle": 160},
+  "points": [
+    {"nom": "Le Galion", "pos": [0, 0], "style": "nu", "etage": 4.5, "rayon": 5, "acces": [[[6.2, -14.4], [6.2, -4.8]], [[-6.2, 14.4], [-6.2, 4.8]]]},
+    {"nom": "Camp des Naufrageurs", "pos": [-38, 26], "style": "bivouac"},
+    {"nom": "Camp des Rescapés", "pos": [38, -26], "style": "bivouac"}
+  ],
+  "brume": [
+    {"centre": [-30, -46], "taille": [34, 16]},
+    {"centre": [30, 46], "taille": [34, 16]}
+  ],
+  "chemins": [
+    [[-57, -27], [-32, -8], [-13, 0], [13, 0], [32, 8], [57, 27]],
+    [[-57, -27], [-56, 4], [-38, 26]],
+    [[57, 27], [56, -4], [38, -26]],
+    [[-38, 26], [-14, 22], [-6.2, 15]],
+    [[38, -26], [14, -22], [6.2, -15]]
+  ],
+  "voies": [
+    {"points": [[-57, -27], [-32, -8], [-13, 0], [13, 0], [32, 8], [57, 27]], "soldats": 5, "mages": 1, "lourds": 1, "lourd_toutes_les": 2}
+  ],
+  "patrouilles": [
+    {"trajet": [[-40, -50], [-20, -50], [-20, -42], [-40, -42]], "nombre": 1},
+    {"trajet": [[40, 50], [20, 50], [20, 42], [40, 42]], "nombre": 1}
+  ],
+  "obstacles": [
+    {"type": "galion", "pos": [0, 0], "angle": 90},
+    {"type": "squelette", "pos": [-40, 2], "angle": 100, "miroir": true},
+    {"type": "bassin", "pos": [-18, 38], "rayon": 8, "miroir": true},
+    {"type": "bassin", "pos": [-16, -28], "rayon": 7, "miroir": true},
+    {"type": "bateau", "pos": [-26, -30], "angle": 40, "taille": [9, 2.4, 3.4], "miroir": true},
+    {"type": "bateau", "pos": [-12, 46], "angle": -30, "taille": [10, 2.6, 3.6], "miroir": true},
+    {"type": "bateau", "pos": [-62, 20], "angle": 70, "taille": [9, 2.4, 3.4], "miroir": true},
+    {"type": "bateau", "pos": [20, -46], "angle": 15, "taille": [12, 3, 4.2], "miroir": true},
+    {"type": "caisses", "pos": [-18, 10], "angle": 50, "miroir": true},
+    {"type": "caisses", "pos": [-12, -16], "angle": 20, "miroir": true},
+    {"type": "caisses", "pos": [-48, 14], "angle": 0, "miroir": true},
+    {"type": "caisses", "pos": [-22, 20], "angle": 80, "miroir": true},
+    {"type": "muret", "pos": [-24, -14], "angle": 20, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-46, -12], "angle": 60, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-24, 8], "angle": 70, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "dune", "pos": [-62, -6], "angle": 60, "taille": [16, 1.8, 10], "miroir": true},
+    {"type": "dune", "pos": [-50, 44], "angle": 10, "taille": [24, 2.4, 13], "miroir": true},
+    {"type": "dune", "pos": [-70, 36], "angle": 80, "taille": [20, 2.2, 11], "miroir": true},
+    {"type": "dune", "pos": [8, -40], "angle": 20, "taille": [18, 1.8, 9], "miroir": true},
+    {"type": "tente", "pos": [-78, -38], "angle": 70, "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [-76, -22], "angle": 100, "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [-64, -46], "angle": 20, "camp": 0, "miroir": true},
+    {"type": "palissade", "pos": [-58, -40], "angle": 70, "taille": [8, 2.6, 0.6], "miroir": true},
+    {"type": "palissade", "pos": [-68, -18], "angle": 10, "taille": [8, 2.6, 0.6], "miroir": true},
+    {"type": "rocher", "pos": [-28, 50], "rayon": 4, "haut": 4.5, "miroir": true},
+    {"type": "rocher", "pos": [-76, 8], "rayon": 4, "haut": 5, "miroir": true},
+    {"type": "rocher", "pos": [-4, -52], "rayon": 4, "haut": 4, "miroir": true},
+    {"type": "rocher", "pos": [-52, -52], "rayon": 4, "haut": 5, "miroir": true},
+    {"type": "rocher", "pos": [40, -50], "rayon": 4, "haut": 5, "miroir": true},
+    {"type": "rocher", "pos": [62, -52], "rayon": 5, "haut": 6, "miroir": true},
+    {"type": "bosquet", "pos": [-60, 32], "rayon": 4, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-66, 52], "rayon": 5, "nombre": 5, "miroir": true},
+    {"type": "bosquet", "pos": [-36, 44], "rayon": 4, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-48, -24], "rayon": 3, "nombre": 2, "miroir": true},
+    {"type": "bosquet", "pos": [24, -36], "rayon": 3, "nombre": 3, "miroir": true},
+    {"type": "bosquet", "pos": [56, -42], "rayon": 5, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-78, -6], "rayon": 4, "nombre": 3, "miroir": true},
+    {"type": "bosquet", "pos": [-8, 30], "rayon": 3, "nombre": 2, "miroir": true}
+  ]
+}

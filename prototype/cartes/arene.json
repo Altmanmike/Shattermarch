@@ -1,0 +1,54 @@
+{
+  "essai": true,
+  "nom": "Arène d'essai",
+  "demi_taille": [62, 60],
+  "graine": 7,
+  "defenseur": 1,
+  "capture": 180,
+  "bases": [[-50, 0], [50, 0]],
+  "points": [
+    {"nom": "Nord", "pos": [0, -42], "style": "ruine"},
+    {"nom": "Centre", "pos": [0, 0], "style": "ruine"},
+    {"nom": "Sud", "pos": [0, 42], "style": "ruine"}
+  ],
+  "brume": [
+    {"centre": [0, -21], "taille": [64, 11]},
+    {"centre": [0, 21], "taille": [64, 11]}
+  ],
+  "chemins": [[[-42, -42], [42, -42]], [[-42, 0], [42, 0]], [[-42, 42], [42, 42]], [[-42, -44], [-42, 44]], [[42, -44], [42, 44]]],
+  "voies": [
+    {"points": [[-42, -42], [-2.5, -39], [2.5, -39], [42, -42]], "soldats": 2, "mages": 1, "lourds": 1, "lourd_toutes_les": 3},
+    {"points": [[-42, 0], [-2.5, 3], [2.5, 3], [42, 0]], "soldats": 2, "mages": 1, "lourds": 1, "lourd_toutes_les": 3},
+    {"points": [[-42, 42], [-2.5, 45], [2.5, 45], [42, 42]], "soldats": 2, "mages": 1, "lourds": 1, "lourd_toutes_les": 3}
+  ],
+  "patrouilles": [
+    {"trajet": [[-18, -21]], "nombre": 1},
+    {"trajet": [[0, -21]], "nombre": 1},
+    {"trajet": [[18, -21]], "nombre": 1},
+    {"trajet": [[-18, 21]], "nombre": 1},
+    {"trajet": [[0, 21]], "nombre": 1},
+    {"trajet": [[18, 21]], "nombre": 1}
+  ],
+  "obstacles": [
+    {"type": "bloc", "pos": [-57, -11], "taille": [3, 9, 3], "couleur": "#8f5a5c"},
+    {"type": "bloc", "pos": [-31, -8.5], "taille": [2.5, 3, 7], "couleur": "#9a8378"},
+    {"type": "bloc", "pos": [-20, -7], "taille": [5, 3, 2], "couleur": "#9a8378"},
+    {"type": "bloc", "pos": [-22, -34], "taille": [5, 3, 2], "couleur": "#9a8378"},
+    {"type": "bloc", "pos": [-27, -51], "taille": [2.5, 3, 6], "couleur": "#9a8378"},
+    {"type": "bloc", "pos": [-57, 11], "taille": [3, 9, 3], "couleur": "#8f5a5c"},
+    {"type": "bloc", "pos": [-31, 8.5], "taille": [2.5, 3, 7], "couleur": "#9a8378"},
+    {"type": "bloc", "pos": [-20, 7], "taille": [5, 3, 2], "couleur": "#9a8378"},
+    {"type": "bloc", "pos": [-22, 34], "taille": [5, 3, 2], "couleur": "#9a8378"},
+    {"type": "bloc", "pos": [-27, 51], "taille": [2.5, 3, 6], "couleur": "#9a8378"},
+    {"type": "bloc", "pos": [57, -11], "taille": [3, 9, 3], "couleur": "#8f5a5c"},
+    {"type": "bloc", "pos": [31, -8.5], "taille": [2.5, 3, 7], "couleur": "#9a8378"},
+    {"type": "bloc", "pos": [20, -7], "taille": [5, 3, 2], "couleur": "#9a8378"},
+    {"type": "bloc", "pos": [22, -34], "taille": [5, 3, 2], "couleur": "#9a8378"},
+    {"type": "bloc", "pos": [27, -51], "taille": [2.5, 3, 6], "couleur": "#9a8378"},
+    {"type": "bloc", "pos": [57, 11], "taille": [3, 9, 3], "couleur": "#8f5a5c"},
+    {"type": "bloc", "pos": [31, 8.5], "taille": [2.5, 3, 7], "couleur": "#9a8378"},
+    {"type": "bloc", "pos": [20, 7], "taille": [5, 3, 2], "couleur": "#9a8378"},
+    {"type": "bloc", "pos": [22, 34], "taille": [5, 3, 2], "couleur": "#9a8378"},
+    {"type": "bloc", "pos": [27, 51], "taille": [2.5, 3, 6], "couleur": "#9a8378"}
+  ]
+}

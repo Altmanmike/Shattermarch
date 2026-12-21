@@ -1,0 +1,61 @@
+{
+  "nom": "Port-Saumure",
+  "resume": "L'eau monte et descend. À marée haute, on patauge : seuls les ponts restent rapides.",
+  "ambiance": "cote",
+  "demi_taille": [76, 54],
+  "graine": 52,
+  "defenseur": 1,
+  "capture": 165,
+  "maree": {"basse": 40, "haute": 28},
+  "tours_base": false,
+  "bases": [[-62, -30], [62, 30]],
+  "taniere": {"pos": [-16, 18], "angle": 215},
+  "points": [
+    {"nom": "Le Quai", "pos": [-32, 26], "style": "quai"},
+    {"nom": "Le Phare", "pos": [32, -26], "style": "phare"}
+  ],
+  "brume": [
+    {"centre": [-29, -42], "taille": [30, 18]},
+    {"centre": [29, 42], "taille": [30, 18]}
+  ],
+  "chemins": [
+    [[-58, -28], [-50, -18], [-42, 0], [-37, 20], [-28, 20], [-12, 2], [12, -2], [28, -20], [37, -20], [42, 0], [50, 18], [58, 28]],
+    [[-28, 20], [-20, 31], [-9, 35], [9, 35], [40, 31], [55, 28]],
+    [[28, -20], [20, -31], [9, -35], [-9, -35], [-40, -31], [-55, -28]]
+  ],
+  "voies": [
+    {"points": [[-50, -18], [-42, 0], [-37, 20], [-28, 20], [-12, 2], [12, -2], [28, -20], [37, -20], [42, 0], [50, 18]], "soldats": 4, "mages": 2, "lourds": 1, "lourd_toutes_les": 2}
+  ],
+  "patrouilles": [
+    {"trajet": [[-16, -26], [-38, -26], [-34, -10], [-16, -12]], "nombre": 1},
+    {"trajet": [[16, 26], [38, 26], [34, 10], [16, 12]], "nombre": 1}
+  ],
+  "obstacles": [
+    {"type": "eau", "pos": [0, 19], "taille": [18, 0, 26], "miroir": true},
+    {"type": "eau", "pos": [0, 46], "taille": [18, 0, 16], "miroir": true},
+    {"type": "bateau", "pos": [1, 20], "taille": [9, 2.2, 3.4], "angle": 65, "miroir": true},
+    {"type": "bateau", "pos": [-13, 46], "taille": [8, 2.0, 3.0], "angle": 100, "miroir": true},
+    {"type": "bateau", "pos": [-24, -1], "taille": [8, 2.0, 3.0], "angle": 25, "miroir": true},
+    {"type": "maison", "pos": [-54, 8], "taille": [8, 4.6, 7], "angle": 80, "miroir": true},
+    {"type": "maison", "pos": [-56, 26], "taille": [9, 5.2, 7], "angle": 95, "miroir": true},
+    {"type": "maison", "pos": [-46, 43], "taille": [9, 4.6, 7], "angle": 160, "miroir": true},
+    {"type": "maison", "pos": [-25, 47], "taille": [8, 4.4, 6], "angle": 180, "miroir": true},
+    {"type": "caisses", "pos": [-15, 24], "angle": 20, "miroir": true},
+    {"type": "caisses", "pos": [-47, 14], "angle": 70, "miroir": true},
+    {"type": "caisses", "pos": [-13, -18], "angle": 35, "miroir": true},
+    {"type": "caisses", "pos": [-30, 2], "angle": 115, "miroir": true},
+    {"type": "muret", "pos": [-14, 9], "taille": [6, 1.5, 0.9], "angle": 90, "miroir": true},
+    {"type": "muret", "pos": [-14, -8], "taille": [6, 1.5, 0.9], "angle": 70, "miroir": true},
+    {"type": "rocher", "pos": [-67, -4], "rayon": 5, "haut": 7, "miroir": true},
+    {"type": "rocher", "pos": [-66, 44], "rayon": 6, "haut": 9, "miroir": true},
+    {"type": "rocher", "pos": [-30, -18], "rayon": 4, "haut": 6, "miroir": true},
+    {"type": "bosquet", "pos": [-64, 36], "rayon": 6, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-68, 10], "rayon": 6, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-46, -44], "rayon": 6, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-24, -18], "rayon": 4, "nombre": 2, "miroir": true},
+    {"type": "bateau", "pos": [-71, -38], "angle": 80, "taille": [11, 2.6, 4], "miroir": true},
+    {"type": "caisses", "pos": [-66, -43], "angle": 10, "miroir": true},
+    {"type": "caisses", "pos": [-72, -26], "angle": 80, "miroir": true},
+    {"type": "tente", "pos": [-71, -18], "angle": 90, "camp": 0, "miroir": true}
+  ]
+}

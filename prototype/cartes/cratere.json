@@ -1,0 +1,55 @@
+{
+  "nom": "Le Cratère",
+  "resume": "Un seul point, au milieu du volcan. La lave brûle : saute par-dessus.",
+  "ambiance": "cendre",
+  "demi_taille": [66, 64],
+  "graine": 37,
+  "defenseur": 1,
+  "capture": 150,
+  "tours_base": false,
+  "bases": [[-53, 0], [53, 0]],
+  "taniere": {"pos": [0, 52], "angle": -18},
+  "points": [
+    {"nom": "Cœur du cratère", "pos": [0, 0], "style": "cratere"}
+  ],
+  "brume": [
+    {"centre": [49, -49], "taille": [26, 24]},
+    {"centre": [-49, 49], "taille": [26, 24]}
+  ],
+  "chemins": [
+    [[-48, 0], [-12, 0], [0, 4], [12, 0], [48, 0]],
+    [[-33.5, -15.6], [-23.3, -28.8], [-8.3, -36.1], [8.3, -36.1], [23.3, -28.8], [33.5, -15.6], [40.8, -19.0], [28.3, -35.0], [10.1, -43.8], [-10.1, -43.8], [-28.3, -35.0], [-40.8, -19.0], [-33.5, -15.6]],
+    [[33.5, 15.6], [23.3, 28.8], [8.3, 36.1], [-8.3, 36.1], [-23.3, 28.8], [-33.5, 15.6], [-40.8, 19.0], [-28.3, 35.0], [-10.1, 43.8], [10.1, 43.8], [28.3, 35.0], [40.8, 19.0], [33.5, 15.6]]
+  ],
+  "voies": [
+    {"points": [[-42, 0], [-12, 0], [-5, 4], [5, 4], [12, 0], [42, 0]], "soldats": 3, "mages": 2, "lourds": 1, "lourd_toutes_les": 1}
+  ],
+  "patrouilles": [
+    {"trajet": [[-33.5, -15.6], [-23.3, -28.8], [-8.3, -36.1], [8.3, -36.1], [23.3, -28.8], [33.5, -15.6], [40.8, -19.0], [28.3, -35.0], [10.1, -43.8], [-10.1, -43.8], [-28.3, -35.0], [-40.8, -19.0]], "nombre": 2},
+    {"trajet": [[33.5, 15.6], [23.3, 28.8], [8.3, 36.1], [-8.3, 36.1], [-23.3, 28.8], [-33.5, 15.6], [-40.8, 19.0], [-28.3, 35.0], [-10.1, 43.8], [10.1, 43.8], [28.3, 35.0], [40.8, 19.0]], "nombre": 2}
+  ],
+  "obstacles": [
+    {"type": "rocher", "pos": [20.8, 12.0], "rayon": 7, "haut": 10, "miroir": true},
+    {"type": "rocher", "pos": [0.0, 24.0], "rayon": 7, "haut": 13, "miroir": true},
+    {"type": "rocher", "pos": [-20.8, 12.0], "rayon": 7, "haut": 8, "miroir": true},
+    {"type": "lave", "pos": [12.5, 21.7], "rayon": 3, "miroir": true},
+    {"type": "lave", "pos": [-12.5, 21.7], "rayon": 3, "miroir": true},
+    {"type": "lave", "pos": [-18, -55], "rayon": 6, "miroir": true},
+    {"type": "lave", "pos": [22, -54], "rayon": 5, "miroir": true},
+    {"type": "rocher", "pos": [13, -57], "rayon": 5, "haut": 9, "miroir": true},
+    {"type": "rocher", "pos": [-55, -30], "rayon": 6, "haut": 12, "miroir": true},
+    {"type": "rocher", "pos": [56, -24], "rayon": 5, "haut": 8, "miroir": true},
+    {"type": "rocher", "pos": [-38, -54], "rayon": 5, "haut": 7, "miroir": true},
+    {"type": "muret", "pos": [-34, -8], "taille": [6, 1.5, 0.9], "angle": 75, "miroir": true},
+    {"type": "muret", "pos": [-34, 8], "taille": [6, 1.5, 0.9], "angle": 105, "miroir": true},
+    {"type": "muret", "pos": [-12, -14.5], "taille": [6, 1.5, 0.9], "angle": 20, "miroir": true},
+    {"type": "bosquet", "pos": [-50, -48], "rayon": 8, "nombre": 7, "miroir": true},
+    {"type": "bosquet", "pos": [-57, -14], "rayon": 5, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [10, -52], "rayon": 4, "nombre": 3, "miroir": true},
+    {"type": "bosquet", "pos": [32, -17], "rayon": 5, "nombre": 4, "miroir": true},
+    {"type": "aiguille", "pos": [-60, -10], "angle": 20, "haut": 9, "miroir": true},
+    {"type": "aiguille", "pos": [-60, 10], "angle": 60, "haut": 9, "miroir": true},
+    {"type": "aiguille", "pos": [-63, -4], "angle": 100, "haut": 12, "miroir": true},
+    {"type": "aiguille", "pos": [-63, 5], "angle": 140, "haut": 11, "miroir": true}
+  ]
+}

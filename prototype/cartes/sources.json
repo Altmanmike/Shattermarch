@@ -1,0 +1,70 @@
+{
+  "nom": "Les Sources Blanches",
+  "resume": "Deux plateaux de calcaire à prendre ensemble. Les geysers y propulsent, les bains chauds soignent.",
+  "ambiance": "sources",
+  "demi_taille": [76, 62],
+  "graine": 233,
+  "defenseur": 1,
+  "capture": 130,
+  "tours_base": true,
+  "bases": [[-62, -34], [62, 34]],
+  "taniere": {"pos": [34, -40], "angle": 0},
+  "points": [
+    {"nom": "Bassin de Nacre", "pos": [-18, 24], "style": "nu", "etage": 4.5, "rayon": 8.5, "acces": [[[-37.4, 24], [-28, 24]], [[1.4, 24], [-8, 24]]]},
+    {"nom": "Bassin d'Opale", "pos": [18, -24], "style": "nu", "etage": 4.5, "rayon": 8.5, "acces": [[[37.4, -24], [28, -24]], [[-1.4, -24], [8, -24]]]}
+  ],
+  "brume": [
+    {"centre": [-48, 44], "taille": [28, 18]},
+    {"centre": [48, -44], "taille": [28, 18]}
+  ],
+  "chemins": [
+    [[-52, -28], [-22, -10], [-2, -11.5], [12, -3], [22, 10], [52, 28]],
+    [[-52, -28], [-22, -10], [-12, 3], [2, 11.5], [22, 10], [52, 28]],
+    [[-52, -28], [-42, 6], [-37, 24]],
+    [[52, 28], [42, -6], [37, -24]],
+    [[-22, -10], [-1, -24]],
+    [[22, 10], [1, 24]]
+  ],
+  "voies": [
+    {"points": [[-52, -28], [-22, -10], [-2, -11.5], [12, -3], [22, 10], [52, 28]], "soldats": 3, "mages": 1, "lourds": 1, "lourd_toutes_les": 3},
+    {"points": [[-52, -28], [-22, -10], [-12, 3], [2, 11.5], [22, 10], [52, 28]], "soldats": 3, "mages": 1, "lourds": 1, "lourd_toutes_les": 3}
+  ],
+  "patrouilles": [
+    {"trajet": [[-58, 40], [-42, 40], [-42, 48], [-58, 48]], "nombre": 1},
+    {"trajet": [[58, -40], [42, -40], [42, -48], [58, -48]], "nombre": 1}
+  ],
+  "obstacles": [
+    {"type": "bassin", "pos": [0, 0], "rayon": 8.5, "soin": true},
+    {"type": "vasques", "pos": [-18, 24], "miroir": true},
+    {"type": "geyser", "pos": [-18, 38.6], "miroir": true},
+    {"type": "geyser", "pos": [-18, 9.4], "miroir": true},
+    {"type": "geyser", "pos": [-46, -6], "miroir": true},
+    {"type": "bassin", "pos": [-60, 4], "rayon": 5.5, "soin": true, "miroir": true},
+    {"type": "bassin", "pos": [-10, -42], "rayon": 5, "miroir": true},
+    {"type": "statue", "pos": [-28, -26], "angle": 30, "miroir": true},
+    {"type": "arche", "pos": [-38, -20], "angle": 30, "miroir": true},
+    {"type": "muret", "pos": [-30, -4], "angle": 40, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-12, -22], "angle": 20, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-44, 14], "angle": 80, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [6, 44], "angle": 10, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-34, -38], "angle": 10, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-14, -15.5], "angle": 70, "taille": [5, 1.5, 0.9], "miroir": true},
+    {"type": "manoir", "pos": [-30, -46], "angle": 20, "interieur": "taverne", "miroir": true},
+    {"type": "rocher", "pos": [-66, 24], "rayon": 5, "haut": 7, "miroir": true},
+    {"type": "rocher", "pos": [-70, 44], "rayon": 6, "haut": 9, "miroir": true},
+    {"type": "rocher", "pos": [-48, 24], "rayon": 3, "haut": 4, "miroir": true},
+    {"type": "rocher", "pos": [-8, -56], "rayon": 5, "haut": 7, "miroir": true},
+    {"type": "rocher", "pos": [10, -46], "rayon": 4, "haut": 5, "miroir": true},
+    {"type": "rocher", "pos": [-52, -54], "rayon": 5, "haut": 6, "miroir": true},
+    {"type": "rocher", "pos": [-70, -10], "rayon": 4, "haut": 6, "miroir": true},
+    {"type": "rocher", "pos": [4, 52], "rayon": 4, "haut": 5, "miroir": true},
+    {"type": "bosquet", "pos": [-54, 16], "rayon": 4, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-28, 52], "rayon": 6, "nombre": 5, "miroir": true},
+    {"type": "bosquet", "pos": [-46, -46], "rayon": 4, "nombre": 3, "miroir": true},
+    {"type": "bosquet", "pos": [-18, -54], "rayon": 4, "nombre": 3, "miroir": true},
+    {"type": "bosquet", "pos": [-60, 56], "rayon": 5, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-2, 44], "rayon": 3, "nombre": 3, "miroir": true},
+    {"type": "bosquet", "pos": [46, -44], "rayon": 3, "nombre": 2, "miroir": true},
+    {"type": "bosquet", "pos": [-26, -18], "rayon": 3, "nombre": 2, "miroir": true}
+  ]
+}

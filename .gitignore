@@ -1,0 +1,7 @@
+# refait par Godot à la première ouverture
+.godot/
+# photos d'essai
+prototype/shots/
+.tokensave/
+__pycache__/
+*.blend1

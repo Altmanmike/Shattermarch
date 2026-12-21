@@ -1,0 +1,64 @@
+{
+  "nom": "Les Grands Moulins",
+  "resume": "Des champs de blé à perte de vue, une ferme au milieu et un moulin de chaque côté.",
+  "ambiance": "ble",
+  "demi_taille": [80, 58],
+  "graine": 83,
+  "defenseur": 1,
+  "capture": 150,
+  "tours_base": false,
+  "bases": [[-67, 24], [67, -24]],
+  "taniere": {"pos": [13, 18], "angle": 190},
+  "points": [
+    {"nom": "Moulin du Vent", "pos": [-8, -38], "style": "nu"},
+    {"nom": "Moulin du Pain", "pos": [8, 38], "style": "nu"}
+  ],
+  "brume": [
+    {"centre": [-46, -36], "taille": [26, 16]},
+    {"centre": [46, 36], "taille": [26, 16]}
+  ],
+  "chemins": [
+    [[-56, 16], [-38, -14], [-14, -26], [14, -26], [38, -28], [56, -16]],
+    [[-56, 16], [-38, 28], [-14, 26], [14, 26], [38, 14], [56, -16]],
+    [[-56, 16], [-30, 20], [-22, 0], [0, 0]],
+    [[56, -16], [30, -20], [22, 0], [0, 0]],
+    [[-14, -26], [-8, -38]],
+    [[14, 26], [8, 38]]
+  ],
+  "voies": [
+    {"points": [[-56, 16], [-38, -14], [-14, -26], [14, -26], [38, -28], [56, -16]], "soldats": 3, "mages": 1, "lourds": 1, "lourd_toutes_les": 3},
+    {"points": [[-56, 16], [-38, 28], [-14, 26], [14, 26], [38, 14], [56, -16]], "soldats": 3, "mages": 1, "lourds": 1, "lourd_toutes_les": 3}
+  ],
+  "patrouilles": [
+    {"trajet": [[-4, -10], [-30, -10], [-30, 14], [-22, 14], [-22, -10]], "nombre": 1},
+    {"trajet": [[4, 10], [30, 10], [30, -14], [22, -14], [22, 10]], "nombre": 1}
+  ],
+  "obstacles": [
+    {"type": "moulin", "pos": [-8, -49], "miroir": true},
+    {"type": "moulin", "pos": [30, -44], "angle": -20, "miroir": true},
+    {"type": "manoir", "pos": [-12, 1], "interieur": "taverne", "angle": 90, "miroir": true},
+    {"type": "chariot", "pos": [0, -14], "angle": 20, "miroir": true},
+    {"type": "chariot", "pos": [-24, 22], "angle": 70, "miroir": true},
+    {"type": "muret", "pos": [8, -16], "angle": 20, "taille": [7, 1.5, 0.9], "miroir": true},
+    {"type": "champ", "pos": [-44, 4], "angle": 10, "taille": [16, 0, 16], "miroir": true},
+    {"type": "champ", "pos": [26, -12], "angle": -12, "taille": [18, 0, 14], "miroir": true},
+    {"type": "champ", "pos": [-30, -50], "taille": [16, 0, 10], "miroir": true},
+    {"type": "champ", "pos": [56, -40], "angle": 8, "taille": [16, 0, 14], "miroir": true},
+    {"type": "champ", "pos": [-24, 44], "angle": 5, "taille": [18, 0, 12], "miroir": true},
+    {"type": "manoir", "pos": [-72, -6], "interieur": "maison", "angle": 80, "miroir": true},
+    {"type": "tente", "pos": [-76, 30], "angle": 90, "camp": 0, "miroir": true},
+    {"type": "chariot", "pos": [-70, 40], "angle": 10, "miroir": true},
+    {"type": "chariot", "pos": [-58, 32], "angle": 130, "miroir": true},
+    {"type": "moulin", "pos": [-58, 48], "angle": 40, "miroir": true},
+    {"type": "muret", "pos": [-22, -36], "angle": 80, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [4, -32], "angle": 10, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-40, -4], "angle": 60, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "rocher", "pos": [-74, -40], "rayon": 6, "haut": 7, "miroir": true},
+    {"type": "rocher", "pos": [48, -50], "rayon": 5, "haut": 6, "miroir": true},
+    {"type": "rocher", "pos": [20, -52], "rayon": 4, "haut": 5, "miroir": true},
+    {"type": "bosquet", "pos": [-60, -50], "rayon": 7, "nombre": 6, "miroir": true},
+    {"type": "bosquet", "pos": [68, -44], "rayon": 6, "nombre": 5, "miroir": true},
+    {"type": "bosquet", "pos": [-40, 30], "rayon": 5, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [14, -4], "rayon": 4, "nombre": 3, "miroir": true}
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "nom": "La Nécropole",
+  "resume": "Au clair de lune. Le mausolée domine la plaine : il se prend en haut des marches.",
+  "ambiance": "nuit",
+  "demi_taille": [70, 66],
+  "graine": 151,
+  "defenseur": 1,
+  "capture": 160,
+  "tours_base": false,
+  "bases": [[-55, 48], [55, -48]],
+  "taniere": {"pos": [-15, -24], "angle": 0},
+  "points": [
+    {"nom": "Le Mausolée", "pos": [0, 0], "style": "nu", "etage": 2.2, "acces": [[[12.8, 0], [6.5, 0]], [[-12.8, 0], [-6.5, 0]], [[0, 12.8], [0, 6.5]], [[0, -12.8], [0, -6.5]]]},
+    {"nom": "Les Anciens", "pos": [-42, -22], "style": "ruine"},
+    {"nom": "Les Dormeurs", "pos": [42, 22], "style": "ruine"}
+  ],
+  "brume": [
+    {"centre": [-14, -48], "taille": [34, 18]},
+    {"centre": [14, 48], "taille": [34, 18]}
+  ],
+  "chemins": [
+    [[-46, 40], [-32, 20], [-16, -16], [16, -19], [36, -26], [46, -40]],
+    [[-46, 40], [-36, 26], [-16, 19], [16, 16], [32, -20], [46, -40]],
+    [[-46, 40], [-50, 0], [-42, -22], [-16, -16]],
+    [[46, -40], [50, 0], [42, 22], [16, 16]]
+  ],
+  "voies": [
+    {"points": [[-46, 40], [-32, 20], [-16, -16], [16, -19], [36, -26], [46, -40]], "soldats": 3, "mages": 2, "lourds": 1, "lourd_toutes_les": 3},
+    {"points": [[-46, 40], [-36, 26], [-16, 19], [16, 16], [32, -20], [46, -40]], "soldats": 3, "mages": 2, "lourds": 1, "lourd_toutes_les": 3}
+  ],
+  "patrouilles": [
+    {"trajet": [[-34, -38], [6, -38], [6, -56], [-34, -56]], "nombre": 1},
+    {"trajet": [[34, 38], [-6, 38], [-6, 56], [34, 56]], "nombre": 1}
+  ],
+  "obstacles": [
+    {"type": "terrasse", "pos": [0, 0], "taille": [17, 2.2, 17], "decor": "mausolee"},
+    {"type": "tombes", "pos": [-24, -32], "nombre": 6, "miroir": true},
+    {"type": "tombes", "pos": [-56, -20], "angle": 90, "nombre": 6, "miroir": true},
+    {"type": "tombes", "pos": [-40, -40], "nombre": 6, "miroir": true},
+    {"type": "tombes", "pos": [22, -40], "angle": 30, "nombre": 6, "miroir": true},
+    {"type": "tombes", "pos": [-6, -30], "nombre": 6, "miroir": true},
+    {"type": "statue", "pos": [-31, -6], "angle": 90, "miroir": true},
+    {"type": "menhir", "pos": [29, -2], "angle": 20, "haut": 5, "miroir": true},
+    {"type": "menhir", "pos": [-37, 4], "angle": 70, "haut": 4.4, "miroir": true},
+    {"type": "arche", "pos": [-56, 27], "angle": 30, "miroir": true},
+    {"type": "arche", "pos": [-24, -16], "angle": 60, "miroir": true},
+    {"type": "manoir", "pos": [-58, 6], "interieur": "bibliotheque", "angle": 90, "miroir": true},
+    {"type": "arche", "pos": [50, -12], "angle": 90, "miroir": true},
+    {"type": "tente", "pos": [-65, 44], "angle": 90, "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [-52, 59], "angle": 10, "camp": 0, "miroir": true},
+    {"type": "menhir", "pos": [-44, 56], "angle": 30, "haut": 5, "miroir": true},
+    {"type": "menhir", "pos": [-64, 36], "angle": 60, "haut": 5, "miroir": true},
+    {"type": "menhir", "pos": [-66, 56], "angle": 10, "haut": 6, "miroir": true},
+    {"type": "muret", "pos": [-34, -8], "angle": 70, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [6, -34], "angle": 10, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-12, 24], "angle": 20, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "rocher", "pos": [-64, -50], "rayon": 7, "haut": 9, "miroir": true},
+    {"type": "rocher", "pos": [60, -60], "rayon": 6, "haut": 8, "miroir": true},
+    {"type": "rocher", "pos": [30, -56], "rayon": 5, "haut": 7, "miroir": true},
+    {"type": "rocher", "pos": [-64, -36], "rayon": 4, "haut": 6, "miroir": true},
+    {"type": "bosquet", "pos": [-50, -56], "rayon": 6, "nombre": 5, "miroir": true},
+    {"type": "bosquet", "pos": [64, -28], "rayon": 6, "nombre": 5, "miroir": true},
+    {"type": "bosquet", "pos": [44, -56], "rayon": 5, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-20, 44], "rayon": 6, "nombre": 5, "miroir": true},
+    {"type": "bosquet", "pos": [-62, 22], "rayon": 4, "nombre": 3, "miroir": true}
+  ]
+}

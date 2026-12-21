@@ -1,0 +1,277 @@
+[
+ {
+  "id": "brisemarche",
+  "nom": "Brisemarche",
+  "texte": "Le continent des bocages, des villes et des ports.",
+  "territoires": [
+   {
+    "carte": "base",
+    "pos": [
+     0.184,
+     0.343
+    ],
+    "camp": 0
+   },
+   {
+    "carte": "moulins",
+    "pos": [
+     0.233,
+     0.704
+    ],
+    "camp": 0
+   },
+   {
+    "carte": "chateau",
+    "pos": [
+     0.474,
+     0.27
+    ],
+    "camp": 0
+   },
+   {
+    "carte": "abbaye",
+    "pos": [
+     0.505,
+     0.723
+    ],
+    "camp": 1
+   },
+   {
+    "carte": "ville",
+    "pos": [
+     0.76,
+     0.28
+    ],
+    "camp": 1
+   },
+   {
+    "carte": "port",
+    "pos": [
+     0.795,
+     0.655
+    ],
+    "camp": 1
+   }
+  ],
+  "liens": [
+   [
+    "base",
+    "moulins"
+   ],
+   [
+    "base",
+    "chateau"
+   ],
+   [
+    "moulins",
+    "chateau"
+   ],
+   [
+    "moulins",
+    "abbaye"
+   ],
+   [
+    "chateau",
+    "abbaye"
+   ],
+   [
+    "chateau",
+    "ville"
+   ],
+   [
+    "abbaye",
+    "ville"
+   ],
+   [
+    "abbaye",
+    "port"
+   ],
+   [
+    "ville",
+    "port"
+   ]
+  ]
+ },
+ {
+  "id": "givrombre",
+  "nom": "Givrombre",
+  "texte": "Glace au nord, lave au sud, et des tombes entre les deux.",
+  "territoires": [
+   {
+    "carte": "guet",
+    "pos": [
+     0.268,
+     0.301
+    ],
+    "camp": 0
+   },
+   {
+    "carte": "necropole",
+    "pos": [
+     0.184,
+     0.69
+    ],
+    "camp": 0
+   },
+   {
+    "carte": "fort",
+    "pos": [
+     0.543,
+     0.304
+    ],
+    "camp": 0
+   },
+   {
+    "carte": "mines",
+    "pos": [
+     0.499,
+     0.71
+    ],
+    "camp": 1
+   },
+   {
+    "carte": "citadelle",
+    "pos": [
+     0.774,
+     0.703
+    ],
+    "camp": 1
+   },
+   {
+    "carte": "cratere",
+    "pos": [
+     0.797,
+     0.312
+    ],
+    "camp": 1
+   }
+  ],
+  "liens": [
+   [
+    "guet",
+    "necropole"
+   ],
+   [
+    "guet",
+    "fort"
+   ],
+   [
+    "guet",
+    "mines"
+   ],
+   [
+    "necropole",
+    "mines"
+   ],
+   [
+    "fort",
+    "mines"
+   ],
+   [
+    "fort",
+    "cratere"
+   ],
+   [
+    "mines",
+    "citadelle"
+   ],
+   [
+    "citadelle",
+    "cratere"
+   ]
+  ]
+ },
+ {
+  "id": "solambre",
+  "nom": "Solambre",
+  "texte": "Le continent du soleil : sables, jungle et cités de grès.",
+  "territoires": [
+   {
+    "carte": "sources",
+    "pos": [
+     0.219,
+     0.268
+    ],
+    "camp": 0
+   },
+   {
+    "carte": "oasis",
+    "pos": [
+     0.241,
+     0.691
+    ],
+    "camp": 0
+   },
+   {
+    "carte": "souk",
+    "pos": [
+     0.479,
+     0.371
+    ],
+    "camp": 0
+   },
+   {
+    "carte": "pyramide",
+    "pos": [
+     0.586,
+     0.721
+    ],
+    "camp": 1
+   },
+   {
+    "carte": "jungle",
+    "pos": [
+     0.779,
+     0.265
+    ],
+    "camp": 1
+   },
+   {
+    "carte": "epaves",
+    "pos": [
+     0.831,
+     0.641
+    ],
+    "camp": 1
+   }
+  ],
+  "liens": [
+   [
+    "sources",
+    "oasis"
+   ],
+   [
+    "sources",
+    "souk"
+   ],
+   [
+    "oasis",
+    "souk"
+   ],
+   [
+    "oasis",
+    "pyramide"
+   ],
+   [
+    "souk",
+    "pyramide"
+   ],
+   [
+    "souk",
+    "jungle"
+   ],
+   [
+    "pyramide",
+    "jungle"
+   ],
+   [
+    "pyramide",
+    "epaves"
+   ],
+   [
+    "jungle",
+    "epaves"
+   ]
+  ]
+ }
+]

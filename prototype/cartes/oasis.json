@@ -1,0 +1,78 @@
+{
+  "nom": "L'Oasis d'Ambre",
+  "resume": "Quatre points autour d'un lac, dans les dunes. La tempête de sable se lève et cache tout le monde.",
+  "ambiance": "desert",
+  "demi_taille": [86, 62],
+  "graine": 211,
+  "defenseur": 1,
+  "capture": 140,
+  "tours_base": false,
+  "tempete": {"calme": 75, "souffle": 25},
+  "bases": [[-72, 36], [72, -36]],
+  "taniere": {"pos": [13, 28], "angle": 180},
+  "points": [
+    {"nom": "Les Dattiers", "pos": [-22, 31], "style": "obelisque"},
+    {"nom": "Puits des Nomades", "pos": [-30, -28], "style": "bivouac"},
+    {"nom": "Puits du Chamelier", "pos": [30, 28], "style": "bivouac"},
+    {"nom": "Les Tamaris", "pos": [22, -31], "style": "obelisque"}
+  ],
+  "brume": [
+    {"centre": [-62, -34], "taille": [28, 18]},
+    {"centre": [62, 34], "taille": [28, 18]}
+  ],
+  "chemins": [
+    [[-60, 30], [-36, 10], [-14, 16], [14, 14], [38, -2], [60, -30]],
+    [[-60, 30], [-38, 2], [-14, -14], [14, -16], [36, -10], [60, -30]],
+    [[-60, 30], [-22, 31], [-14, 16]],
+    [[60, -30], [22, -31], [14, -16]],
+    [[-38, 2], [-30, -28], [22, -31]],
+    [[38, -2], [30, 28], [-22, 31]]
+  ],
+  "voies": [
+    {"points": [[-60, 30], [-36, 10], [-14, 16], [14, 14], [38, -2], [60, -30]], "soldats": 3, "mages": 1, "lourds": 1, "lourd_toutes_les": 3},
+    {"points": [[-60, 30], [-38, 2], [-14, -14], [14, -16], [36, -10], [60, -30]], "soldats": 3, "mages": 1, "lourds": 1, "lourd_toutes_les": 3}
+  ],
+  "patrouilles": [
+    {"trajet": [[-71, -39], [-53, -39], [-53, -29], [-71, -29]], "nombre": 1},
+    {"trajet": [[71, 39], [53, 39], [53, 29], [71, 29]], "nombre": 1}
+  ],
+  "obstacles": [
+    {"type": "bassin", "pos": [0, 0], "rayon": 11.5},
+    {"type": "bosquet", "pos": [-13, -3], "rayon": 2.5, "nombre": 3, "miroir": true},
+    {"type": "bosquet", "pos": [3, -13], "rayon": 2, "nombre": 2, "miroir": true},
+    {"type": "bosquet", "pos": [-9, -12], "rayon": 2, "nombre": 2, "miroir": true},
+    {"type": "squelette", "pos": [-52, -8], "angle": 25, "miroir": true},
+    {"type": "dune", "pos": [-46, 30], "angle": 20, "taille": [20, 2.4, 13], "miroir": true},
+    {"type": "dune", "pos": [-58, 10], "angle": -40, "taille": [18, 2.0, 11], "miroir": true},
+    {"type": "dune", "pos": [-2, 44], "angle": 10, "taille": [26, 2.8, 15], "miroir": true},
+    {"type": "dune", "pos": [-50, -46], "angle": 0, "taille": [22, 2.4, 12], "miroir": true},
+    {"type": "dune", "pos": [56, -8], "angle": 70, "taille": [20, 2.2, 12], "miroir": true},
+    {"type": "dune", "pos": [-40, 50], "angle": -15, "taille": [22, 2.6, 13], "miroir": true},
+    {"type": "etal", "pos": [-33, 19], "angle": 20, "miroir": true},
+    {"type": "etal", "pos": [-25, 4], "angle": 80, "miroir": true},
+    {"type": "muret", "pos": [-22, -14], "angle": 30, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-44, -16], "angle": 70, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-8, 24], "angle": 10, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-38, 22], "angle": 80, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "chariot", "pos": [-47, 28], "angle": 40, "miroir": true},
+    {"type": "caisses", "pos": [-21, 9.5], "angle": 10, "miroir": true},
+    {"type": "tente", "pos": [-80, 30], "angle": 80, "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [-78, 44], "angle": 110, "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [-64, 48], "angle": 160, "camp": 0, "miroir": true},
+    {"type": "palissade", "pos": [-62, 40], "angle": 60, "taille": [9, 2.6, 0.6], "miroir": true},
+    {"type": "palissade", "pos": [-70, 24], "angle": 10, "taille": [9, 2.6, 0.6], "miroir": true},
+    {"type": "rocher", "pos": [-78, 6], "rayon": 6, "haut": 10, "miroir": true},
+    {"type": "rocher", "pos": [-80, -12], "rayon": 5, "haut": 8, "miroir": true},
+    {"type": "rocher", "pos": [-20, -52], "rayon": 6, "haut": 9, "miroir": true},
+    {"type": "rocher", "pos": [-76, -54], "rayon": 6, "haut": 10, "miroir": true},
+    {"type": "rocher", "pos": [-34, -50], "rayon": 4, "haut": 5, "miroir": true},
+    {"type": "rocher", "pos": [0, 56], "rayon": 5, "haut": 7, "miroir": true},
+    {"type": "rocher", "pos": [12, -50], "rayon": 3, "haut": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-34, 40], "rayon": 4, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-76, -2], "rayon": 5, "nombre": 5, "miroir": true},
+    {"type": "bosquet", "pos": [-42, -34], "rayon": 4, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-14, -44], "rayon": 5, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-60, 54], "rayon": 6, "nombre": 5, "miroir": true},
+    {"type": "bosquet", "pos": [44, -22], "rayon": 4, "nombre": 3, "miroir": true}
+  ]
+}

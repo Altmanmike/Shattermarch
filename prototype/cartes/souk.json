@@ -1,0 +1,78 @@
+{
+  "nom": "Le Grand Souk",
+  "resume": "Une cité de grès où l'on se bat sur les toits. Trois points, dont deux en haut des maisons, reliés par des passerelles.",
+  "ambiance": "desert",
+  "demi_taille": [78, 62],
+  "graine": 227,
+  "defenseur": 1,
+  "capture": 160,
+  "tours_base": false,
+  "bases": [[-66, 0], [66, 0]],
+  "taniere": {"pos": [10, -34], "angle": 20},
+  "points": [
+    {"nom": "Le Caravansérail", "pos": [0, 0], "style": "nu", "rayon": 8},
+    {"nom": "Toit des Teinturiers", "pos": [-4, -38], "style": "nu", "etage": 4.5, "rayon": 6.5, "acces": [[[1.2, -46.6], [-7.7, -46.6]]]},
+    {"nom": "Toit des Épices", "pos": [4, 38], "style": "nu", "etage": 4.5, "rayon": 6.5, "acces": [[[-1.2, 46.6], [7.7, 46.6]]]}
+  ],
+  "brume": [
+    {"centre": [-60, -48], "taille": [28, 18]},
+    {"centre": [60, 48], "taille": [28, 18]}
+  ],
+  "chemins": [
+    [[-54, 0], [54, 0]],
+    [[-46, 0], [-45, -26], [-18, -25], [18, -24], [22, -8], [22, 0]],
+    [[46, 0], [45, 26], [18, 25], [-18, 24], [-22, 8], [-22, 0]],
+    [[-18, -25], [-19, -50], [14, -50], [18, -24]],
+    [[18, 25], [19, 50], [-14, 50], [-18, 24]],
+    [[0, -16], [0, -25]],
+    [[0, 16], [0, 25]]
+  ],
+  "voies": [
+    {"points": [[-54, 0], [-16, 0], [-5, -2.7], [5, -2.7], [16, 0], [54, 0]], "soldats": 3, "mages": 1, "lourds": 1, "lourd_toutes_les": 2},
+    {"points": [[-54, 0], [-16, 0], [-5, 2.7], [5, 2.7], [16, 0], [54, 0]], "soldats": 3, "mages": 1, "lourds": 1, "lourd_toutes_les": 2}
+  ],
+  "patrouilles": [
+    {"trajet": [[-68, -52], [-52, -52], [-52, -44], [-68, -44]], "nombre": 1},
+    {"trajet": [[68, 52], [52, 52], [52, 44], [68, 44]], "nombre": 1}
+  ],
+  "obstacles": [
+    {"type": "caravanserail", "pos": [0, 0]},
+    {"type": "riad", "pos": [-4, -38], "taille": [18, 4.5, 15], "angle": 180, "escalier": 1, "miroir": true},
+    {"type": "passerelle", "pos": [0, -23.2], "angle": 90, "taille": [15, 0, 2.2], "miroir": true},
+    {"type": "riad", "pos": [-34, -36], "taille": [14, 4.5, 12], "escalier": -1, "miroir": true},
+    {"type": "passerelle", "pos": [-20, -36], "taille": [14.4, 0, 2.2], "miroir": true},
+    {"type": "riad", "pos": [-32, 36], "taille": [14, 4.5, 12], "angle": 180, "escalier": 1, "dome": true, "miroir": true},
+    {"type": "passerelle", "pos": [-15, 37], "taille": [20.4, 0, 2.2], "miroir": true},
+    {"type": "riad", "pos": [-35, -13], "taille": [12, 4.5, 10], "dome": true, "miroir": true},
+    {"type": "riad", "pos": [-35, 13], "taille": [12, 4.5, 10], "angle": 180, "escalier": -1, "miroir": true},
+    {"type": "riad", "pos": [-56, -24], "taille": [10, 4.5, 10], "miroir": true},
+    {"type": "riad", "pos": [-56, 26], "taille": [11, 4.5, 12], "dome": true, "miroir": true},
+    {"type": "riad", "pos": [26, -46], "taille": [10, 4.5, 10], "nu": true, "miroir": true},
+    {"type": "etal", "pos": [-24, -20], "angle": 90, "miroir": true},
+    {"type": "etal", "pos": [-10, -22], "angle": 0, "miroir": true},
+    {"type": "etal", "pos": [10, -21], "angle": 0, "miroir": true},
+    {"type": "etal", "pos": [-26, 20], "angle": 70, "miroir": true},
+    {"type": "etal", "pos": [-48, -12], "angle": 90, "miroir": true},
+    {"type": "etal", "pos": [-48, 12], "angle": 90, "miroir": true},
+    {"type": "etal", "pos": [21, -31], "angle": 90, "miroir": true},
+    {"type": "etal", "pos": [-44, 44], "angle": 0, "miroir": true},
+    {"type": "caisses", "pos": [-25, -5.5], "angle": 10, "miroir": true},
+    {"type": "caisses", "pos": [-14, -50], "angle": 90, "miroir": true},
+    {"type": "chariot", "pos": [-46, 32], "angle": 80, "miroir": true},
+    {"type": "chariot", "pos": [24, -27], "angle": 5, "miroir": true},
+    {"type": "muret", "pos": [-21, -12], "angle": 90, "taille": [5, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-21, 12], "angle": 90, "taille": [5, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-44, -30], "angle": 0, "taille": [4, 1.5, 0.9], "miroir": true},
+    {"type": "tente", "pos": [-73, -12], "angle": 70, "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [-73, 12], "angle": 110, "camp": 0, "miroir": true},
+    {"type": "bassin", "pos": [-58, 44], "rayon": 5, "miroir": true},
+    {"type": "bosquet", "pos": [-66, 40], "rayon": 4, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-50, 52], "rayon": 5, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [-70, -24], "rayon": 4, "nombre": 3, "miroir": true},
+    {"type": "bosquet", "pos": [-40, -54], "rayon": 4, "nombre": 3, "miroir": true},
+    {"type": "bosquet", "pos": [40, -30], "rayon": 3, "nombre": 2, "miroir": true},
+    {"type": "bosquet", "pos": [-20, 54], "rayon": 4, "nombre": 3, "miroir": true},
+    {"type": "rocher", "pos": [-72, 56], "rayon": 5, "haut": 8, "miroir": true},
+    {"type": "rocher", "pos": [6, -58], "rayon": 3, "haut": 4, "miroir": true}
+  ]
+}

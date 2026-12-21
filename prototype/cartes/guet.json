@@ -1,0 +1,62 @@
+{
+  "nom": "Le Col du Guet",
+  "resume": "Un défilé enneigé entre deux falaises. Les deux points sont en haut des tours de guet.",
+  "ambiance": "neige",
+  "demi_taille": [50, 86],
+  "graine": 109,
+  "defenseur": 1,
+  "capture": 150,
+  "tours_base": false,
+  "bases": [[0, -73], [0, 73]],
+  "taniere": {"pos": [12, -7], "angle": -90},
+  "points": [
+    {"nom": "Tour du Loup", "pos": [-18, -24], "style": "nu", "etage": 4.5, "rayon": 4.6, "acces": [[[-25.3, -17.8], [-14.8, -17.8]]]},
+    {"nom": "Tour de l'Ours", "pos": [18, 24], "style": "nu", "etage": 4.5, "rayon": 4.6, "acces": [[[25.3, 17.8], [14.8, 17.8]]]}
+  ],
+  "brume": [
+    {"centre": [28, -30], "taille": [22, 26]},
+    {"centre": [-28, 30], "taille": [22, 26]}
+  ],
+  "chemins": [
+    [[0, -60], [6, -40], [0, -16], [0, 16], [-6, 40], [0, 60]],
+    [[0, -60], [-22, -44], [-27, -18], [-18, -12], [0, -9]],
+    [[0, 60], [22, 44], [27, 18], [18, 12], [0, 9]]
+  ],
+  "voies": [
+    {"points": [[0, -60], [6, -40], [0, -16], [0, 16], [-6, 40], [0, 60]], "soldats": 5, "mages": 2, "lourds": 1, "lourd_toutes_les": 2}
+  ],
+  "patrouilles": [
+    {"trajet": [[18, -46], [40, -46], [40, -14], [18, -14]], "nombre": 1},
+    {"trajet": [[-18, 46], [-40, 46], [-40, 14], [-18, 14]], "nombre": 1}
+  ],
+  "obstacles": [
+    {"type": "guet", "pos": [-18, -24], "miroir": true},
+    {"type": "menhir", "pos": [12, -28], "angle": 30, "haut": 4, "miroir": true},
+    {"type": "porterie", "pos": [0, 0]},
+    {"type": "courtine", "pos": [18.4, 0], "taille": [23.4, 4.5, 3.2], "escalier": 1, "miroir": true},
+    {"type": "palissade", "pos": [-16, -41], "angle": 15, "taille": [12, 2.6, 0.6], "miroir": true},
+    {"type": "palissade", "pos": [10, -52], "angle": -20, "taille": [10, 2.6, 0.6], "miroir": true},
+    {"type": "palissade", "pos": [-34, -8], "taille": [14, 2.6, 0.6], "miroir": true},
+    {"type": "tente", "pos": [-14, -74], "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [14, -74], "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [-22, -66], "angle": 60, "camp": 0, "miroir": true},
+    {"type": "palissade", "pos": [-8, -62], "angle": 10, "taille": [8, 2.6, 0.6], "miroir": true},
+    {"type": "palissade", "pos": [9, -62], "angle": -10, "taille": [8, 2.6, 0.6], "miroir": true},
+    {"type": "rocher", "pos": [-40, -24], "rayon": 9, "haut": 16, "miroir": true},
+    {"type": "rocher", "pos": [-38, -44], "rayon": 8, "haut": 13, "miroir": true},
+    {"type": "rocher", "pos": [42, 0], "rayon": 8, "haut": 14, "miroir": true},
+    {"type": "rocher", "pos": [-36, -62], "rayon": 8, "haut": 12, "miroir": true},
+    {"type": "rocher", "pos": [40, -60], "rayon": 8, "haut": 14, "miroir": true},
+    {"type": "rocher", "pos": [30, -70], "rayon": 5, "haut": 7, "miroir": true},
+    {"type": "rocher", "pos": [14, -34], "rayon": 3.5, "haut": 5, "miroir": true},
+    {"type": "rocher", "pos": [24, -9], "rayon": 2.5, "haut": 3, "miroir": true},
+    {"type": "etang", "pos": [24, -58], "miroir": true, "rayon": 6},
+    {"type": "muret", "pos": [-5, -32], "angle": 60, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [8, -12], "angle": 20, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "bosquet", "pos": [-26, -52], "rayon": 6, "nombre": 6, "miroir": true},
+    {"type": "bosquet", "pos": [22, -28], "rayon": 6, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [40, -74], "rayon": 6, "nombre": 5, "miroir": true},
+    {"type": "bosquet", "pos": [-42, -78], "rayon": 5, "nombre": 5, "miroir": true},
+    {"type": "bosquet", "pos": [-28, -36], "rayon": 4, "nombre": 3, "miroir": true}
+  ]
+}

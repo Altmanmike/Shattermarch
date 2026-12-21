@@ -1,0 +1,63 @@
+{
+  "nom": "Château-Rouvre",
+  "resume": "Un vrai château : remparts, portes et donjon. Le point central se prend sur la terrasse, à l'étage.",
+  "ambiance": "ete",
+  "demi_taille": [82, 60],
+  "graine": 61,
+  "defenseur": 1,
+  "capture": 170,
+  "tours_base": false,
+  "bases": [[-69, 0], [69, 0]],
+  "taniere": {"pos": [1, -20], "angle": 0},
+  "points": [
+    {"nom": "Le Donjon", "pos": [0, 0], "style": "nu", "etage": 4.5, "acces": [[[-6.4, 11.4], [4.7, 11.4]], [[6.4, -11.4], [-4.7, -11.4]]]},
+    {"nom": "Le Verger", "pos": [-20, 44], "style": "ruine"},
+    {"nom": "Les Écuries", "pos": [20, -44], "style": "ruine"}
+  ],
+  "brume": [
+    {"centre": [-4, -45], "taille": [24, 16]},
+    {"centre": [4, 45], "taille": [24, 16]}
+  ],
+  "chemins": [
+    [[-55, 0], [-36, 0], [-14, 0], [14, 0], [36, 0], [55, 0]],
+    [[-55, 0], [-44, 30], [-20, 44], [12, 38], [17, 30], [17, 14]],
+    [[55, 0], [44, -30], [20, -44], [-12, -38], [-17, -30], [-17, -14]]
+  ],
+  "voies": [
+    {"points": [[-55, 0], [-36, 0], [-14, 0], [14, 0], [36, 0], [55, 0]], "soldats": 5, "mages": 1, "lourds": 1, "lourd_toutes_les": 2}
+  ],
+  "patrouilles": [
+    {"trajet": [[-46, -36], [6, -36], [2, -54], [-40, -54]], "nombre": 1},
+    {"trajet": [[46, 36], [-6, 36], [-2, 54], [40, 54]], "nombre": 1}
+  ],
+  "obstacles": [
+    {"type": "donjon", "pos": [0, 0], "abris": true, "salle": "banquet"},
+    {"type": "porterie", "pos": [-38, 0], "angle": 90, "miroir": true},
+    {"type": "courtine", "pos": [-38, 17.2], "angle": 90, "taille": [21, 4.5, 3.2], "escalier": 1, "miroir": true},
+    {"type": "courtine", "pos": [-38, -17.2], "angle": 90, "taille": [21, 4.5, 3.2], "escalier": -1, "miroir": true},
+    {"type": "courtine", "pos": [-32, -29], "taille": [10, 4.5, 3.2], "miroir": true},
+    {"type": "courtine", "pos": [11, -29], "taille": [52, 4.5, 3.2], "escalier": 1, "miroir": true},
+    {"type": "tour", "pos": [-38, -29], "rayon": 3.2, "haut": 10, "miroir": true},
+    {"type": "tour", "pos": [-38, 29], "rayon": 3.2, "haut": 10, "miroir": true},
+    {"type": "manoir", "pos": [-22, -18], "interieur": "armurerie", "miroir": true},
+    {"type": "chariot", "pos": [-25, 12], "angle": 40, "miroir": true},
+    {"type": "tente", "pos": [-71, -13], "angle": 80, "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [-72, 12], "angle": 100, "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [-63, 18], "angle": 120, "camp": 0, "miroir": true},
+    {"type": "palissade", "pos": [-58, -14], "angle": 75, "taille": [12, 2.6, 0.6], "miroir": true},
+    {"type": "palissade", "pos": [-58, 14], "angle": -75, "taille": [12, 2.6, 0.6], "miroir": true},
+    {"type": "manoir", "pos": [-50, 40], "interieur": "taverne", "angle": 60, "miroir": true},
+    {"type": "chariot", "pos": [-46, -12], "angle": 20, "miroir": true},
+    {"type": "champ", "pos": [-62, -40], "angle": 15, "taille": [18, 0, 12], "miroir": true},
+    {"type": "muret", "pos": [-34, 38], "angle": 70, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-32, 34], "angle": 10, "taille": [6, 1.5, 0.9], "miroir": true},
+    {"type": "rocher", "pos": [-76, 38], "rayon": 6, "haut": 9, "miroir": true},
+    {"type": "rocher", "pos": [60, -50], "rayon": 6, "haut": 8, "miroir": true},
+    {"type": "rocher", "pos": [-74, -28], "rayon": 5, "haut": 8, "miroir": true},
+    {"type": "bosquet", "pos": [-72, 50], "rayon": 8, "nombre": 7, "miroir": true},
+    {"type": "bosquet", "pos": [-36, 54], "rayon": 6, "nombre": 5, "miroir": true},
+    {"type": "bosquet", "pos": [70, -20], "rayon": 7, "nombre": 6, "miroir": true},
+    {"type": "bosquet", "pos": [-50, -30], "rayon": 5, "nombre": 4, "miroir": true},
+    {"type": "bosquet", "pos": [44, -40], "rayon": 5, "nombre": 4, "miroir": true}
+  ]
+}

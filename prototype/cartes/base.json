@@ -1,0 +1,55 @@
+{
+  "nom": "Les Trois Collines",
+  "resume": "Village, carrière et vigie. La carte la plus ouverte, une seule voie au centre.",
+  "demi_taille": [84, 66],
+  "graine": 11,
+  "defenseur": 1,
+  "capture": 180,
+  "bases": [[-70, 0], [70, 0]],
+  "taniere": {"pos": [-2, 36], "angle": 180},
+  "points": [
+    {"nom": "Carrière", "pos": [-16, -38], "style": "carriere"},
+    {"nom": "Village", "pos": [0, 0], "style": "village"},
+    {"nom": "Vigie", "pos": [16, 38], "style": "ruine"}
+  ],
+  "brume": [
+    {"centre": [8, -20], "taille": [56, 11]},
+    {"centre": [-8, 20], "taille": [56, 11]}
+  ],
+  "chemins": [
+    [[-62, 0], [-34, 0], [-10, 4], [0, 5], [10, 4], [34, 0], [62, 0]],
+    [[-62, -6], [-40, -38], [-16, -38], [44, -38], [62, -8]],
+    [[62, 6], [40, 38], [16, 38], [-44, 38], [-62, 8]]
+  ],
+  "voies": [
+    {"points": [[-50, 0], [-34, 0], [-10, 4], [0, 5], [10, 4], [34, 0], [50, 0]], "soldats": 4, "mages": 2, "lourds": 1, "lourd_toutes_les": 2}
+  ],
+  "patrouilles": [
+    {"trajet": [[-12, -19], [26, -19], [26, -26], [2, -26]], "nombre": 2},
+    {"trajet": [[12, 19], [-26, 19], [-26, 26], [-2, 26]], "nombre": 2}
+  ],
+  "obstacles": [
+    {"type": "rocher", "pos": [-34, -20], "rayon": 9, "haut": 11, "miroir": true},
+    {"type": "rocher", "pos": [-38, 22], "rayon": 6, "haut": 7, "miroir": true},
+    {"type": "rocher", "pos": [-54, -50], "rayon": 9, "haut": 14, "miroir": true},
+    {"type": "rocher", "pos": [24, -54], "rayon": 6, "haut": 8, "miroir": true},
+    {"type": "rocher", "pos": [58, -36], "rayon": 6, "haut": 9, "miroir": true},
+    {"type": "rocher", "pos": [4, -57], "rayon": 4, "haut": 5, "miroir": true},
+    {"type": "rocher", "pos": [-20, -13], "rayon": 2.5, "haut": 3.5, "miroir": true},
+    {"type": "maison", "pos": [-9, -15], "taille": [7, 3.4, 5], "angle": 12, "miroir": true},
+    {"type": "maison", "pos": [-19, 12], "taille": [6, 3.2, 5], "angle": -25, "miroir": true},
+    {"type": "maison", "pos": [-30, 10], "taille": [5, 3, 6], "angle": 8, "miroir": true},
+    {"type": "tour", "pos": [34, 50], "rayon": 2.6, "haut": 10},
+    {"type": "tour", "pos": [-34, -50], "rayon": 2.2, "haut": 6},
+    {"type": "muret", "pos": [-26, -7], "taille": [7, 1.5, 0.9], "angle": 70, "miroir": true},
+    {"type": "muret", "pos": [-48, 11], "taille": [8, 1.5, 0.9], "angle": 80, "miroir": true},
+    {"type": "muret", "pos": [-48, -11], "taille": [8, 1.5, 0.9], "angle": 100, "miroir": true},
+    {"type": "muret", "pos": [-34, -33], "taille": [6, 1.5, 0.9], "angle": 90, "miroir": true},
+    {"type": "bosquet", "pos": [-70, -36], "rayon": 10, "nombre": 12, "miroir": true},
+    {"type": "bosquet", "pos": [-68, 34], "rayon": 9, "nombre": 10, "miroir": true},
+    {"type": "bosquet", "pos": [-14, -59], "rayon": 6, "nombre": 7, "miroir": true},
+    {"type": "bosquet", "pos": [44, -56], "rayon": 7, "nombre": 9, "miroir": true},
+    {"type": "bosquet", "pos": [44, -18], "rayon": 6, "nombre": 6, "miroir": true},
+    {"type": "bosquet", "pos": [20, -11], "rayon": 4, "nombre": 4, "miroir": true}
+  ]
+}

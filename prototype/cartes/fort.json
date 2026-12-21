@@ -1,0 +1,68 @@
+{
+  "nom": "Fort-Givre",
+  "resume": "Une forteresse enneigée. Quatre portes, des remparts, et trois points à tenir.",
+  "ambiance": "neige",
+  "demi_taille": [72, 70],
+  "graine": 23,
+  "defenseur": 1,
+  "capture": 120,
+  "tours_base": false,
+  "bases": [[-58, 0], [58, 0]],
+  "taniere": {"pos": [6, 16], "angle": 180},
+  "points": [
+    {"nom": "Forge", "pos": [-20, -40], "style": "forge"},
+    {"nom": "Marché", "pos": [13, -11], "style": "village"},
+    {"nom": "Cour", "pos": [-13, 11], "style": "cour"},
+    {"nom": "Chapelle", "pos": [20, 40], "style": "chapelle"}
+  ],
+  "brume": [
+    {"centre": [40, -53], "taille": [40, 18]},
+    {"centre": [-40, 53], "taille": [40, 18]},
+    {"centre": [0, 0], "taille": [13, 13]}
+  ],
+  "chemins": [
+    [[-52, -4], [-42, -35], [-32, -36], [-8, -36], [36, -36], [52, -6]],
+    [[52, 4], [42, 35], [32, 36], [8, 36], [-36, 36], [-52, 6]],
+    [[-52, 0], [-24, 0]],
+    [[52, 0], [24, 0]],
+    [[-9, -36], [-9, -18]],
+    [[9, 36], [9, 18]]
+  ],
+  "voies": [
+    {"points": [[-46, -16], [-42, -35], [-32, -36], [-8, -36], [36, -36], [46, -16]], "soldats": 3, "mages": 1, "lourds": 1, "lourd_toutes_les": 3},
+    {"points": [[-46, 16], [-36, 36], [8, 36], [32, 36], [42, 35], [46, 16]], "soldats": 3, "mages": 1, "lourds": 1, "lourd_toutes_les": 3}
+  ],
+  "patrouilles": [
+    {"trajet": [[0, -8], [0, 8]], "nombre": 1},
+    {"trajet": [[24, -50], [56, -50], [56, -59], [24, -59]], "nombre": 1},
+    {"trajet": [[-24, 50], [-56, 50], [-56, 59], [-24, 59]], "nombre": 1}
+  ],
+  "obstacles": [
+    {"type": "rempart", "pos": [-22, -26], "taille": [16, 6, 2], "miroir": true},
+    {"type": "rempart", "pos": [13, -26], "taille": [34, 6, 2], "miroir": true},
+    {"type": "rempart", "pos": [-30, -15.5], "taille": [21, 6, 2], "angle": 90, "miroir": true},
+    {"type": "rempart", "pos": [-30, 15.5], "taille": [21, 6, 2], "angle": 90, "miroir": true},
+    {"type": "tour", "pos": [-30, -26], "rayon": 3.2, "haut": 10, "miroir": true},
+    {"type": "tour", "pos": [30, -26], "rayon": 3.2, "haut": 10, "miroir": true},
+    {"type": "bloc", "pos": [-20, -14], "taille": [5, 4, 5], "couleur": "#6d7686", "miroir": true},
+    {"type": "maison", "pos": [-20, -55], "taille": [8, 3.6, 5], "angle": 4, "miroir": true},
+    {"type": "maison", "pos": [-4, -54], "taille": [6, 3.2, 5], "angle": -14, "miroir": true},
+    {"type": "maison", "pos": [12, -46], "taille": [5, 3, 5], "angle": 20, "miroir": true},
+    {"type": "muret", "pos": [-40, -8], "taille": [6, 1.5, 0.9], "angle": 60, "miroir": true},
+    {"type": "muret", "pos": [-40, 8], "taille": [6, 1.5, 0.9], "angle": -60, "miroir": true},
+    {"type": "muret", "pos": [22, -31], "taille": [6, 1.5, 0.9], "angle": 0, "miroir": true},
+    {"type": "etang", "pos": [-58, -42], "rayon": 8, "miroir": true},
+    {"type": "rocher", "pos": [-46, -60], "rayon": 6, "haut": 9, "miroir": true},
+    {"type": "rocher", "pos": [58, -30], "rayon": 6, "haut": 10, "miroir": true},
+    {"type": "rocher", "pos": [14, -62], "rayon": 4, "haut": 6, "miroir": true},
+    {"type": "bosquet", "pos": [-62, -26], "rayon": 8, "nombre": 10, "miroir": true},
+    {"type": "bosquet", "pos": [-38, -50], "rayon": 6, "nombre": 7, "miroir": true},
+    {"type": "bosquet", "pos": [38, -24], "rayon": 5, "nombre": 5, "miroir": true},
+    {"type": "bosquet", "pos": [-8, -62], "rayon": 8, "nombre": 8, "miroir": true},
+    {"type": "palissade", "pos": [-64, -12], "angle": 60, "taille": [10, 2.6, 0.6], "miroir": true},
+    {"type": "palissade", "pos": [-64, 12], "angle": -60, "taille": [10, 2.6, 0.6], "miroir": true},
+    {"type": "tente", "pos": [-67, -5], "angle": 90, "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [-67, 5], "angle": 90, "camp": 0, "miroir": true},
+    {"type": "guet", "pos": [-60, 20], "miroir": true}
+  ]
+}

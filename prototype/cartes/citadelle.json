@@ -1,0 +1,71 @@
+{
+  "nom": "La Citadelle Noire",
+  "resume": "Un seul point, au sommet du donjon. Quatre portes, des fossés de lave, quelques abris là-haut.",
+  "ambiance": "obsidienne",
+  "demi_taille": [74, 74],
+  "graine": 127,
+  "defenseur": 1,
+  "capture": 170,
+  "tours_base": false,
+  "bases": [[-54, -54], [54, 54]],
+  "taniere": {"pos": [-16, 12], "angle": 200},
+  "points": [
+    {"nom": "Le Trône de Cendre", "pos": [0, 0], "style": "nu", "etage": 4.5, "acces": [[[-6.4, 11.4], [4.7, 11.4]], [[6.4, -11.4], [-4.7, -11.4]]]}
+  ],
+  "brume": [
+    {"centre": [-54, 6], "taille": [22, 26]},
+    {"centre": [54, -6], "taille": [22, 26]}
+  ],
+  "chemins": [
+    [[-45, -45], [-53, -20], [-52, -3], [-43, 0], [-14, 0], [14, 0], [43, 0], [52, 3], [53, 20], [45, 45]],
+    [[-45, -45], [-16, -50], [0, -42], [0, -18]],
+    [[45, 45], [16, 50], [0, 42], [0, 18]]
+  ],
+  "voies": [
+    {"points": [[-45, -45], [-53, -20], [-52, -3], [-43, 0], [-14, 0], [14, 0], [43, 0], [52, 3], [53, 20], [45, 45]], "soldats": 4, "mages": 2, "lourds": 2, "lourd_toutes_les": 2}
+  ],
+  "patrouilles": [
+    {"trajet": [[-52, -8], [-64, -8], [-64, 24], [-51, 27]], "nombre": 1},
+    {"trajet": [[52, 8], [64, 8], [64, -24], [51, -27]], "nombre": 1},
+    {"trajet": [[-14, -20], [14, -20]], "nombre": 1},
+    {"trajet": [[14, 20], [-14, 20]], "nombre": 1}
+  ],
+  "obstacles": [
+    {"type": "donjon", "pos": [0, 0], "abris": true, "salle": "trone"},
+    {"type": "porterie", "pos": [-34, 0], "angle": 90, "miroir": true},
+    {"type": "porterie", "pos": [0, -34], "miroir": true},
+    {"type": "courtine", "pos": [-34, 18], "angle": 90, "taille": [22.6, 4.5, 3.2], "escalier": 1, "miroir": true},
+    {"type": "courtine", "pos": [-34, -18], "angle": 90, "taille": [22.6, 4.5, 3.2], "escalier": -1, "miroir": true},
+    {"type": "courtine", "pos": [-18, -34], "taille": [22.6, 4.5, 3.2], "escalier": 1, "miroir": true},
+    {"type": "courtine", "pos": [18, -34], "taille": [22.6, 4.5, 3.2], "escalier": -1, "miroir": true},
+    {"type": "tour", "pos": [-34, -34], "rayon": 4, "haut": 12, "miroir": true},
+    {"type": "tour", "pos": [34, -34], "rayon": 4, "haut": 12, "miroir": true},
+    {"type": "lave", "pos": [-43, -32], "rayon": 4.5, "miroir": true},
+    {"type": "lave", "pos": [-22, -44], "rayon": 5, "miroir": true},
+    {"type": "lave", "pos": [22, -44], "rayon": 5, "miroir": true},
+    {"type": "lave", "pos": [44, -22], "rayon": 5, "miroir": true},
+    {"type": "lave", "pos": [-22, 22], "rayon": 3.4, "miroir": true},
+    {"type": "lave", "pos": [22, -22], "rayon": 3.4, "miroir": true},
+    {"type": "aiguille", "pos": [-62, -44], "angle": 10, "haut": 9, "miroir": true},
+    {"type": "aiguille", "pos": [-44, -62], "angle": 50, "haut": 8, "miroir": true},
+    {"type": "aiguille", "pos": [-66, -60], "angle": 80, "haut": 12, "miroir": true},
+    {"type": "aiguille", "pos": [-60, -68], "angle": 120, "haut": 10, "miroir": true},
+    {"type": "aiguille", "pos": [56, -40], "angle": 30, "haut": 11, "miroir": true},
+    {"type": "aiguille", "pos": [8, -56], "angle": 70, "haut": 7, "miroir": true},
+    {"type": "aiguille", "pos": [-12, -60], "haut": 9, "miroir": true},
+    {"type": "tente", "pos": [-63, -52], "angle": 60, "camp": 0, "miroir": true},
+    {"type": "tente", "pos": [-50, -64], "angle": 20, "camp": 0, "miroir": true},
+    {"type": "muret", "pos": [-40, -8], "angle": 90, "taille": [5, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-40, 9], "angle": 90, "taille": [5, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-7, -41], "taille": [5, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [8, -41], "taille": [5, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-24, -8], "angle": 60, "taille": [5, 1.5, 0.9], "miroir": true},
+    {"type": "muret", "pos": [-24, 9], "angle": -60, "taille": [5, 1.5, 0.9], "miroir": true},
+    {"type": "rocher", "pos": [62, -60], "rayon": 8, "haut": 13, "miroir": true},
+    {"type": "rocher", "pos": [40, -62], "rayon": 6, "haut": 9, "miroir": true},
+    {"type": "rocher", "pos": [66, -30], "rayon": 5, "haut": 8, "miroir": true},
+    {"type": "bosquet", "pos": [-66, -30], "rayon": 6, "nombre": 5, "miroir": true},
+    {"type": "bosquet", "pos": [28, -60], "rayon": 6, "nombre": 5, "miroir": true},
+    {"type": "bosquet", "pos": [66, -10], "rayon": 5, "nombre": 4, "miroir": true}
+  ]
+}

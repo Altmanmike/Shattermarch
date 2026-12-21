@@ -1,0 +1,4 @@
+# Les modèles Meshy d'origine (2,4 Go) ne servent pas au jeu : ils ne sont pas téléchargés d'office.
+# Pour les avoir : git lfs pull --include="modeles/sources/**" --exclude=""
+[lfs]
+	fetchexclude = modeles/sources
