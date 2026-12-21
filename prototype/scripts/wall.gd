@@ -5,6 +5,7 @@ var m
 var id := 0
 var team := 0
 var hp := 300.0
+const Rendu := preload("res://scripts/rendu.gd")
 var life := 12.0
 var size := Vector3.ONE
 
@@ -26,10 +27,10 @@ func setup(match_node, t: int, dims: Vector3, health: float, duration: float, br
 	cs.shape = b
 	cs.position.y = size.y / 2
 	add_child(cs)
-	m.box(self, size, Vector3(0, size.y / 2, 0), Color("8d7a72").lerp(m.D.TEAM_COLOR[t], 0.18))
-	m.box(self, Vector3(size.x + 0.1, 0.18, size.z + 0.1), Vector3(0, size.y - 0.3, 0), m.D.TEAM_COLOR[t])
-	if m.looks:
-		m.looks.paint(self)
+	if m.headless:
+		return
+	var up: Node3D = Rendu.thing(self, "mur", Vector3(0, -size.y, 0), Vector3(size.x / 8.0, size.y / 3.0, size.z / 0.8), 0.0, m.D.TEAM_COLOR[t])
+	create_tween().tween_property(up, "position:y", 0.0, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)      # il jaillit de terre
 
 
 ## Pont de glace : deux rampes et un tablier assez haut pour passer un mur de bastion.
@@ -45,7 +46,12 @@ func _bridge() -> void:
 		cs.position = Vector3(0, part[1], part[2] * (part[0] if part[0] != 0.0 else 1.0))
 		cs.rotation.x = slope * part[0]
 		add_child(cs)
-		m.box(cs, b.size, Vector3.ZERO, Color("bcd6ea"))
+		if m.headless:
+			continue
+		m.box(cs, b.size, Vector3.ZERO, Color("bcd6ea")).material_override = Rendu.matter("objet", {"team": Color("a8d4ee"), "ice": 1.0, "plain": 1.0})
+		for z in range(int(part[3] / 1.3)):         # des cristaux le long des bords
+			for x in [-1, 1]:
+				Rendu.thing(cs, "glace", Vector3(size.x / 2 * x, 0.1, -part[3] / 2 + 0.7 + z * 1.3), Vector3.ONE * randf_range(0.55, 0.95), randf() * TAU, Color.WHITE, {"ice": 1.0})
 		for x in [-1, 1]:
 			m.box(cs, Vector3(0.12, 0.3, part[3]), Vector3(size.x / 2 * x, 0.25, 0), m.D.TEAM_COLOR[team])
 

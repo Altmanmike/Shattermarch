@@ -365,7 +365,10 @@ func build_map(id: String) -> bool:
 		_horizon()
 		looks.dress(ground)
 		looks.grass(ground)
+		looks.ways_dress(ground)
 	flow(0.0)
+	if not headless:
+		preload("res://scripts/sfx.gd").ambience(self, map.tone)
 	return true
 
 
@@ -440,21 +443,23 @@ func _base(b: Vector3, t: int) -> void:
 	stand.rotation.y = atan2(b.x - stall.x, b.z - stall.z)
 	ground.add_child(stand)
 	kit.brick_body(stand, Vector3(3.9, 2.6, 2.0), Vector3(0, 1.3, 0))
+	kit.brick_body(stand, Vector3(1.6, 1.0, 1.4), Vector3(-3.0, 0.5, 0.2))
 	if not headless:
 		looks.piece(stand, "etal", Vector3.ZERO, Vector3(4.6, 3.5, 2.9), 0.0, D.TEAM_COLOR[t])
+		Rendu.thing(stand, "tonneaux", Vector3(-3.3, 0, 0.1), Vector3.ONE, 0.4)
 	for z in [-1, 1]:
 		if not map.towers:        # ces cartes habillent leurs bases elles-mêmes : il reste deux étendards
 			var q: Vector3 = b + out.cross(Vector3.UP) * 9.0 * z - out * 5.0
-			box(ground, Vector3(0.2, 7, 0.2), q + Vector3.UP * 3.5, Color("3a2226"))
-			box(ground, Vector3(1.6, 3.4, 0.08), q + Vector3(0, 5.0, 0) - out * 0.15, D.TEAM_COLOR[t]).rotation.y = atan2(out.x, out.z)
+			if not headless:
+				Rendu.thing(ground, "etendard", q, Vector3.ONE * 1.4, atan2(out.x, out.z), D.TEAM_COLOR[t], {"hang": 4.66})
 			continue
 		var p: Vector3 = b + out * 8 + out.cross(Vector3.UP) * -13 * z
 		solid(Vector3(3, 9, 3), p + Vector3.UP * 4.5, tone("wall"))
 		if headless:
 			continue
 		looks.piece(ground, "tourelle", p + Vector3.UP * 6.2, Vector3(4.2, 6.6, 4.2), atan2(-out.x, -out.z))
-		box(ground, Vector3(0.12, 3.0, 0.12), p + Vector3.UP * 13.8, Color("3a2226"))
-		box(ground, Vector3(1.7, 1.1, 0.08), p + Vector3(0.9, 14.7, 0), D.TEAM_COLOR[t])
+		Rendu.thing(ground, "fanion", p + Vector3.UP * 12.4, Vector3.ONE * 2.2, 0.0, D.TEAM_COLOR[t], {"fly": 1.0})
+		Rendu.thing(ground, "etendard", b + out.cross(Vector3.UP) * 9.6 * z - out * 6.0, Vector3.ONE * 1.2, atan2(out.x, out.z), D.TEAM_COLOR[t], {"hang": 4.66})
 		for a in [0.0, PI / 2]:
 			box(ground, Vector3(1.3, 3.4, 3.2), p + Vector3.UP * 4.2, D.TEAM_COLOR[t]).rotation.y = a
 
@@ -791,8 +796,8 @@ func _bastion(b: Dictionary) -> void:
 			sh.radius = 1.5
 			sh.height = 1.2
 			_body(sh, o + Vector3.UP * 0.6)
-			cone(ground, 1.5, 1.6, 1.2, o + Vector3.UP * 0.6, Color("9a8378"))
-			cone(ground, 1.2, 1.2, 0.05, o + Vector3.UP * 1.2, Color("2f4a52"))
+			if not headless:
+				Rendu.thing(ground, "puits", o, Vector3.ONE * 0.95, 0.4)
 			for i in 4:
 				var a := PI / 4 + i * PI / 2
 				var q := o + Vector3(cos(a), 0, sin(a)) * 10.8
@@ -930,8 +935,8 @@ func _bastion(b: Dictionary) -> void:
 			box(ground, Vector3(1.4, 1.1, 1.4), o + Vector3(0, 3.5, 5.6), Color("b7a692"))
 	if b.style == "nu" and not map.things.any(func(t): return t.type in ["pyramide", "galion", "caravanserail"] and at(t.pos).distance_to(Vector3(o.x, 0, o.z)) < 3.0):
 		_totem(o)
-	box(ground, Vector3(0.15, 11.5, 0.15), o + Vector3.UP * 5.75, Color("3a2226"))
-	flag_mats.append(box(ground, Vector3(3, 1.8, 0.08), o + Vector3(1.6, 10.4, 0), Color.WHITE).material_override)
+	if not headless:
+		flag_mats.append(Rendu.thing(ground, "fanion", o, Vector3(4.6, 4.95, 4.6), 0.0, Color("cdbcb4"), {"fly": 1.0}).material_override)
 
 
 ## Totem d'un point à capturer : mât sculpté cerclé de cuivre. Le drapeau est planté dedans.

@@ -23,7 +23,7 @@ Dix héros : Rugmar, Sève, Orsane, Vesk, Tobrec, Brannoc, Isaude, Quill, Hjarn 
 - `rendu.gd` + dossier `shaders/` : matières (pierre, bois, tuiles, sol), herbe, arbres, rochers ; tout le décor est fondu par zones de 26 m ; `eclats.gd` : explosions, ondes, cercles au sol
 - `kit.gd` : bâtiments, dont ceux à étage ; `war.gd` : règles des continents ; `continent.gd` : leur carte (menu et fin de bataille)
 - `tests/guerre.gd` (`--guerre --batailles=1`) : règles des continents ; `tests/guerre.sh 10 3 12` : batailles enchaînées ; `tests/heberge.sh` : la même chose en hébergeant comme depuis le menu
-- `sfx.gd` : sons, fabriqués par calcul avec `../sons/construire.py` (`sons/*.wav`)
+- `sfx.gd` : sons et musique. Bruitages : `../sons/bruitages.py [nom…]` ; musique : `../sons/musique.py [menu|match]` (ffmpeg). Tout est calculé, sans enregistrement. Pour remplacer un son, garder son nom : `rugmar_0.wav` = première compétence de Rugmar, `choc_v1.wav`, `choc_v2.wav`… = variantes tirées au hasard
 - `settings.gd` : touches et graphismes, gardés dans `user://reglages.cfg`
 - `skill_text.gd` : explications des compétences (à corriger quand l'équilibrage change) ; `icons.gd` : leurs icônes, dessinées par le code
 - `shop.gd` : la boutique (essai : serveur avec `--min=1 --or=5600`, client avec `--shots=dossier --achats`) ; icônes des objets dans `icons.gd`
@@ -51,3 +51,7 @@ Photos : `godot --path . res://tests/armes.tscn -- --carte=chateau --dossier=sho
 ## Animations
 Marche, course et attaque viennent de Meshy. `scripts/posture.gd` ajoute le reste par-dessus : pas de côté, recul, saut, réception, choc, et les gestes des 40 compétences décrits dans `scripts/gestes.gd` (poses en degrés, faciles à retoucher). La mort est posée par `_corpse` dans `match.gd`.
 Photos : `godot --fixed-fps 30 --path . res://tests/gestes.tscn -- dossier rugmar vesk`.
+
+## Objets modelés ici
+`../modeles/objets.py [nom…]` (Blender) fabrique `models/obj_*.glb` : mortier, foreuse, bourse, collet, tunnel, racines, glace, mur, tirs, étendards, lanternes, puits… Posés par `thing` dans `rendu.gd`, shader `objet`. `ways_dress` habille les chemins ; les fanions prennent la couleur du point le plus proche. `vitesse.gd` mesure la vitesse des personnages, quelle que soit la cadence de l'écran.
+Photos : `godot --path . res://tests/objets.tscn -- --carte=chateau --dossier=shots/objets` (`--chemins` : seulement les chemins).

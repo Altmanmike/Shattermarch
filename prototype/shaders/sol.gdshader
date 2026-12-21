@@ -1,11 +1,14 @@
 shader_type spatial;
-// Le terrain : herbe, chemins et brume au sol, avec des bords irréguliers. « plan » : distance au chemin (r) et à la brume (g).
+// Le terrain : herbe, chemins et brume au sol, avec des bords irréguliers. « plan » : distance au chemin (r), à la brume (g) et à la voie pavée (b).
 uniform sampler2D grain : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D plan : filter_linear, repeat_disable;
 uniform sampler2D grass_skin : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D dirt_skin : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D grass_relief : repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D dirt_relief : repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D stone_skin : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D stone_relief : repeat_enable, filter_linear_mipmap_anisotropic;
+uniform vec3 stone : source_color;  // pavés de la voie des soldats
 uniform float lush = 1.0;          // 0 : sol sans herbe (sable, neige, cendre), la terre seule
 uniform vec2 span;                 // demi-taille couverte par le plan
 uniform vec3 grass0 : source_color;
@@ -39,8 +42,17 @@ void fragment() {
 	float edge = smoothstep(3.5, 2.5, way);
 	col = mix(col, col * 0.62, smoothstep(4.4, 3.3, way) * (1.0 - edge));
 	col = mix(col, dirt, edge);
+	vec2 slab = p / 4.0;
+	vec3 cob = texture(stone_skin, slab).rgb;
+	float cob_l = dot(cob, vec3(0.3, 0.6, 0.1));
+	float lane = m.b * 8.0 + (mid - 0.5) * 2.4 + (fine - 0.5) * 0.7;
+	float worn = smoothstep(0.30, 0.42, big * 0.55 + mid * 0.45);          // par endroits, la terre a repris le dessus
+	float paved = smoothstep(2.7, 2.1, lane + (0.5 - cob_l) * 1.2) * worn * (1.0 - snow * 0.35);
+	col = mix(col, col * 0.7, smoothstep(3.2, 2.5, lane) * worn * (1.0 - paved));
+	col = mix(col, stone * mix(vec3(cob_l), cob, 0.35) * 2.3 * (0.8 + 0.3 * mid), paved);
 	col = mix(col, haze * (0.75 + 0.5 * fine), smoothstep(0.5, 0.2, m.g + (mid - 0.5) * 0.35) * 0.85);
-	vec2 r = mix(texture(dirt_relief, soil).xy, texture(grass_relief, turf).xy, lush * (1.0 - edge)) * 2.0 - 1.0;
+	vec2 r = mix(texture(dirt_relief, soil).xy, texture(grass_relief, turf).xy, lush * (1.0 - edge));
+	r = mix(r, texture(stone_relief, slab).xy, paved) * 2.0 - 1.0;
 	NORMAL = normalize((VIEW_MATRIX * vec4(normalize(wn + vec3(r.x, 0.0, -r.y) * 0.7), 0.0)).xyz);
 	ALBEDO = col * 0.85;
 	ROUGHNESS = 0.95;

@@ -1,5 +1,7 @@
 extends Node3D
 const Eclats := preload("res://scripts/eclats.gd")
+const Rendu := preload("res://scripts/rendu.gd")
+const GIVRE := {"ice": 1.0}
 ## Objets temporaires des compétences : racines, collets, tunnels, mortiers, bombes, foreuse…
 ## L'affichage tourne partout ; la logique (dégâts, soins) seulement sur le serveur.
 
@@ -30,7 +32,7 @@ func _look(e: Dictionary, n: Node3D) -> void:
 			Eclats.zone(n, 5.0, Vector3(0, 0.1, 0), Color(0.5, 0.95, 0.4, 0.9))
 			for i in 9:
 				var a := TAU * i / 9.0
-				m.cone(n, 0.0, 0.16, 1.1, Vector3(cos(a) * 4.2, 0.5, sin(a) * 4.2), Color("5f8f4a"))
+				_grow(Rendu.thing(n, "racine", Vector3(cos(a), 0, sin(a)) * 4.3, Vector3.ONE * randf_range(0.85, 1.25), PI / 2 - a), i * 0.03)
 		"ice":
 			Eclats.zone(n, 5.15, Vector3(0, 0.08, 0), c)
 			Eclats.zone(n, 5.2, Vector3(0, 0.1, 0), Color(0.72, 0.88, 1.0), Eclats.GLACE)
@@ -38,36 +40,30 @@ func _look(e: Dictionary, n: Node3D) -> void:
 			m.ball(n, 7.0, Vector3.ZERO, Color(0.8, 0.9, 1.0, 0.22)).scale.y = 0.45
 			for i in 10:
 				var a := TAU * i / 10.0
-				m.cone(n, 0.0, 0.35, 1.8, Vector3(cos(a) * 6.5, 0.8, sin(a) * 6.5), Color("bcd6ea"))
+				_grow(Rendu.thing(n, "glace", Vector3(cos(a), 0, sin(a)) * 6.4, Vector3(1.6, 1.9, 1.6) * randf_range(0.8, 1.2), a, Color.WHITE, GIVRE), i * 0.02)
 		"winter":
 			Eclats.zone(n, 16.5, Vector3(0, 0.1, 0), Color(0.75, 0.9, 1.0, 0.8), Eclats.GLACE)
 			for i in 24:
 				var a := TAU * i / 24.0
-				m.cone(n, 0.0, 0.5, 2.6, Vector3(cos(a) * 16.0, 1.2, sin(a) * 16.0), Color("d3e0f5"))
+				_grow(Rendu.thing(n, "glace", Vector3(cos(a), 0, sin(a)) * 16.0, Vector3(2.2, 2.9, 2.2) * randf_range(0.8, 1.25), a, Color.WHITE, GIVRE), i * 0.015)
 		"purse":
-			m.ball(n, 0.35, Vector3(0, 0.35, 0), Color("8a5f42"))
-			m.ball(n, 0.14, Vector3(0, 0.72, 0), Color("f6d37a"), true)
+			Rendu.thing(n, "bourse", Vector3.ZERO, Vector3.ONE * 1.15, randf() * TAU)
+			Eclats.halo(n, Color("f6d37a"), 1.5)
 			if m.player == null or m.player.team == e.team:
 				Eclats.zone(n, 0.95, Vector3(0, 0.1, 0), c)
 		"stall":
 			m.looks.piece(n, "etal", Vector3.ZERO, Vector3(3.2, 2.5, 2.0), 0.0, c)
 			Eclats.zone(n, 5.0, Vector3(0, 0.1, 0), c)
 		"fake0":
-			m.box(n, Vector3(8, 3, 0.8), Vector3(0, 1.5, 0), Color("8d7a72").lerp(c, 0.18))
-			m.box(n, Vector3(8.1, 0.18, 0.9), Vector3(0, 2.7, 0), c)
+			Rendu.thing(n, "mur", Vector3.ZERO, Vector3.ONE, 0.0, c)      # le même que celui de Rugmar : c'est tout l'intérêt
 		"snare", "fake2":
 			n.visible = e.kind == "fake2" or m.player == null or m.player.team == e.team
-			m.cone(n, 0.9, 1.1, 0.12, Vector3(0, 0.08, 0), Color("7a4a35"))
-			m.cone(n, 0.3, 0.4, 0.2, Vector3(0, 0.1, 0), c)
+			Rendu.thing(n, "collet", Vector3.ZERO, Vector3.ONE * 1.3, 0.0, c)
 		"tunnel":
 			for p in [Vector3.ZERO, n.to_local(e.pos + e.dir)]:
-				m.cone(n, 1.3, 1.6, 0.35, p + Vector3(0, 0.15, 0), Color("5c3a30"))
-				m.cone(n, 1.0, 1.0, 0.4, p + Vector3(0, 0.16, 0), Color("1a0a0e"))
+				Rendu.thing(n, "trou", p + Vector3(0, 0.02, 0), Vector3.ONE, 0.0 if p == Vector3.ZERO else PI, c, {"fly": 0.0})
 		"mortar", "fake1":
-			m.box(n, Vector3(1.2, 0.4, 1.2), Vector3(0, 0.2, 0), Color("6d5a60"))
-			var tube = m.cone(n, 0.28, 0.4, 1.5, Vector3(0, 0.9, -0.2), Color("3a2a2e"))
-			tube.rotation.x = -0.5
-			m.box(n, Vector3(1.3, 0.1, 1.3), Vector3(0, 0.42, 0), c)
+			Rendu.thing(n, "mortier", Vector3.ZERO, Vector3.ONE, 0.0, c)
 		"shell":
 			Eclats.zone(n, 4.5, Vector3(0, 0.1, 0), Color(1.0, 0.25, 0.15), Eclats.DANGER)
 		"bomb":
@@ -79,13 +75,27 @@ func _look(e: Dictionary, n: Node3D) -> void:
 			n.look_at(e.pos + e.dir)
 			l.name = "l"
 		"drill":
-			var d = m.cone(n, 0.0, 2.0, 4.5, Vector3(0, 1.8, -1.6), Color("8d7a80"))
-			d.rotation.x = -PI / 2
-			m.box(n, Vector3(3.2, 3.0, 3.6), Vector3(0, 1.7, 2.2), c)
+			Rendu.thing(n, "foreuse", Vector3(0, 0, 0.6), Vector3.ONE * 1.15, 0.0, c)
+			var d := Rendu.thing(n, "meche", Vector3(0, 1.8, 0.5), Vector3.ONE * 1.15)
+			d.create_tween().set_loops().tween_property(d, "rotation:z", TAU, 0.45).as_relative()
+			var t := Timer.new()              # terre et fumée tout le long
+			t.wait_time = 0.09
+			t.autostart = true
+			t.timeout.connect(func():
+				Eclats.puff(m, n.global_position + Vector3(randf_range(-1, 1), 0.4, randf_range(-1, 1)), 1.1, 0.9, 0.0, Color("94806c"), 0.5)
+				Eclats.debris(m, n.global_position + Vector3.UP * 0.4, 0.9, Color("6b5747")))
+			n.add_child(t)
 		"guard":
 			Eclats.zone(n, 20.0, Vector3(0, 0.1, 0), c)
 	if m.looks:
 		m.looks.paint(n)
+
+
+## Sort de terre en grandissant.
+func _grow(k: Node3D, wait: float) -> void:
+	var full := k.scale
+	k.scale = full * 0.05
+	k.create_tween().tween_property(k, "scale", full, 0.35).set_delay(wait).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _physics_process(delta: float) -> void:

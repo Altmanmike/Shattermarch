@@ -139,5 +139,7 @@ func gone(id: int) -> void:
 	var l = loots.get(id)
 	if l and is_instance_valid(l.get("node")):
 		m.sparks(l.node.position + Vector3.UP, Color("ffe08a"), 0.7)
+		if l.t > 0.3:
+			preload("res://scripts/sfx.gd").at(m, "butin", l.node.position, -4.0)
 		l.node.queue_free()
 	loots.erase(id)

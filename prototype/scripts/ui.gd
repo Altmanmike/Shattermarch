@@ -358,6 +358,7 @@ static func button(parent: Node, t: String, what: Callable, size := 20, least :=
 	b.custom_minimum_size = least
 	b.add_theme_font_size_override("font_size", size)
 	b.pressed.connect(func(): preload("res://scripts/sfx.gd").ui(b, "clic", -8.0))
+	b.mouse_entered.connect(func(): preload("res://scripts/sfx.gd").ui(b, "survol", -14.0))
 	b.pressed.connect(what)
 	parent.add_child(b)
 	return b

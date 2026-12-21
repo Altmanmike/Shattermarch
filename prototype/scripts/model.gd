@@ -247,10 +247,13 @@ func _sky(delta: float) -> void:
 	elif who.get("flying") != null:
 		up = who.flying
 	if up:
+		if off < 0.06 and off + delta >= 0.06 and vy > 2.0:
+			_noise("saut", -10.0)
 		off += delta
 	elif off > 0.0:
 		if off > 0.25:
 			post.land = clampf(off * 1.1, 0.4, 1.0)
+			_noise("reception", -7.0)
 		off = 0.0
 	post.air = move_toward(post.air, 1.0 if off > 0.06 else 0.0, delta * 8.0)
 	post.rise = lerpf(post.rise, 1.0 if vy > 0.5 else 0.0, minf(1.0, delta * 7.0))
@@ -298,7 +301,10 @@ func _process(delta: float) -> void:
 	tree.set("parameters/allure/blend_amount", run)
 	var beat := (-1.0 if back else 1.0) * clampf(sp / lerpf(pace[0], pace[1], run), 0.35, 1.9)      # le pied ne glisse pas
 	tree.set("parameters/pas/scale", beat)
+	var foot := floori(post.phase / PI)
 	post.phase += delta * beat * TAU / lerpf(pace[2], pace[3], run)
+	if foot != floori(post.phase / PI) and sp > 1.2 and off < 0.05:
+		_step(sp)
 	_sky(delta)
 	var hp = who.get("hp")
 	if hp != null:
@@ -323,3 +329,25 @@ func _slash() -> void:
 		return
 	var k: Array = SLASH[who.hero]
 	preload("res://scripts/eclats.gd").slash(who.m, who.global_position + Vector3.UP * k[1], get_parent().global_rotation.y, k[0], k[2], k[3], k[4])
+
+
+## Bruit fait par le héros lui-même : ses propres pas sont plus discrets que ceux des autres, qu'il faut entendre venir.
+func _noise(n: String, db: float, pitch := 1.0) -> void:
+	var m = who.get("m")
+	if m == null or not who.visible or m.headless:
+		return
+	preload("res://scripts/sfx.gd").at(m, n, who.global_position, db - (5.0 if who == m.player else 0.0), pitch, 32.0)
+
+
+func _step(sp: float) -> void:
+	var m = who.get("m")
+	if m == null:
+		return
+	var p: Vector3 = who.global_position
+	var hard := p.y > 0.3
+	for b in m.bastions:
+		hard = hard or Vector2(b.pos.x - p.x, b.pos.z - p.z).length() < b.r
+	for b in m.map.bases:
+		hard = hard or Vector2(b.x - p.x, b.z - p.z).length() < 11.0
+	var heavy: bool = who.get("hero") in ["rugmar", "hjarn", "tobrec"]
+	_noise("pas_lourd" if heavy else ("pas_pierre" if hard else "pas_herbe"), lerpf(-17.0, -9.0, clampf(sp / 7.0, 0.0, 1.0)), 0.8 if hero == "isaude" else 1.0)

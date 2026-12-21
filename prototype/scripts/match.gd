@@ -741,7 +741,7 @@ func heroes_state(t: int, a: PackedFloat32Array) -> void:
 		if fl & 2 and f.swing < 0.2:
 			f.swing = 1.0
 			if not f.info.has("shot") and f.visible and not headless:
-				Sfx.at(self, "elan", f.global_position + Vector3.UP, -3.0)
+				Sfx.at(self, {"rugmar": "masse", "hjarn": "taille", "isaude": "lance", "brannoc": "masse"}.get(f.hero, "elan"), f.global_position + Vector3.UP, -2.0)
 		f.marked = 1.0 if fl & 4 else 0.0
 		f.set_mask(int(a[i + 8]))
 	for f in fighters:
@@ -808,7 +808,9 @@ func _paint() -> void:
 		var c := Color("cdbcb4").lerp(D.TEAM_COLOR[0 if b.cap < 0 else 1], absf(b.cap))
 		ring_mats[i].albedo_color = c
 		ring_mats[i].emission = c
-		flag_mats[i].albedo_color = Color("cdbcb4") if b.owner < 0 else D.TEAM_COLOR[b.owner]
+		if i < flag_mats.size():
+			for k in [flag_mats[i], looks.way_flags[i]]:      # le grand drapeau du point, et les fanions des chemins alentour
+				k.set_shader_parameter("team", Color("cdbcb4") if b.owner < 0 else D.TEAM_COLOR[b.owner])
 	for l in links.duplicate():
 		l.t -= get_physics_process_delta_time()
 		var a = find_fighter(l.a)
@@ -900,9 +902,11 @@ func hit_text(p: Vector3, t: String, bad: bool) -> void:
 	if bad:
 		hurt_at = Time.get_ticks_msec()
 		Sfx.ui(self, "choc", -8.0)
+		Sfx.excite(0.2)
 	else:
 		hit_at = Time.get_ticks_msec()
 		Sfx.ui(self, "touche", -10.0)
+		Sfx.excite(0.14)
 	texts.append({"p": p + Vector3(randf_range(-0.4, 0.4), 0, 0), "t": t, "c": Color("ff7a66") if bad else Color.WHITE, "at": Time.get_ticks_msec()})
 
 
@@ -922,7 +926,9 @@ func burst(p: Vector3, c: Color, size: float) -> void:
 		Eclats.puff(self, p, 0.25 + size * 0.4, 0.55 + size * 0.2, 0.0, Color("9a8f88").lerp(c, 0.25), 0.8)
 		Eclats.flash(self, p, c, 1.6 * size, 2.5 + size * 2.0, 0.16)
 	if size > 1.8 and c == BLAST:
-		Sfx.at(self, "explosion", p, 2.0)
+		Sfx.at(self, "explosion", p, 2.0, 1.0, 120.0)
+		if player and player.global_position.distance_to(p) < 25.0:
+			Sfx.excite(0.12)
 		Eclats.blast(self, p, size)
 
 ## Le héros abattu tombe à la renverse, puis disparaît dans une bouffée de fumée. Le vrai est déjà caché.
@@ -947,7 +953,9 @@ func _corpse(f) -> void:
 	tw.tween_interval(0.16)
 	tw.tween_property(body, "rotation:x", PI * 0.47, 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.parallel().tween_property(body, "position:y", 0.16, 0.42)
-	tw.tween_callback(func(): Eclats.puff(self, c.global_position + Vector3.UP * 0.3, 0.9, 0.8, 0.0, Color("94806c")))
+	tw.tween_callback(func():
+		Eclats.puff(self, c.global_position + Vector3.UP * 0.3, 0.9, 0.8, 0.0, Color("94806c"))
+		Sfx.at(self, "corps", c.global_position, 0.0))
 	tw.tween_interval(2.2)
 	tw.tween_callback(func(): sparks(c.global_position + Vector3.UP * 0.3, Color("9a8f88"), 0.8, true))
 	tw.tween_interval(0.12)
@@ -982,7 +990,7 @@ func gesture(i: int, skill: int) -> void:
 	for n in f.body.get_children():
 		if n.has_method("gesture"):
 			n.gesture(skill)
-	Sfx.at(self, "ultime" if skill == 3 else "sort", f.global_position + Vector3.UP, 2.0 if skill == 3 else -4.0, [1.0, 1.12, 0.89, 1.0][skill])
+	Sfx.at(self, "%s_%d" % [f.hero, skill], f.global_position + Vector3.UP, 3.0 if skill == 3 else -1.0, 1.0, 110.0 if skill == 3 else 75.0)
 	# anneau au sol, à la couleur du camp
 	var wide := 5.0 if skill == 3 else 2.3
 	var c: Color = D.TEAM_COLOR[f.team]
@@ -1016,7 +1024,7 @@ func bolt(a: Vector3, b: Vector3, t: int) -> void:
 func slam(p: Vector3, r: float) -> void:
 	if headless:
 		return
-	Sfx.at(self, "choc", p, 3.0, 0.7)
+	Sfx.at(self, "coup_sol", p, 1.0)
 	sparks(p + Vector3.UP * 0.2, Color("a3846a"), 0.9)
 	Eclats.debris(self, p + Vector3.UP * 0.2, 1.2, Color("6b5747"))
 	for i in 8:                   # la poussière part en couronne
@@ -1044,7 +1052,7 @@ func knife(i: int, p: Vector3, dir: Vector3, dmg: float, reach: float) -> void:
 	if headless:
 		return
 	if k.splash > 0.0:
-		Sfx.at(self, "elan", p, -2.0)
+		Sfx.at(self, "bombe_jet", p, -2.0)
 		if Model.prop(k, "tobrec", "Bombe", 0.5):
 			k.create_tween().set_loops().tween_property(k, "rotation:x", -TAU, 0.6).as_relative()
 		else:
@@ -1055,8 +1063,8 @@ func knife(i: int, p: Vector3, dir: Vector3, dmg: float, reach: float) -> void:
 		return
 	if absf(dir.y) < 0.99:
 		k.look_at(p + dir)
-	Sfx.at(self, {"vesk": "dague", "orsane": "arbalete", "rikka": "or", "seve": "magie", "quill": "magie"}.get(f.hero, "lance"), p,
-		-6.0 if f.hero in ["rikka", "seve"] else -2.0, 1.25 if f.hero == "quill" else 1.0)
+	Sfx.at(self, {"vesk": "dague", "orsane": "arbalete", "rikka": "monnaie", "seve": "graine", "quill": "eventail"}.get(f.hero, "lance"), p,
+		-3.0)
 	k.tone = MISSILE.get(f.hero, k.tone)
 	Eclats.star(self, p, k.tone, 0.5, 0.12)      # le départ du tir
 	_missile(k, f.hero)
@@ -1082,28 +1090,25 @@ func _missile(k: Node3D, hero: String) -> void:
 				box(flat, Vector3(0.05, 0.5, 0.12), Vector3.ZERO, Color("e8e0da"))
 			spin.create_tween().set_loops().tween_property(spin, "rotation:x", -TAU, 0.28).as_relative()
 		"orsane":             # carreau : hampe, pointe et empennage
-			box(k, Vector3(0.045, 0.045, 1.0), Vector3.ZERO, Color("7a4a35"))
-			cone(k, 0.0, 0.07, 0.26, Vector3(0, 0, -0.6), Color("c8ccd2")).rotation.x = -PI / 2
-			for a in 3:
-				var fin := box(k, Vector3(0.015, 0.16, 0.24), Vector3(0, 0, 0.42), Color("b8323c"))
-				fin.rotation.z = a * TAU / 3
+			Rendu.thing(k, "carreau", Vector3.ZERO, Vector3.ONE * 1.15)
 		"rikka":              # une pièce de cuivre rouge
 			glow = Color("ff9a62")
 			spin = Node3D.new()
 			k.add_child(spin)
-			cone(spin, 0.17, 0.17, 0.045, Vector3.ZERO, Color("e0703c")).material_override = mat(Color("e8743c"), true)
+			Rendu.thing(spin, "ecu", Vector3.ZERO, Vector3.ONE * 1.2)
 			spin.create_tween().set_loops().tween_property(spin, "rotation:x", TAU, 0.3).as_relative()
 		"seve":               # graine lumineuse entourée de deux feuilles
 			glow = Color("a8e07a")
-			ball(k, 0.12, Vector3.ZERO, glow, true)
-			for x in [-1, 1]:
-				box(k, Vector3(0.2, 0.02, 0.12), Vector3(0.14 * x, 0, 0.1), Color("5f8f4a")).rotation.y = 0.6 * x
+			spin = Node3D.new()
+			k.add_child(spin)
+			Rendu.thing(spin, "graine", Vector3.ZERO, Vector3.ONE * 1.2)
+			spin.create_tween().set_loops().tween_property(spin, "rotation:z", TAU, 0.5).as_relative()
 		"quill":              # lame de verre, comme ses éventails
 			glow = Color("e6c8f2")
 			spin = Node3D.new()
 			k.add_child(spin)
-			box(spin, Vector3(0.26, 0.4, 0.03), Vector3.ZERO, Color("a95fc4"), true).rotation.z = 0.6
-			spin.create_tween().set_loops().tween_property(spin, "rotation", Vector3(TAU, TAU, 0), 0.5).as_relative()
+			Rendu.thing(spin, "lame", Vector3.ZERO, Vector3.ONE * 1.25)
+			spin.create_tween().set_loops().tween_property(spin, "rotation:z", TAU, 0.35).as_relative()
 		_:
 			box(k, Vector3(0.07, 0.07, 0.6), Vector3.ZERO, glow, true)
 	glow = MISSILE.get(hero, glow)
@@ -1161,7 +1166,10 @@ func shield(t: int, p: Vector3, dir: Vector3, life: float) -> void:
 		box(n, Vector3(6.4, 2.8, 0.08), Vector3(0, 1.4, 0), c)
 	else:
 		Eclats.field(n, Vector2(6.4, 2.8), Vector3(0, 1.4, 0), c)
-	box(n, Vector3(1.0, 1.5, 0.16), Vector3(0, 0.75, 0), c)
+	if headless or not Model.prop(n, "rugmar", "Herse", 1.9):
+		box(n, Vector3(1.0, 1.5, 0.16), Vector3(0, 0.75, 0), c)
+	else:
+		n.get_child(-1).position.y += 0.95
 	shields.append({"team": t, "pos": n.global_position + Vector3.UP * 1.3, "dir": dir, "t": life, "node": n})
 
 

@@ -10,7 +10,7 @@ const ACTIONS := {
 	"scores": ["Scores (maintenir)", KEY_TAB],
 }
 const DEFAULTS := {"ecran": "droite", "plein_ecran": false, "vsync": true, "fps_max": 0, "echelle": 1.0, "ombres": 2, "lissage": 1, "ssao": true, "herbe": true,
-	"fov": 72.0, "souris": 1.0, "inverser": false, "voir_fps": false, "volume": 0.7, "menus": "enluminure", "interface": "combinee", "viseur": "cercle", "viseur_couleur": "blanc", "viseur_taille": 1.0,
+	"fov": 72.0, "souris": 1.0, "inverser": false, "voir_fps": false, "volume": 0.7, "musique": 0.6, "sons": 1.0, "menus": "enluminure", "interface": "combinee", "viseur": "cercle", "viseur_couleur": "blanc", "viseur_taille": 1.0,
 	"pseudo": "Joueur", "ip": "127.0.0.1", "carte": "base", "heros": "rugmar"}
 const PRESETS := {
 	"Léger": {"echelle": 0.7, "ombres": 0, "lissage": 0, "ssao": false, "herbe": false},
@@ -107,7 +107,7 @@ static func apply(m: Node) -> void:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if opt.plein_ecran else DisplayServer.WINDOW_MODE_WINDOWED)
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if opt.vsync else DisplayServer.VSYNC_DISABLED)
 		Engine.max_fps = opt.fps_max
-	preload("res://scripts/sfx.gd").volume(opt.volume if keep else 0.0)
+	preload("res://scripts/sfx.gd").volume(opt.volume if keep else 0.0, opt.musique, opt.sons)
 	var v: Viewport = m.get_viewport()
 	v.scaling_3d_scale = opt.echelle
 	v.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][opt.lissage]

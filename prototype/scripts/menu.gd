@@ -498,6 +498,8 @@ func _settings() -> void:
 	_choice(gfx, "Afficher les images par seconde", "voir_fps", [false, true], ["Non", "Oui"])
 	var view := _block(side, "Son, souris et vue", 510)
 	_slider(view, "Volume", "volume", 0.0, 1.0, 0.05, "%.2f")
+	_slider(view, "Musique", "musique", 0.0, 1.0, 0.05, "%.2f")
+	_slider(view, "Bruitages", "sons", 0.0, 1.0, 0.05, "%.2f")
 	_slider(view, "Vitesse de la souris", "souris", 0.2, 3.0, 0.05, "%.2f")
 	_slider(view, "Champ de vision", "fov", 60, 100, 1, "%d°")
 	_choice(view, "Inverser haut et bas", "inverser", [false, true], ["Non", "Oui"])

@@ -1,0 +1,209 @@
+"""blender -b --factory-startup -P objets.py [-- nom…] : objets des compétences, tirs et décor des chemins, modelés ici -> prototype/models/obj_*.glb
+Couleurs peintes sur les sommets, arêtes éclaircies. UV : x = couleur du camp, y = lumière propre (lus par shaders/objet.gdshader)."""
+import bpy, bmesh, math, os, random, sys
+from mathutils import Matrix, Vector as V
+ICI = os.path.dirname(os.path.abspath(__file__)); J = ICI + '/../prototype/models/'
+random.seed(4); A = random.uniform
+BOIS, BOIS2, FER, FER2, BRONZE, OR, CUIR, PIERRE, PIERRE2, TERRE, NOIR, GLACE, OS, FEUILLE, RACINE, ROUGE, TOILE = [tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)) for h in
+    ('7a5236', '5a3b28', '55525c', '37353f', 'a8743a', 'f0b83c', '8a5a38', '938779', '7a6f66', '6b4d36', '17110f', 'a8d4ee', 'e8dcc4', '6f9c3e', '5c4a2c', 'b03a32', 'd8c8a4')]
+def lin(c): return tuple(((x + .055) / 1.055) ** 2.4 if x > .04 else x / 12.92 for x in c)
+class Objet:
+    def __init__(s): s.bm = bmesh.new(); s.c = s.bm.loops.layers.float_color.new('Color'); s.u = s.bm.loops.layers.uv.new('UVMap')
+    def ajoute(s, bm, m, c, bord=.02, camp=0, feu=0, varie=.07, arete=1.35):
+        """Biseaute la forme, éclaircit ses arêtes, assombrit son dessous, puis la fond dans l'objet."""
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces); clair = set()
+        if bord:
+            e = [x for x in bm.edges if len(x.link_faces) == 2 and x.calc_face_angle(0) > .5]
+            if e: clair = set(bmesh.ops.bevel(bm, geom=e, offset=bord, segments=1, affect='EDGES', profile=.5, clamp_overlap=True)['faces'])
+        k = 1 + A(-varie, varie); z = [v.co.z for v in bm.verts]; bas, haut = min(z), max(z); n = {}
+        for v in bm.verts: n[v] = s.bm.verts.new(m @ v.co)
+        for f in bm.faces:
+            try: g = s.bm.faces.new([n[v] for v in f.verts])
+            except ValueError: continue
+            q = k * (arete if f in clair else 1)
+            for l, o in zip(g.loops, f.loops):
+                h = (o.vert.co.z - bas) / (haut - bas + 1e-6); t = q * (.78 + .22 * h); l[s.c] = (*[min(1, x * t) for x in lin(c)], 1); l[s.u].uv = (camp, 1 - feu)
+        bm.free()
+    def pave(s, dim, p, c, rot=(0, 0, 0), bord=.02, serre=1.0, **k):
+        bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1)
+        for v in bm.verts: w = serre if v.co.z > 0 else 1; v.co = V((v.co.x * dim[0] * w, v.co.y * dim[1] * w, v.co.z * dim[2]))
+        s.ajoute(bm, pos(p, rot), c, min(bord, min(dim) * .3), **k)
+    def tube(s, r0, r1, h, p, c, rot=(0, 0, 0), n=12, bord=.015, **k):
+        bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=n, radius1=r0, radius2=max(r1, .0001), depth=h); s.ajoute(bm, pos(p, rot), c, bord, **k)
+    def boule(s, r, p, c, ech=(1, 1, 1), n=2, rot=(0, 0, 0), **k):
+        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=n, radius=r); s.ajoute(bm, pos(p, rot) @ Matrix.Diagonal((*ech, 1)), c, 0, **k)
+    def anneau(s, R, r, p, c, rot=(0, 0, 0), n=20, m=6, **k):
+        bm = bmesh.new(); g = [[bm.verts.new(((R + r * math.cos(b * math.tau / m)) * math.cos(a * math.tau / n), (R + r * math.cos(b * math.tau / m)) * math.sin(a * math.tau / n), r * math.sin(b * math.tau / m))) for b in range(m)] for a in range(n)]
+        for a in range(n):
+            for b in range(m): bm.faces.new((g[a][b], g[(a + 1) % n][b], g[(a + 1) % n][(b + 1) % m], g[a][(b + 1) % m]))
+        s.ajoute(bm, pos(p, rot), c, 0, **k)
+    def liane(s, pts, r0, r1, c, n=7, **k):
+        """Tube le long d'une courbe, de plus en plus fin."""
+        bm = bmesh.new(); L = []; pts = [V(p) for p in pts]
+        for i, p in enumerate(pts):
+            d = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized(); x = d.orthogonal().normalized() if i == 0 else (L[-1][1] - d * L[-1][1].dot(d)).normalized(); y = d.cross(x); r = r0 + (r1 - r0) * i / (len(pts) - 1)
+            L.append(([bm.verts.new(p + (x * math.cos(a * math.tau / n) + y * math.sin(a * math.tau / n)) * r) for a in range(n)], x))
+        for (a, _), (b, _) in zip(L, L[1:]):
+            for i in range(n): bm.faces.new((a[i], a[(i + 1) % n], b[(i + 1) % n], b[i]))
+        bm.faces.new(L[0][0][::-1]); bm.faces.new(L[-1][0]); s.ajoute(bm, Matrix(), c, 0, **k)
+    def cristal(s, r, h, p, c=GLACE, rot=(0, 0, 0), **k):
+        bm = bmesh.new(); n = 6; a0 = A(0, 1); b = [bm.verts.new((r * .75 * math.cos(a0 + i * math.tau / n), r * .75 * math.sin(a0 + i * math.tau / n), 0)) for i in range(n)]
+        m = [bm.verts.new((r * A(.9, 1.1) * math.cos(a0 + i * math.tau / n), r * A(.9, 1.1) * math.sin(a0 + i * math.tau / n), h * A(.6, .74))) for i in range(n)]; t = bm.verts.new((r * A(-.2, .2), r * A(-.2, .2), h))
+        for i in range(n): j = (i + 1) % n; bm.faces.new((b[i], b[j], m[j], m[i])); bm.faces.new((m[i], m[j], t))
+        bm.faces.new(b[::-1]); s.ajoute(bm, pos(p, rot), c, r * .07, arete=1.5, **k)
+    def tissu(s, large, haut, p, nx=8, nz=10, pointe=.0, c=(1, 1, 1), franges=0):
+        """Pan de tissu à deux faces, accroché par le haut ; le jeu le fait onduler  (transparence .5 : c'est à ça que le shader reconnaît le tissu)."""
+        for cote in (1, -1):
+            g = [[s.bm.verts.new(V(p) + V(((i / nx - .5) * large, .012 * cote, -j / nz * haut - (pointe * (1 - abs(i / nx * 2 - 1)) * (j / nz)) + (franges * (i % 2) if j == nz else 0)))) for i in range(nx + 1)] for j in range(nz + 1)]
+            for j in range(nz):
+                for i in range(nx):
+                    q = (g[j][i], g[j + 1][i], g[j + 1][i + 1], g[j][i + 1]); f = s.bm.faces.new(q if cote > 0 else q[::-1]); bord = i in (0, nx - 1) or j in (0, nz - 1); x, z = (i + .5) / nx - .5, (j + .5) / nz - .42; motif = abs(x) * 2.2 + abs(z) * 1.7 < .42 and abs(x) * 2.2 + abs(z) * 1.7 > .2
+                    for l in f.loops: l[s.c] = (*(lin((.95, .9, .78)) if bord or motif else c), .5); l[s.u].uv = (0 if bord or motif else 1, 1)
+    def fini(s, nom, sol=False):
+        bpy.ops.wm.read_factory_settings(use_empty=True); me = bpy.data.meshes.new(nom)
+        if sol: b = min(v.co.z for v in s.bm.verts); [setattr(v.co, 'z', v.co.z - b) for v in s.bm.verts]
+        s.bm.to_mesh(me); o = bpy.data.objects.new(nom, me); bpy.context.scene.collection.objects.link(o); me.color_attributes.active_color_index = 0; me.color_attributes.render_color_index = 0
+        bpy.ops.export_scene.gltf(filepath=f'{J}obj_{nom}.glb', export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_animations=False, export_materials='NONE')
+        z = [v.co for v in me.vertices]; print('OBJET', nom, len(me.polygons), 'faces', [round(max(v[i] for v in z) - min(v[i] for v in z), 2) for i in range(3)], os.path.getsize(f'{J}obj_{nom}.glb') // 1024, 'Ko')
+def pos(p, rot): return Matrix.Translation(V(p)) @ (Matrix.Rotation(rot[2], 4, 'Z') @ Matrix.Rotation(rot[1], 4, 'Y') @ Matrix.Rotation(rot[0], 4, 'X'))
+P = math.pi
+# Blender : Z vers le haut, l'avant du jeu (-Z) est +Y ici.
+def mortier(o):
+    for x in (-.52, .52):
+        o.pave((.16, 1.5, .34), (x, 0, .42), BOIS); o.pave((.18, .16, .36), (x, .55, .42), FER); o.pave((.18, .16, .36), (x, -.55, .42), FER); o.pave((.14, .5, .5), (x, .02, .72), BOIS2, serre=.6)
+        for y in (-.45, .45):
+            o.tube(.3, .3, .1, (x * 1.32, y, .3), BOIS2, (0, P / 2, 0), 14); o.anneau(.3, .035, (x * 1.32, y, .3), FER, (0, P / 2, 0), 16, 5); o.tube(.08, .06, .18, (x * 1.36, y, .3), BRONZE, (0, P / 2, 0), 8)
+    for y in (-.6, 0, .6): o.pave((1.0, .16, .12), (0, y, .34), BOIS2)
+    r = (-.62, 0, 0); m = pos((0, 0, .85), r)
+    def le_long(h): return tuple(m @ V((0, 0, h)))
+    o.boule(.34, le_long(-.18), BRONZE, n=2); o.tube(.34, .29, .5, le_long(.05), BRONZE, r, 16); o.tube(.27, .3, .75, le_long(.62), BRONZE, r, 16)
+    for h, q in ((-.05, .37), (.28, .345), (.62, .32), (1.0, .36)): o.tube(q, q, .09, le_long(h), FER2 if h < .9 else OR, r, 16)
+    o.tube(.22, .22, .03, le_long(1.045), NOIR, r, 14, 0); o.tube(.07, .07, 1.2, (0, 0, .85), FER, (0, P / 2, 0), 8)
+    o.pave((.72, .05, .3), (0, .79, .42), (1, 1, 1), camp=1); o.pave((.72, .05, .3), (0, -.79, .42), (1, 1, 1), camp=1)
+    for p in ((-.95, .75, .16), (-.7, .95, .16), (-.82, .84, .4)): o.boule(.17, p, FER2, n=2); o.tube(.04, .04, .1, (p[0], p[1], p[2] + .18), OR, n=6)
+def foreuse(o):
+    o.tube(1.25, 1.35, 2.2, (0, -1.1, 1.55), FER, (P / 2, 0, 0), 18, .05); o.tube(1.42, 1.42, .22, (0, -.1, 1.55), BRONZE, (P / 2, 0, 0), 18, .03); o.tube(1.38, 1.38, .22, (0, -2.1, 1.55), BRONZE, (P / 2, 0, 0), 18, .03); o.tube(1.38, 1.38, .5, (0, -1.1, 1.55), (1, 1, 1), (P / 2, 0, 0), 18, .02, camp=1)
+    for k in range(12):
+        for y in (-.1, -2.1): o.boule(.07, (1.44 * math.cos(k * P / 6), y, 1.55 + 1.44 * math.sin(k * P / 6)), OR, n=1)
+    for x in (-1.25, 1.25):
+        o.pave((.5, 3.0, .7), (x, -1.0, .42), FER2, bord=.12)
+        for k in range(8): o.pave((.56, .16, .8), (x, -2.3 + k * .37, .42), BOIS2, bord=.03)
+        o.tube(.13, .13, 1.0, (x * .55, -2.0, 3.0), BRONZE, n=10); o.tube(.2, .16, .2, (x * .55, -2.0, 3.5), FER2, n=10)
+    o.tube(.42, .42, .14, (0, -2.26, 1.7), OR, (P / 2, 0, 0), 14)
+    for k in range(8): o.pave((.12, .14, .2), (.46 * math.cos(k * P / 4), -2.26, 1.7 + .46 * math.sin(k * P / 4)), OR, (0, -k * P / 4 + P / 2, 0))
+    o.boule(.26, (0, -1.2, 2.95), OR, n=2, feu=1); o.tube(.3, .34, .12, (0, -1.2, 2.86), BRONZE, n=12)
+def meche(o):
+    """La pointe de la foreuse, à part : elle tourne. L'axe est +Y, la base à l'origine."""
+    o.tube(1.3, .02, 3.0, (0, 1.5, 0), FER, (-P / 2, 0, 0), 20, 0); o.tube(1.42, 1.42, .3, (0, 0, 0), BRONZE, (P / 2, 0, 0), 20, .04)
+    for q in range(3):
+        n = 34
+        for i in range(n):
+            u = i / n; r = 1.34 * (1 - u) + .03; a = q * math.tau / 3 + u * 9.5; o.pave((.34 * (1 - u) + .05, .2, .3 * (1 - u) + .06), (r * math.cos(a), .1 + u * 2.85, r * math.sin(a)), (.78, .76, .8), (.35, -a, 0), bord=.02, varie=.03)
+def bourse(o):
+    o.boule(.34, (0, 0, .27), CUIR, (1.05, .95, .82), 3); o.boule(.22, (.05, -.02, .5), CUIR, (1, 1, .8), 2); o.anneau(.135, .035, (.03, 0, .64), OR, n=14); o.tube(.1, .22, .2, (.03, 0, .77), CUIR, n=9, bord=.02)
+    o.liane([(.16, -.02, .64), (.3, -.1, .55), (.36, -.16, .38), (.34, -.2, .25)], .022, .018, OR); o.boule(.045, (.34, -.2, .22), OR, n=1)
+    o.pave((.16, .02, .16), (0, -.335, .3), OR, (0, P / 4, 0)); o.pave((.09, .03, .09), (0, -.34, .3), ROUGE, (0, P / 4, 0))
+    for i in range(13): a = A(0, math.tau); r = A(.32, .62); o.tube(.075, .075, .022, (r * math.cos(a), r * math.sin(a), .02 + A(0, .03)), OR, (A(-.3, .3), A(-.3, .3), 0), 10, .006)
+def collet(o):
+    o.anneau(.62, .05, (0, 0, .07), FER2, n=26); o.tube(.24, .2, .07, (0, 0, .06), FER, n=12); o.tube(.1, .1, .04, (0, 0, .11), (1, 1, 1), n=10, camp=1); o.pave((1.24, .1, .05), (0, 0, .05), FER); o.pave((.1, 1.24, .05), (0, 0, .05), FER)
+    for s in (-1, 1):
+        for k in range(9): a = (k + .5) * P / 9; x, y = .62 * math.cos(a), .62 * math.sin(a) * s; o.tube(.05, .004, .3, (x * .97, y * .97, .22), (.8, .8, .84), (0, .3 * -math.cos(a), 0), 5, 0)
+        o.liane([(.7 * s, 0, .06), (.8 * s, .14, .16), (.66 * s, .24, .06)], .035, .035, FER)
+    for k in range(6): o.anneau(.07, .02, (-.72 - k * .1, .1 * math.sin(k * 1.3), .05), FER, (P / 2 * (k % 2), 0, A(-.4, .4)), 9, 5)
+    o.tube(.05, .03, .26, (-1.36, 0, .12), BOIS, n=7)
+def trou(o):
+    for k in range(18):
+        a = k * math.tau / 18; r = A(1.35, 1.6); o.boule(A(.24, .42), (r * math.cos(a), r * math.sin(a), A(0, .08)), TERRE, (1.2, 1, A(.55, .8)), 2, (0, 0, a))
+    for k in range(9): a = A(0, math.tau); o.boule(A(.07, .16), (A(1.7, 2.1) * math.cos(a), A(1.7, 2.1) * math.sin(a), .05), PIERRE2, n=1)
+    o.tube(1.32, 1.32, .06, (0, 0, .05), NOIR, n=22, bord=0)
+    for a in range(4):
+        c = a * P / 2; o.pave((1.9, .22, .16), (1.12 * math.cos(c), 1.12 * math.sin(c), .3), BOIS, (0, A(-.03, .03), c + P / 2), bord=.03)
+    for x in (-.32, .32): o.pave((.1, .1, 1.7), (x, .95, .7), BOIS2, (.2, 0, 0))
+    for z in (.35, .7, 1.05, 1.4): o.pave((.7, .08, .08), (0, .98 - z * .2 + .12, z), BOIS)
+    o.pave((.06, .06, 1.5), (1.25, -.7, .75), BOIS2); o.tissu(.5, .34, (1.5, -.7, 1.45), 4, 3)
+def racine(o):
+    """Une racine qui sort de terre et se recourbe vers le centre (+Y)."""
+    pts = [(0, -.3 + .18 * i, 0) for i in range(2)] + [(.08 * math.sin(i * 1.3), .05 + .16 * i - .012 * i * i, .24 * i - .017 * i * i) for i in range(1, 8)]; o.liane(pts, .2, .02, RACINE, 8)
+    o.liane([(.05, .1, .1), (.3, .12, .42), (.42, .3, .72), (.36, .46, .86)], .09, .015, RACINE, 6); o.liane([(-.04, 0, .05), (-.3, -.1, .3), (-.46, .02, .62)], .08, .015, RACINE, 6)
+    for i in range(2, 8): p = V(pts[i + 1]); a = i * 2.1; o.tube(.045, .003, .17, tuple(p + V((math.cos(a) * .12, -.05, .05))), OS, (A(-.4, .4), math.cos(a) * 1.2, 0), 5, 0)
+    for p in ((.36, .46, .9), (-.46, .02, .66), (.06, .86, 1.28), (.3, .16, .5), (-.2, -.06, .28)):
+        for k in range(3): a = k * 2.1 + A(0, 1); o.boule(.12, (p[0] + .1 * math.cos(a), p[1] + .1 * math.sin(a), p[2] + .04), FEUILLE, (1, .5, .16), 1, (A(-.4, .4), A(-.4, .4), a), varie=.2)
+def glace(o):
+    """Bouquet de cristaux, environ 1 de haut."""
+    o.cristal(.17, 1.0, (0, 0, -.05), rot=(A(-.08, .08), A(-.08, .08), 0))
+    for k in range(6): a = k * math.tau / 6 + A(-.3, .3); h = A(.35, .72); o.cristal(A(.08, .13), h, (.17 * math.cos(a), .17 * math.sin(a), -.05), rot=(-.5 * math.sin(a) * A(.6, 1), .5 * math.cos(a) * A(.6, 1), 0))
+    for k in range(7): a = A(0, math.tau); r = A(.25, .5); o.cristal(.05, A(.1, .2), (r * math.cos(a), r * math.sin(a), -.02), rot=(A(-.6, .6), A(-.6, .6), 0))
+def mur(o):
+    """Mur de Rugmar : 8 m de long, 3 de haut, 0,8 d'épaisseur. Le faux mur de Quill est le même."""
+    z = 0
+    for r, h in enumerate((.62, .56, .54, .52, .46)):
+        x = -4.0
+        while x < 3.99:
+            l = min(A(.75, 1.35), 4 - x); l = 4 - x if 4 - x - l < .5 else l; o.pave((l - .03, .8 - .05 * (r % 2) + A(-.04, .04), h - .03), (x + l / 2, A(-.02, .02), z + h / 2), PIERRE if (r + int(x * 3)) % 3 else PIERRE2, (0, 0, A(-.02, .02)), bord=.05, varie=.14); x += l
+        z += h
+    for x in (-3.7, -1.25, 1.25, 3.7):
+        o.pave((.44, 1.0, 2.75), (x, 0, 1.37), PIERRE2, serre=.86, bord=.05); o.pave((.5, 1.04, .12), (x, 0, .9), FER); o.pave((.48, .98, .12), (x, 0, 2.1), FER)
+        for y in (-1, 1): o.boule(.055, (x - .14, .52 * y, .9), OR, n=1); o.boule(.055, (x + .14, .52 * y, .9), OR, n=1)
+        o.pave((.6, 1.05, .22), (x, 0, 2.86), PIERRE); o.tube(.34, .02, .34, (x, 0, 3.12), PIERRE2, (0, 0, P / 4), 4)
+    o.pave((8.06, .92, .2), (0, 0, 2.62), (1, 1, 1), camp=1, bord=.03)
+    for x in (-2.48, 0, 2.48):
+        for y in (-1, 1): o.pave((.62, .07, .62), (x, .42 * y, 1.6), FER, (0, P / 4, 0)); o.pave((.42, .09, .42), (x, .42 * y, 1.6), (1, 1, 1), (0, P / 4, 0), camp=1)
+def carreau(o):
+    """Tirs : la pointe vers +Y."""
+    o.tube(.026, .026, 1.0, (0, -.05, 0), BOIS, (P / 2, 0, 0), 7, 0); o.tube(.075, .002, .28, (0, .58, 0), (.8, .8, .85), (-P / 2, 0, 0), 4, 0); o.tube(.04, .05, .08, (0, .42, 0), BRONZE, (P / 2, 0, 0), 8); o.anneau(.03, .012, (0, -.18, 0), OR, (P / 2, 0, 0), 10, 5)
+    for k in range(3):
+        a = k * math.tau / 3
+        for i in range(4): o.pave((.012, .1, .1 - .012 * i), (.075 * math.cos(a), -.3 - i * .075, .075 * math.sin(a)), ROUGE, (.35, -a + P / 2, 0), bord=0, varie=.2)
+def graine(o):
+    o.boule(.13, (0, .02, 0), (.75, .95, .4), (.85, 1.35, .85), 2, feu=.85); o.tube(.05, .002, .16, (0, .22, 0), RACINE, (-P / 2, 0, 0), 6, 0)
+    for k in range(5): a = k * math.tau / 5; o.boule(.17, (.11 * math.cos(a), -.16, .11 * math.sin(a)), FEUILLE, (.42, 1.1, .1), 2, (.45, -a + P / 2, 0), varie=.25)
+def lame(o):
+    for k, (x, h) in enumerate(((0, .52), (.12, .36), (-.12, .36))): o.cristal(.06, h, (x, -.2 + abs(x), 0), (.72, .42, .86), (-P / 2, 0, -x * 2.4), feu=.35)
+    o.tube(.05, .05, .1, (0, -.2, 0), OR, (P / 2, 0, 0), 8)
+def ecu(o):
+    o.tube(.17, .17, .035, (0, 0, 0), (.92, .5, .26), n=18, bord=.01); o.anneau(.15, .014, (0, 0, .018), OR, n=18, m=5); o.anneau(.15, .014, (0, 0, -.018), OR, n=18, m=5); o.pave((.1, .1, .052), (0, 0, 0), OR, (0, 0, P / 4))
+def etendard(o):
+    """Mât de 5 m et bannière qui pend. Le tissu regarde vers +Y et -Y."""
+    o.tube(.34, .24, .3, (0, 0, .15), PIERRE2, n=8, bord=.04); o.tube(.075, .055, 5.0, (0, 0, 2.6), BOIS2, n=8); o.tube(.05, .05, 1.5, (0, .02, 4.7), BOIS2, (0, P / 2, 0), 7)
+    for x in (-.77, .77): o.boule(.08, (x, .02, 4.7), OR, n=1)
+    o.tube(.09, .002, .36, (0, 0, 5.26), OR, n=6, bord=0); o.anneau(.09, .025, (0, 0, 4.7), OR, n=10)
+    for z in (.6, 1.6): o.anneau(.075, .02, (0, 0, z), FER, n=10, m=5)
+    o.tissu(1.3, 2.5, (0, .14, 4.66), pointe=.42)
+def fanion(o):
+    """Petit drapeau de bord de chemin, 2,3 m."""
+    o.tube(.045, .035, 2.3, (0, 0, 1.15), BOIS2, n=7); o.boule(.06, (0, 0, 2.34), OR, n=1); o.tissu(.72, .44, (.38, 0, 2.24), 7, 4)
+def lanterne(o):
+    o.pave((.3, .3, .2), (0, 0, .1), PIERRE2, bord=.04); o.pave((.13, .13, 2.5), (0, 0, 1.35), BOIS, bord=.025); o.pave((.09, .8, .09), (0, .3, 2.5), BOIS); o.pave((.07, .5, .07), (0, .2, 2.28), BOIS2, (.75, 0, 0)); o.anneau(.05, .014, (0, .6, 2.42), FER, (0, P / 2, 0), 8, 5)
+    o.tube(.15, .03, .13, (0, .6, 2.3), FER2, n=6); o.tube(.1, .1, .24, (0, .6, 2.11), (1, .78, .36), n=6, bord=0, feu=1); o.tube(.13, .13, .04, (0, .6, 1.98), FER2, n=6)
+    for k in range(6): a = k * P / 3; o.pave((.018, .018, .26), (.115 * math.cos(a), .6 + .115 * math.sin(a), 2.11), FER2, bord=0)
+    o.pave((.17, .17, .05), (0, 0, .75), FER)
+def bordure(o):
+    """Pierres plates de bord de chemin, sur 3 m le long de X."""
+    x = -1.5
+    while x < 1.45: l = A(.28, .62); o.pave((l - .04, A(.26, .4), A(.12, .22)), (x + l / 2, A(-.07, .07), A(.03, .08)), PIERRE if random.random() < .6 else PIERRE2, (A(-.08, .08), A(-.08, .08), A(-.2, .2)), bord=.045, varie=.16); x += l
+def puits(o):
+    for r in range(4):
+        n = 11
+        for k in range(n):
+            a = (k + .5 * (r % 2)) * math.tau / n; o.pave((.86, .4, .29), (1.38 * math.cos(a), 1.38 * math.sin(a), .15 + r * .29), PIERRE if (k + r) % 3 else PIERRE2, (0, 0, a + P / 2), bord=.045, varie=.14)
+    for k in range(12): a = k * math.tau / 12; o.pave((.84, .56, .14), (1.4 * math.cos(a), 1.4 * math.sin(a), 1.22), PIERRE, (0, 0, a + P / 2), bord=.035, varie=.12)
+    o.tube(1.2, 1.2, .04, (0, 0, .8), (.16, .33, .38), n=22, bord=0)
+    for x in (-1.36, 1.36): o.pave((.2, .24, 2.3), (x, 0, 2.3), BOIS, bord=.03); o.pave((.16, .9, .14), (x, .0, 3.2), BOIS2)
+    o.tube(.11, .11, 2.6, (0, 0, 2.35), BOIS2, (0, P / 2, 0), 9); o.tube(.17, .17, .5, (0, 0, 2.35), TOILE, (0, P / 2, 0), 10); o.pave((.06, .5, .07), (1.56, .2, 2.35), FER); o.liane([(0, 0, 2.3), (0, .02, 1.8), (0, 0, 1.5)], .025, .025, TOILE)
+    o.tube(.17, .22, .34, (0, 0, 1.32), BOIS, n=11); o.anneau(.2, .02, (0, 0, 1.4), FER, n=12, m=5)
+    for s in (-1, 1):
+        for i in range(4):
+            for k in range(7): o.pave((.47, .46, .07), (-1.32 + k * .44, s * (.17 + i * .29), 4.02 - i * .25), (.6, .27, .2), (-s * .72, 0, A(-.03, .03)), bord=.02, varie=.16)
+    o.pave((3.3, .16, .14), (0, 0, 4.17), BOIS2)
+def tonneaux(o):
+    for p, h in (((0, 0), .95), ((.72, .16), .85)):
+        o.tube(.3, .36, h / 2, (*p, h / 4), BOIS, n=12); o.tube(.36, .3, h / 2, (*p, h * .75), BOIS, n=12)
+        for z in (.14, h / 2, h - .12): o.anneau(.335 if z != h / 2 else .365, .022, (*p, z), FER, n=16, m=5)
+        o.tube(.28, .28, .03, (*p, h), BOIS2, n=12)
+    o.pave((.62, .62, .56), (.2, -.72, .28), BOIS, (0, 0, .3), bord=.03)
+    for z in (.05, .51): o.pave((.68, .68, .08), (.2, -.72, z), BOIS2, (0, 0, .3))
+    o.boule(.26, (.86, -.6, .2), TOILE, (1, 1, .85), 2)
+TOUS = [mortier, foreuse, meche, bourse, collet, trou, racine, glace, mur, carreau, graine, lame, ecu, etendard, fanion, lanterne, bordure, tonneaux, puits]
+veut = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+for f in TOUS:
+    if not veut or f.__name__ in veut: o = Objet(); f(o); o.fini(f.__name__)

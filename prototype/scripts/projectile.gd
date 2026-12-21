@@ -43,7 +43,7 @@ func _physics_process(delta: float) -> void:
 					src.W.steal(src, best)
 		m.burst(hit_at, tone, 0.4)
 		if splash <= 0.0:
-			m.Sfx.at(m, "metal" if best == null or best is StaticBody3D else "choc", hit_at, -9.0)
+			m.Sfx.at(m, "metal" if best == null or best is StaticBody3D else ("eclair_impact" if src.hero in ["seve", "quill"] else "choc"), hit_at, -7.0)
 		queue_free()
 		return
 	if m.server:

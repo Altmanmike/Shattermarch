@@ -87,6 +87,11 @@ func open_menu(p: String) -> void:
 	menu.open(p)
 
 
+## Musique : le thème au menu, les deux couches de match en partie.
+func _music(delta: float) -> void:
+	preload("res://scripts/sfx.gd").music(m, "" if m.over else ("match" if m.started and m.player != null else "menu"), delta)
+
+
 func menu_open() -> bool:
 	return menu != null and menu.visible
 
@@ -105,7 +110,8 @@ func toggle_shop() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if shop.visible else Input.MOUSE_MODE_CAPTURED
 
 
-func _process(_d: float) -> void:
+func _process(delta: float) -> void:
+	_music(delta)
 	queue_redraw()
 	if m.over and not end_done:
 		end_done = true

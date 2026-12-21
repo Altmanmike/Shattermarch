@@ -94,6 +94,124 @@ func piece(parent: Node3D, n: String, p: Vector3, size: Vector3, turn := 0.0, pa
 	return i
 
 
+## Pose models/obj_<n>.glb, modelé par ../modeles/objets.py. « k » : échelle. « look » : réglages du shader « objet » (ice, hang, fly…).
+static var props := {}
+static func shape(n: String) -> Mesh:
+	if not props.has(n):
+		var scene: Node = load("res://models/obj_%s.glb" % n).instantiate()
+		props[n] = (scene.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).mesh
+		scene.free()
+	return props[n]
+
+
+static func thing(parent: Node3D, n: String, p := Vector3.ZERO, k := Vector3.ONE, turn := 0.0, team := Color.WHITE, look := {}) -> MeshInstance3D:
+	var i := MeshInstance3D.new()
+	i.mesh = shape(n)
+	var v := {"team": team}
+	v.merge(look)
+	i.material_override = matter("objet", v)
+	i.transform = Transform3D(Basis(Vector3.UP, turn) * Basis.from_scale(k), p)
+	parent.add_child(i)
+	return i
+
+
+## Habille les chemins : pierres de bordure, lanternes, fanions à la couleur du point le plus proche (« way_flags », mis à jour par match.gd).
+var way_flags := []
+func ways_dress(root: Node3D) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = w.map.seed + 5
+	var lots := {"bordure": [], "lanterne": []}
+	var flags := []
+	for p in w.map.points:
+		flags.append([])
+	var lit := 0
+	var dark: bool = w.map.tone in ["nuit", "neige", "marais", "couchant", "obsidienne", "ardoise", "jungle"]
+	for l in w.map.roads:
+		var run := 0.0
+		var next := 2.0
+		var n := 0
+		for i in range(1, l.size()):
+			var a: Vector3 = l[i - 1]
+			var b: Vector3 = l[i]
+			var d := (b - a)
+			d.y = 0.0
+			var long := d.length()
+			d = d.normalized()
+			while next < run + long:
+				var c := a + d * (next - run)
+				c.y = 0.0
+				var side := d.cross(Vector3.UP)
+				for s in [-1.0, 1.0]:
+					var e: Vector3 = c + side * s * rng.randf_range(3.5, 3.9)
+					if rng.randf() < 0.62 and _free(e, 3.75):
+						lots["bordure"].append(Transform3D(Basis(Vector3.UP, atan2(-d.z, d.x) + rng.randf_range(-0.12, 0.12)) * Basis.from_scale(Vector3.ONE * rng.randf_range(0.85, 1.2)), e))
+				var s2 := 1.0 if n % 2 == 0 else -1.0
+				var q: Vector3 = c + side * s2 * 4.3
+				if n % 5 == 2 and _free(q, 3.6):
+					lots["lanterne"].append(Transform3D(Basis(Vector3.UP, atan2(side.x * s2, side.z * s2)), q))
+					if dark and lit < 14:
+						var o := OmniLight3D.new()
+						o.light_color = Color("ffc27a")
+						o.light_energy = 2.4
+						o.omni_range = 7.5
+						o.distance_fade_enabled = true
+						o.distance_fade_begin = 45.0
+						o.position = q - side * s2 * 0.6 + Vector3.UP * 2.1
+						root.add_child(o)
+						lit += 1
+				elif n % 5 == 0 and _free(q, 3.6):
+					var best := 0
+					for k in w.map.points.size():
+						if w.map.points[k].pos.distance_to(q) < w.map.points[best].pos.distance_to(q):
+							best = k
+					flags[best].append(Transform3D(Basis(Vector3.UP, rng.randf_range(-0.5, 0.5) + 0.6), q))
+				n += 1
+				next += 3.1
+			run += long
+	for n in lots:
+		_many(root, n, lots[n], {"snow": snow()})
+	way_flags.clear()
+	for l in flags:
+		way_flags.append(_many(root, "fanion", l, {"team": Color("cdbcb4"), "fly": 1.0}))
+
+
+func _many(root: Node3D, n: String, l: Array, look: Dictionary) -> ShaderMaterial:
+	var k := matter("objet", look)
+	if l.is_empty():
+		return k
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = shape(n)
+	mm.instance_count = l.size()
+	for i in l.size():
+		mm.set_instance_transform(i, l[i])
+	var i := MultiMeshInstance3D.new()
+	i.multimesh = mm
+	i.material_override = k
+	root.add_child(i)
+	return k
+
+
+## Libre : ni construction, ni autre chemin, ni point, ni base, ni eau.
+func _free(p: Vector3, gap: float) -> bool:
+	var c := _cell(Vector2(p.x, p.z)).clamp(Vector2i.ZERO, Vector2i.ONE * (PLAN - 1))
+	if taken[c.y * PLAN + c.x] == 1 or ways[c.y * PLAN + c.x] < gap - 0.5 or absf(p.x) > w.map.half.x - 2.0 or absf(p.z) > w.map.half.y - 2.0:
+		return false
+	for b in w.map.points:
+		if Vector2(b.pos.x - p.x, b.pos.z - p.z).length() < b.r + 1.0:
+			return false
+	for b in w.map.bases:
+		if Vector2(b.x - p.x, b.z - p.z).length() < 12.5:
+			return false
+	for r in w.map.water:
+		if r.grow(1.0).has_point(Vector2(p.x, p.z)):
+			return false
+	for l in w.map.lava + w.map.pools:
+		if Vector2(l.x - p.x, l.z - p.z).length() < l.y + 1.0:
+			return false
+	return true
+
+
 static func matter(id: String, values := {}) -> ShaderMaterial:
 	var k := ShaderMaterial.new()
 	k.shader = shader(id)
@@ -325,6 +443,20 @@ func soil() -> ShaderMaterial:
 					var p := (Vector2(x, y) + Vector2.ONE * 0.5) * step - span
 					var k := y * PLAN + x
 					ways[k] = minf(ways[k], p.distance_to(Geometry2D.get_closest_point_to_segment(p, a, b)))
+	var paved := PackedFloat32Array()     # distance à la voie des soldats, qui est pavée
+	paved.resize(PLAN * PLAN)
+	paved.fill(8.0)
+	for v in w.map.lanes:
+		for i in range(1, v.path.size()):
+			var a := Vector2(v.path[i - 1].x, v.path[i - 1].z)
+			var b := Vector2(v.path[i].x, v.path[i].z)
+			var lo := _cell(a.min(b) - Vector2.ONE * 8).clamp(Vector2i.ZERO, Vector2i.ONE * (PLAN - 1))
+			var hi := _cell(a.max(b) + Vector2.ONE * 8).clamp(Vector2i.ZERO, Vector2i.ONE * (PLAN - 1))
+			for y in range(lo.y, hi.y + 1):
+				for x in range(lo.x, hi.x + 1):
+					var p := (Vector2(x, y) + Vector2.ONE * 0.5) * step - span
+					var k := y * PLAN + x
+					paved[k] = minf(paved[k], p.distance_to(Geometry2D.get_closest_point_to_segment(p, a, b)))
 	for r in w.map.mist:
 		var lo := _cell(r.position - Vector2.ONE * 4).clamp(Vector2i.ZERO, Vector2i.ONE * (PLAN - 1))
 		var hi := _cell(r.end + Vector2.ONE * 4).clamp(Vector2i.ZERO, Vector2i.ONE * (PLAN - 1))
@@ -334,12 +466,13 @@ func soil() -> ShaderMaterial:
 				var q: Vector2 = (p - r.get_center()).abs() - r.size / 2
 				hazes[y * PLAN + x] = minf(hazes[y * PLAN + x], clampf(maxf(q.x, q.y) / 4.0 + 0.35, 0.0, 1.0))
 	var bytes := PackedByteArray()
-	bytes.resize(PLAN * PLAN * 2)
+	bytes.resize(PLAN * PLAN * 3)
 	for k in PLAN * PLAN:
-		bytes[k * 2] = int(ways[k] / 8.0 * 255.0)
-		bytes[k * 2 + 1] = int(hazes[k] * 255.0)
-	var img := Image.create_from_data(PLAN, PLAN, false, Image.FORMAT_RG8, bytes)
-	earth = matter("sol", {"grass_skin": picture("herbe"), "grass_relief": picture("herbe_relief"), "dirt_skin": picture("terre"), "dirt_relief": picture("terre_relief"),
+		bytes[k * 3] = int(ways[k] / 8.0 * 255.0)
+		bytes[k * 3 + 1] = int(hazes[k] * 255.0)
+		bytes[k * 3 + 2] = int(paved[k] / 8.0 * 255.0)
+	var img := Image.create_from_data(PLAN, PLAN, false, Image.FORMAT_RGB8, bytes)
+	earth = matter("sol", {"grass_skin": picture("herbe"), "grass_relief": picture("herbe_relief"), "dirt_skin": picture("terre"), "dirt_relief": picture("terre_relief"), "stone_skin": picture("paves"), "stone_relief": picture("paves_relief"), "stone": w.tone("floor"),
 		"lush": 1.0 if w.TONES[w.map.tone].get("touffes", 0.62) < 1.0 else 0.15,
 		"plan": ImageTexture.create_from_image(img), "span": span, "grass0": w.tone("grass0"), "grass1": w.tone("grass1"), "road": w.tone("road"), "haze": w.tone("mist"), "snow": snow()})
 	return earth
