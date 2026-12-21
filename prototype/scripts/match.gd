@@ -734,6 +734,8 @@ func heroes_state(t: int, a: PackedFloat32Array) -> void:
 		f.dead = fl & 1 == 1
 		if f.dead and not was and f == player:
 			Sfx.ui(self, "mort", -3.0)
+		if f.dead and not was and f.shown and not headless:
+			_corpse(f)
 		if was != f.dead or not f.shown:
 			f.global_position = f.net_pos
 		if fl & 2 and f.swing < 0.2:
@@ -923,6 +925,35 @@ func burst(p: Vector3, c: Color, size: float) -> void:
 		Sfx.at(self, "explosion", p, 2.0)
 		Eclats.blast(self, p, size)
 
+## Le héros abattu tombe à la renverse, puis disparaît dans une bouffée de fumée. Le vrai est déjà caché.
+class Corpse extends Node3D:
+	var swing := 0.0
+	var hero := ""
+
+
+func _corpse(f) -> void:
+	var c := Corpse.new()
+	c.hero = f.face().hero
+	var body := Node3D.new()
+	c.add_child(body)
+	add_child(c)
+	c.global_position = f.global_position
+	body.rotation.y = f.body.rotation.y
+	preload("res://scripts/bodies.gd").build(self, body, body, c.hero, f.face().team)
+	for n in body.get_children():
+		if n.has_method("die"):
+			n.die()
+	var tw := c.create_tween()
+	tw.tween_interval(0.16)
+	tw.tween_property(body, "rotation:x", PI * 0.47, 0.42).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(body, "position:y", 0.16, 0.42)
+	tw.tween_callback(func(): Eclats.puff(self, c.global_position + Vector3.UP * 0.3, 0.9, 0.8, 0.0, Color("94806c")))
+	tw.tween_interval(2.2)
+	tw.tween_callback(func(): sparks(c.global_position + Vector3.UP * 0.3, Color("9a8f88"), 0.8, true))
+	tw.tween_interval(0.12)
+	tw.tween_callback(c.queue_free)
+
+
 ## Gerbe et bruit d'eau quand quelqu'un s'envole d'un geyser.
 func geyser(p: Vector3) -> void:
 	sparks(p + Vector3.UP * 0.5, Color("c8f4f0"), 1.2)
@@ -948,10 +979,9 @@ func gesture(i: int, skill: int) -> void:
 	var f = find_fighter(i)
 	if f == null or headless:
 		return
-	if skill in Model.GESTURES.get(f.hero, []):
-		for n in f.body.get_children():
-			if n.has_method("gesture"):
-				n.gesture()
+	for n in f.body.get_children():
+		if n.has_method("gesture"):
+			n.gesture(skill)
 	Sfx.at(self, "ultime" if skill == 3 else "sort", f.global_position + Vector3.UP, 2.0 if skill == 3 else -4.0, [1.0, 1.12, 0.89, 1.0][skill])
 	# anneau au sol, à la couleur du camp
 	var wide := 5.0 if skill == 3 else 2.3

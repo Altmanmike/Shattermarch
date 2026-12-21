@@ -86,12 +86,9 @@ func present(hero: String) -> void:
 
 ## Montre le geste d'une compétence : un coup, ou le geste propre au héros.
 func strike(hero := "", n := 1) -> void:
-	if n in preload("res://scripts/model.gd").GESTURES.get(hero, []):
-		for c in body.get_children():
-			if c.has_method("gesture"):
-				c.gesture()
-	else:
-		swing = 1.0
+	for c in body.get_children():
+		if c.has_method("gesture"):
+			c.gesture(n)
 
 
 func _process(delta: float) -> void:

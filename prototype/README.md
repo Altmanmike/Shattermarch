@@ -47,3 +47,7 @@ Dix héros : Rugmar, Sève, Orsane, Vesk, Tobrec, Brannoc, Isaude, Quill, Hjarn 
 ## Effets des armes
 `scripts/eclats.gd` et les shaders `boule` (feu, fumée), `trait` (traînées, étincelles), `impact`, `brulure` (trace au sol), `coup` (sillage des armes de mêlée). Couleur du tir de chaque héros : `MISSILE` dans `match.gd` ; sillages : `SLASH` dans `model.gd`.
 Photos : `godot --path . res://tests/armes.tscn -- --carte=chateau --dossier=shots/armes` (affiche aussi le coût pour la carte graphique).
+
+## Animations
+Marche, course et attaque viennent de Meshy. `scripts/posture.gd` ajoute le reste par-dessus : pas de côté, recul, saut, réception, choc, et les gestes des 40 compétences décrits dans `scripts/gestes.gd` (poses en degrés, faciles à retoucher). La mort est posée par `_corpse` dans `match.gd`.
+Photos : `godot --fixed-fps 30 --path . res://tests/gestes.tscn -- dossier rugmar vesk`.

@@ -3,11 +3,12 @@ extends Node3D
 ## Les fichiers viennent de ../modeles (voir construire.py).
 
 const HEROES := ["rugmar", "seve", "orsane", "vesk", "tobrec", "brannoc", "isaude", "quill", "hjarn", "rikka"]
-const GESTURES := {"brannoc": [0, 3], "isaude": [0, 3], "quill": [0, 1, 2, 3], "hjarn": [0, 1, 2, 3], "rikka": [0, 1, 2, 3]}   # compétences accompagnées du geste « Souffle »
 const UPPER := ["Spine", "Spine01", "Spine02", "neck", "Head", "head_end", "headfront", "LeftShoulder", "LeftArm", "LeftForeArm",
 	"LeftHand", "RightShoulder", "RightArm", "RightForeArm", "RightHand"]
 const SADDLE := Vector3(0, 1.63, -0.02)      # point d'assise sur la monture d'Isaude (voir SELLE dans construire.py)
-const RUN := 5.6              # vitesse (m/s) à laquelle la course est jouée normalement
+const RUN_FROM := 3.4         # vitesse (m/s) à partir de laquelle il court
+const Gestes := preload("res://scripts/gestes.gd")
+const Posture := preload("res://scripts/posture.gd")
 static var mats := {}
 static var props := {}
 
@@ -22,20 +23,29 @@ var bomb_back := 0.7
 var has_call := false
 var mount: Node3D             # monture d'Isaude ; la cavalière suit son dos
 var rider: Node3D
+var hero := ""
+var post: Node                # posture.gd : gestes, allure, saut, chocs
+var vy := 0.0
+var back := false
+var life := 0.0
+var off := 0.0                # temps passé en l'air
+var pace := [1.6, 5.6, 1.0, 0.6]      # vitesse naturelle de la marche et de la course, puis leur durée
+static var paces := {}
 
 
 static func available(hero: String) -> bool:
 	return hero in HEROES and ResourceLoader.exists("res://models/%s.glb" % hero)
 
 
-func setup(hero: String, team: int) -> void:
+func setup(hero_: String, team: int) -> void:
+	hero = hero_
 	var s: Node3D = load("res://models/%s.glb" % hero).instantiate()
 	s.rotation.y = PI         # le modèle regarde vers +Z, le jeu vers -Z
 	add_child(s)
 	for mesh in s.find_children("Corps*", "MeshInstance3D", true, false):
 		mesh.material_override = _cloth(hero, team, mesh.mesh.surface_get_material(0))
 	var ap: AnimationPlayer = s.find_children("*", "AnimationPlayer", true, false)[0]
-	for a in ["Attente", "Course"]:
+	for a in ["Attente", "Course", "Marche"]:
 		ap.get_animation(a).loop_mode = Animation.LOOP_LINEAR
 	if hero == "isaude":
 		rider = s
@@ -133,7 +143,7 @@ static func _cloth(hero: String, team: int, base: BaseMaterial3D) -> BaseMateria
 ## Jambes : attente ou course. Le coup ne prend que le haut du corps, on peut donc frapper en courant.
 func _animate(s: Node3D, ap: AnimationPlayer) -> void:
 	var t := AnimationNodeBlendTree.new()
-	for a in ["Attente", "Course", "Attaque"]:
+	for a in ["Attente", "Marche", "Course", "Attaque"]:
 		var n := AnimationNodeAnimation.new()
 		n.animation = a
 		t.add_node(a, n)
@@ -149,7 +159,10 @@ func _animate(s: Node3D, ap: AnimationPlayer) -> void:
 	for b in UPPER:
 		hit.set_filter_path(NodePath("%s:%s" % [root.get_path_to(sk), b]), true)
 	t.add_node("coup", hit)
-	t.connect_node("pas", 0, "Course")
+	t.add_node("allure", AnimationNodeBlend2.new())
+	t.connect_node("allure", 0, "Marche")
+	t.connect_node("allure", 1, "Course")
+	t.connect_node("pas", 0, "allure")
 	t.connect_node("vite", 0, "Attaque")
 	t.connect_node("bouge", 0, "Attente")
 	t.connect_node("bouge", 1, "pas")
@@ -178,12 +191,83 @@ func _animate(s: Node3D, ap: AnimationPlayer) -> void:
 	tree.anim_player = tree.get_path_to(ap)
 	tree.active = true
 	tree.set("parameters/vite/scale", 1.6)
+	post = Posture.new()
+	post.setup(hero, sk, ap.get_animation("Attente"), s)
+	sk.add_child(post)
+	if hero == "isaude":          # c'est sa monture qui court
+		return
+	if not paces.has(hero):
+		var w := _pace(sk, ap.get_animation("Marche"), s)
+		var r := _pace(sk, ap.get_animation("Course"), s)
+		paces[hero] = [w[0], r[0], w[1], r[1]]
+	pace = paces[hero]
 
 
-## Geste d'une compétence : Brannoc siffle, Isaude pointe sa lance, Quill ouvre les bras, Hjarn frappe le sol de sa hallebarde, Rikka lance de la main gauche.
-func gesture() -> void:
-	if has_call:
+## Vitesse à laquelle une foulée avance vraiment : celle du pied posé au sol, mesurée dans l'animation.
+static func _pace(sk: Skeleton3D, a: Animation, s: Node3D) -> Array:
+	var tracks := {}
+	for k in a.get_track_count():
+		if a.track_get_type(k) == Animation.TYPE_ROTATION_3D:
+			tracks[String(a.track_get_path(k).get_concatenated_subnames())] = k
+	var to := Transform3D()
+	var n: Node3D = sk
+	while n != s:
+		to = n.transform * to
+		n = n.get_parent()
+	to = Transform3D(Basis.from_scale(s.scale), Vector3.ZERO) * to
+	var feet := []
+	for f in 41:
+		var row := []
+		for foot in ["LeftToeBase", "RightToeBase"]:
+			var x := Transform3D()
+			var i := sk.find_bone(foot)
+			while i >= 0:
+				var r := sk.get_bone_rest(i)
+				var name_ := sk.get_bone_name(i)
+				if tracks.has(name_):
+					r.basis = Basis(a.rotation_track_interpolate(tracks[name_], a.length * f / 40.0)).scaled(r.basis.get_scale())
+				x = r * x
+				i = sk.get_bone_parent(i)
+			row.append((to * x).origin)
+		feet.append(row)
+	var l := []
+	for f in 40:                  # à chaque instant, le pied le plus bas porte le corps
+		var low := 0 if feet[f][0].y < feet[f][1].y else 1
+		l.append(Vector2(feet[f + 1][low].x - feet[f][low].x, feet[f + 1][low].z - feet[f][low].z).length() / (a.length / 40.0))
+	l.sort()
+	return [maxf(0.8, l[24]), a.length]
+
+
+## Saut et réception : rien sous les pieds depuis un court instant.
+func _sky(delta: float) -> void:
+	var up := false
+	if who is CollisionObject3D and who.is_inside_tree():
+		var q := PhysicsRayQueryParameters3D.create(who.global_position + Vector3.UP * 0.4, who.global_position + Vector3.DOWN * 0.45, who.collision_mask, [who.get_rid()])
+		up = who.get_world_3d().direct_space_state.intersect_ray(q).is_empty()
+	elif who.get("flying") != null:
+		up = who.flying
+	if up:
+		off += delta
+	elif off > 0.0:
+		if off > 0.25:
+			post.land = clampf(off * 1.1, 0.4, 1.0)
+		off = 0.0
+	post.air = move_toward(post.air, 1.0 if off > 0.06 else 0.0, delta * 8.0)
+	post.rise = lerpf(post.rise, 1.0 if vy > 0.5 else 0.0, minf(1.0, delta * 7.0))
+	post.land = move_toward(post.land, 0.0, delta * 4.0)
+
+
+## Geste d'une compétence : le « Souffle » du modèle, ou celui de gestes.gd.
+func gesture(skill := 0) -> void:
+	if has_call and skill in Gestes.SOUFFLE.get(hero, []):
 		tree.set("parameters/geste/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	elif Gestes.G.has(hero):
+		post.play(Gestes.G[hero][skill])
+
+
+## Il tombe. Le corps est une copie posée par match.gd.
+func die() -> void:
+	post.play(Gestes.MORT)
 
 
 func _ready() -> void:
@@ -194,15 +278,37 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var step := (who.global_position - last) / maxf(delta, 0.001)
 	last = who.global_position
-	step.y = 0.0
 	if step.length() < 25.0:  # au-delà, c'est une téléportation
+		vy = lerpf(vy, step.y, minf(1.0, delta * 14.0))
+		step.y = 0.0
 		vel = vel.lerp(step, minf(1.0, delta * 10.0))
 	if mount:
 		rider.global_position = mount.on_back(SADDLE)
 	var sp := vel.length()
-	var back := -1.0 if vel.dot(-get_parent().global_transform.basis.z) < -0.3 * sp else 1.0
-	tree.set("parameters/bouge/blend_amount", clampf(sp / 2.5, 0.0, 1.0))
-	tree.set("parameters/pas/scale", back * clampf(sp / RUN, 0.4, 2.0))
+	# jambes tournées vers la marche ; au-delà du côté, il recule
+	var here: Vector3 = get_parent().global_basis.inverse() * vel
+	var way := atan2(-here.x, -here.z) if sp > 0.8 else 0.0
+	if absf(way) > 2.0:
+		back = true
+	elif absf(way) < 1.45:
+		back = false
+	if back:
+		way = wrapf(way + PI, -PI, PI)
+	post.twist = lerp_angle(post.twist, clampf(way, -1.15, 1.15), minf(1.0, delta * 9.0))
+	var run := smoothstep(RUN_FROM - 0.5, RUN_FROM + 0.5, sp)
+	post.move = clampf(sp / 5.0, 0.0, 1.0)
+	tree.set("parameters/bouge/blend_amount", clampf(sp / 1.6, 0.0, 1.0))
+	tree.set("parameters/allure/blend_amount", run)
+	var beat := (-1.0 if back else 1.0) * clampf(sp / lerpf(pace[0], pace[1], run), 0.35, 1.9)      # le pied ne glisse pas
+	tree.set("parameters/pas/scale", beat)
+	post.phase += delta * beat * TAU / lerpf(pace[2], pace[3], run)
+	_sky(delta)
+	var hp = who.get("hp")
+	if hp != null:
+		if hp < life - 12.0:
+			post.shock = clampf((life - hp) / 90.0, 0.35, 1.0)
+		life = hp
+	post.shock = move_toward(post.shock, 0.0, delta * 3.5)
 	if who.swing > swing + 0.2:
 		tree.set("parameters/coup/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		bomb_t = bomb_back
