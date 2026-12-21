@@ -14,7 +14,7 @@ static var props := {}
 
 var who: Node3D               # héros ou reflet
 var tree: AnimationTree
-var last := Vector3.ZERO
+var pas := preload("res://scripts/vitesse.gd").new()
 var vel := Vector3.ZERO
 var swing := 0.0
 var bomb: Node3D              # bombe de Tobrec, ou dague de Vesk, tenue en main
@@ -272,16 +272,13 @@ func die() -> void:
 
 func _ready() -> void:
 	who = get_parent().get_parent()
-	last = who.global_position
+	pas.last = who.global_position
 
 
 func _process(delta: float) -> void:
-	var step := (who.global_position - last) / maxf(delta, 0.001)
-	last = who.global_position
-	if step.length() < 25.0:  # au-delà, c'est une téléportation
-		vy = lerpf(vy, step.y, minf(1.0, delta * 14.0))
-		step.y = 0.0
-		vel = vel.lerp(step, minf(1.0, delta * 10.0))
+	pas.feed(who.global_position, delta)
+	vy = pas.now.y
+	vel = Vector3(pas.now.x, 0, pas.now.z)
 	if mount:
 		rider.global_position = mount.on_back(SADDLE)
 	var sp := vel.length()

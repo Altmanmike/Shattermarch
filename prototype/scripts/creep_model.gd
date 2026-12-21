@@ -20,7 +20,7 @@ var who: Node3D
 var look := ""
 var ap: AnimationPlayer
 var now := ""
-var last := Vector3.ZERO
+var pas := preload("res://scripts/vitesse.gd").new()
 var speed := 0.0
 var swing := 0.0
 var busy := 0.0
@@ -90,7 +90,7 @@ static func _band(team: int) -> StandardMaterial3D:
 
 func _ready() -> void:
 	who = get_parent().get_parent()
-	last = who.global_position
+	pas.last = who.global_position
 
 
 func _play(a: String, blend := 0.18) -> void:
@@ -100,15 +100,12 @@ func _play(a: String, blend := 0.18) -> void:
 
 
 func _process(delta: float) -> void:
-	var step := (who.global_position - last) / maxf(delta, 0.001)
-	last = who.global_position
-	step.y = 0.0
-	if step.length() < 25.0:
-		speed = lerpf(speed, step.length(), minf(1.0, delta * 10.0))
+	pas.feed(who.global_position, delta)
+	speed = Vector2(pas.now.x, pas.now.z).length()
 	if collar:
 		collar.global_position = sk.global_transform * sk.get_bone_global_pose(sk.find_bone("neck_01")).origin
 	var cam := get_viewport().get_camera_3d()
-	var near := cam == null or cam.global_position.distance_to(last) < FAR
+	var near := cam == null or cam.global_position.distance_to(who.global_position) < FAR
 	ap.active = near
 	if who.swing > swing + 0.2:
 		_hit()
